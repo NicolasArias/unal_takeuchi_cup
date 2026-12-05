@@ -120,24 +120,9 @@
     ]
   },
   {
-    "username": "tklmkn",
-    "division": 2,
-    "totalPoints": 151,
-    "stages": [
-      17,
-      14,
-      14,
-      17,
-      14,
-      25,
-      25,
-      25
-    ]
-  },
-  {
     "username": "ivant",
     "division": 2,
-    "totalPoints": 143,
+    "totalPoints": 151,
     "stages": [
       20,
       17,
@@ -146,7 +131,22 @@
       12,
       17,
       20,
-      17
+      25
+    ]
+  },
+  {
+    "username": "tklmkn",
+    "division": 2,
+    "totalPoints": 146,
+    "stages": [
+      17,
+      14,
+      14,
+      17,
+      14,
+      25,
+      25,
+      20
     ]
   },
   {
@@ -197,7 +197,7 @@
   {
     "username": "Asternold",
     "division": 2,
-    "totalPoints": 76,
+    "totalPoints": 73,
     "stages": [
       10,
       10,
@@ -206,7 +206,7 @@
       0,
       10,
       14,
-      20
+      17
     ]
   },
   {
