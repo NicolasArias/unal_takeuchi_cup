@@ -120,9 +120,24 @@
     ]
   },
   {
-    "username": "ivant",
+    "username": "tklmkn",
     "division": 2,
     "totalPoints": 151,
+    "stages": [
+      17,
+      14,
+      14,
+      17,
+      14,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "username": "ivant",
+    "division": 2,
+    "totalPoints": 146,
     "stages": [
       20,
       17,
@@ -131,21 +146,6 @@
       12,
       17,
       20,
-      25
-    ]
-  },
-  {
-    "username": "tklmkn",
-    "division": 2,
-    "totalPoints": 146,
-    "stages": [
-      17,
-      14,
-      14,
-      17,
-      14,
-      25,
-      25,
       20
     ]
   },
@@ -165,6 +165,21 @@
     ]
   },
   {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 111,
+    "stages": [
+      14,
+      9,
+      9,
+      25,
+      20,
+      20,
+      0,
+      14
+    ]
+  },
+  {
     "username": "crisleoc",
     "division": 2,
     "totalPoints": 105,
@@ -175,21 +190,6 @@
       10,
       25,
       0,
-      0,
-      0
-    ]
-  },
-  {
-    "username": "DABBinho",
-    "division": 2,
-    "totalPoints": 97,
-    "stages": [
-      14,
-      9,
-      9,
-      25,
-      20,
-      20,
       0,
       0
     ]
