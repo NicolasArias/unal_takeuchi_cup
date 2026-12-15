@@ -75,7 +75,7 @@ export default function Rules() {
             </div>
             <div>
               <strong>Premiación</strong>
-              <span>Mujeres: 3 · Externos: 5</span>
+              <span>Hasta 4 categorías</span>
             </div>
           </div>
         </aside>
