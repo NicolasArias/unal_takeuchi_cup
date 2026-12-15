@@ -1,90 +1,380 @@
+import { useEffect } from 'react';
+
+const upsolvingExample = [
+  ["A", "100", "20"],
+  ["B", "200", "40"],
+  ["C", "300", "60"],
+  ["D", "400", "80"],
+  ["E", "450", "90"],
+  ["F", "525", "105"],
+  ["G", "600", "120"],
+];
+
+const positionPoints = [
+  ["1.º", "25"],
+  ["2.º", "20"],
+  ["3.º", "17"],
+  ["4.º", "14"],
+  ["5.º", "12"],
+  ["6.º", "10"],
+  ["7.º", "9"],
+  ["8.º", "8"],
+  ["9.º", "7"],
+  ["10.º", "6"],
+  ["11.º al 15.º", "4"],
+  ["16.º al 20.º", "2"],
+  ["21.º en adelante", "1"],
+];
+
 export default function Rules() {
-  const faqData = [
-    {
-      question: "¿Qué plataforma se usará para la Competencia?",
-      answer: "AtCoder, y se usarán las rondas AtCoder Beginner Contest (ABC) para la Copa."
-    },
-    {
-      question: "¿Por qué AtCoder?",
-      answer: "La plataforma lleva a cabo competencias semanales rutinarias todos los sábados de 7:00 am a 8:40 am (a veces se cambia a los domingos). Lo que permite que no se cruce con la mayoría de los horarios de los estudiantes."
-    },
-    {
-      question: "¿Por qué AtCoder Beginner Contest?",
-      answer: "Estas competencias están especialmente diseñadas para principiantes e intermedios (aquellos que desean mejorar en conceptos clásicos), lo que permite que los problemas sean de gran calidad y de mucho aprendizaje."
-    },
-    {
-      question: "¿Hay premios?",
-      answer: "Sí. Se anunciará el día que anunciemos al ganador."
-    },
-    {
-      question: "¿Cuál es la dinámica de la Copa?",
-      answer: "Se usará un sistema de Grand Prix, donde cada ronda de AtCoder es una etapa. Dependiendo del puesto de cada participante, se asignará un puntaje a cada uno, el cual iremos guardando en una tabla general. Entre más competencias participes más puntos obtendrás."
-    },
-    {
-      question: "¿Es individual?",
-      answer: "Sí."
-    },
-    {
-      question: "¿Se puede usar IA?",
-      answer: (
-        <>
-          No, en general deben usar las reglas de la plataforma, estas las pueden leer en los siguientes enlaces:{" "}
-          <a href="https://atcoder.jp/contests/abs/rules" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Rules</a> y{" "}
-          <a href="https://info.atcoder.jp/entry/llm-rules-en" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>AI-Rules</a>.
-        </>
-      )
-    },
-    {
-      question: "¿Debo ser de la sede UNAL-Bogota?",
-      answer: "Sí, lastimosamente no se permiten otras sedes o instituciones. Además, debes ser estudiante activo que cumpla con las condiciones para seguir compitiendo en instancias oficiales de ICPC."
-    },
-    {
-      question: "¿Hay alguna condición adicional?",
-      answer: "Sí, para garantizar una competencia entre los principiantes e intermedios sólo participan por el premio aquellos que tengan un rating máximo en Codeforces menor a Expert. Si no tienes cuenta en Codeforces, puedes participar también."
-    },
-    {
-      question: "¿Cómo me inscribo?",
-      answer: "La inscripción se realiza a través de un formulario de Google específico para cada temporada. Es obligatorio iniciar sesión con tu correo institucional de la UNAL (@unal.edu.co) para acceder y completar el formulario."
-    }
-  ];
+  useEffect(() => {
+    const scrollToSection = () => {
+      const hash = window.location.hash;
+      const secondHashIndex = hash.indexOf('#', 1);
+
+      if (secondHashIndex === -1) {
+        return;
+      }
+
+      const sectionId = decodeURIComponent(hash.slice(secondHashIndex + 1));
+      const section = document.getElementById(sectionId);
+
+      if (section) {
+        section.scrollIntoView({ block: 'start' });
+      }
+    };
+
+    scrollToSection();
+    window.addEventListener('hashchange', scrollToSection);
+
+    return () => window.removeEventListener('hashchange', scrollToSection);
+  }, []);
 
   return (
     <>
-      <div className="animate-fade-in">
-        <h1 className="page-title animate-flicker">Preguntas Frecuentes (FAQ)</h1>
-        <p className="page-subtitle">Todo lo que necesitas saber sobre la Copa Takeuchi.</p>
-      </div>
+      <header className="page-header animate-fade-in">
+        <h1 className="page-title animate-flicker">Reglamento</h1>
+        <p className="page-subtitle">Copa Takeuchi — Vacacional Fin de Año 2026</p>
+      </header>
 
-      <div className="rules-grid" style={{ display: 'grid', gap: '1.5rem', marginTop: '2rem' }}>
-        {faqData.map((item, index) => (
-          <div 
-            key={index} 
-            className="card animate-fade-up" 
-            style={{ animationDelay: `${(index + 1) * 100}ms` }}
-          >
-            <h3 style={{ color: 'var(--neon-cyan)', marginBottom: '0.75rem', fontSize: '1.25rem', textShadow: '0 0 5px var(--neon-cyan)' }}>
-              {item.question}
-            </h3>
-            <p style={{ color: 'var(--text-muted)', lineHeight: '1.6' }}>
-              {item.answer}
-            </p>
+      <div className="rules-layout">
+        <aside className="rules-highlights card animate-fade-up" aria-label="Datos destacados del reglamento">
+          <h2>Datos destacados</h2>
+          <div className="highlight-grid">
+            <div>
+              <strong>Inicio</strong>
+              <span>20 dic. 2026</span>
+            </div>
+            <div>
+              <strong>Rondas</strong>
+              <span>8 semanales</span>
+            </div>
+            <div>
+              <strong>Upsolving</strong>
+              <span>Bonificación 20%</span>
+            </div>
+            <div>
+              <strong>Premiación</strong>
+              <span>Mujeres: 3 · Externos: 5</span>
+            </div>
           </div>
-        ))}
-      </div>
+        </aside>
 
-      <div className="card animate-fade-up" style={{ marginTop: '2rem', textAlign: 'center', border: '2px solid var(--neon-pink)', boxShadow: '0 0 15px var(--neon-pink)' }}>
-        <p style={{ margin: 0, fontFamily: 'var(--font-header)', letterSpacing: '1px' }}>
-          Recuerden seguirnos en nuestro Instagram{" "}
-          <a 
-            href="https://www.instagram.com/buhos_icpcun" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            style={{ fontWeight: 'bold', color: 'var(--neon-cyan)', textDecoration: 'none', textShadow: '0 0 5px var(--neon-cyan)' }}
-          >
-            @buhos_icpcun
-          </a>{" "}
-          para estar al tanto de las novedades.
-        </p>
+        <section id="informacion-general" className="rules-section card animate-fade-up" aria-labelledby="general-heading">
+          <h2 id="general-heading"><span>01</span> Información general</h2>
+          <ul className="rules-list">
+            <li>La Copa Takeuchi es una competencia individual de programación competitiva organizada por la comunidad de programación competitiva de la Universidad Nacional de Colombia.</li>
+            <li>Esta edición se denomina <strong>Copa Takeuchi — Vacacional Fin de Año 2026</strong>.</li>
+            <li>Está compuesta por 8 rondas semanales, con inicio el domingo 20 de diciembre de 2026.</li>
+            <li>Los contests se desarrollan principalmente como AtCoder Beginner Contests (ABC) en la plataforma AtCoder.</li>
+            <li>La participación está abierta a integrantes de la UNAL y a participantes externos.</li>
+            <li>Los participantes compiten en rankings independientes según su categoría.</li>
+            <li>Cada participante debe tener una cuenta de AtCoder y registrarse mediante el{" "}
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSdv7E_-GNUExebJrUGYBQpDS_mr-mMCMZbHHyC79KfEV3C4WA/viewform?usp=header" target="_blank" rel="noopener noreferrer">
+                formulario oficial
+              </a>.
+            </li>
+            <li>El registro debe incluir el nombre de usuario de AtCoder y un correo electrónico de contacto válido.</li>
+            <li>Durante toda la Copa, cada participante debe utilizar una única cuenta de AtCoder.</li>
+          </ul>
+        </section>
+
+        <section id="categorias-divisiones" className="rules-section card animate-fade-up" aria-labelledby="categories-heading">
+          <h2 id="categories-heading"><span>02</span> Categorías y divisiones</h2>
+          <p>La Copa tiene cuatro categorías, cada una con su propio ranking y acumulación de Puntos de la Copa.</p>
+
+          <h3 id="division-1">División 1 — Avanzados</h3>
+          <p>Para integrantes de la UNAL que hayan representado a la universidad en al menos dos competencias regionales.</p>
+
+          <h3 id="division-2">División 2 — Principiantes e intermedios</h3>
+          <p>Para integrantes de la UNAL que estén comenzando o tengan un nivel intermedio de programación competitiva.</p>
+
+          <h3 id="categoria-mujeres">Mujeres</h3>
+          <p>Es una categoría adicional para mujeres que participen en División 2.</p>
+          <ul className="rules-list">
+            <li>Las participantes compiten simultáneamente en División 2 y en Mujeres.</li>
+            <li>Tienen rankings y acumulación de Puntos de la Copa independientes en ambas categorías.</li>
+            <li>Pueden obtener premios en ambas categorías.</li>
+            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de esta categoría.</li>
+          </ul>
+          <div className="rules-callout">
+            <strong>Participación simultánea:</strong> no implica dividir puntos ni escoger una sola categoría. Una participante puede ganar en ambas.
+          </div>
+
+          <h3 id="categoria-externos">Externos</h3>
+          <p>Es una categoría para personas que no pertenezcan a la Universidad Nacional de Colombia.</p>
+          <ul className="rules-list">
+            <li>No es necesario ser estudiante ni egresado de la UNAL para participar.</li>
+            <li>Los participantes externos tienen su propio ranking y acumulación de Puntos de la Copa.</li>
+            <li>Se necesitan al menos 5 participantes registrados para entregar el premio de esta categoría.</li>
+          </ul>
+          <p>Si no se alcanza el mínimo en Mujeres o Externos, los participantes podrán competir normalmente, pero no se entregará el premio correspondiente.</p>
+        </section>
+
+        <section id="desarrollo-contests" className="rules-section card animate-fade-up" aria-labelledby="contests-heading">
+          <h2 id="contests-heading"><span>03</span> Desarrollo de los contests</h2>
+          <ul className="rules-list">
+            <li>Cada ronda consiste en un contest de programación competitiva en AtCoder.</li>
+            <li>Los participantes deben inscribirse al contest correspondiente utilizando su cuenta personal de AtCoder.</li>
+            <li>Se pueden utilizar los lenguajes de programación admitidos por AtCoder.</li>
+            <li>Durante el contest oficial, cada participante debe resolver los problemas individualmente.</li>
+            <li>No está permitido recibir ayuda de terceros, consultar editoriales ni utilizar herramientas de inteligencia artificial para obtener soluciones.</li>
+            <li>Se deben respetar las reglas oficiales de AtCoder.</li>
+          </ul>
+          <p>
+            Reglas oficiales:{" "}
+            <a href="https://atcoder.jp/contests/abs/rules" target="_blank" rel="noopener noreferrer">AtCoder Rules</a>
+            {" · "}
+            <a href="https://info.atcoder.jp/entry/llm-rules-en" target="_blank" rel="noopener noreferrer">AI-Rules</a>.
+          </p>
+        </section>
+
+        <section id="upsolving" className="rules-section rules-section-featured card animate-fade-up" aria-labelledby="upsolving-heading">
+          <h2 id="upsolving-heading"><span>04</span> Upsolving</h2>
+
+          <div className="rules-callout rules-callout-important">
+            <strong>Impacto en el ranking:</strong> al hacer upsolving y obtener Accepted, los participantes reciben una bonificación y pueden aumentar su puntaje de desempeño. Esto puede mejorar su posición en el ranking de la ronda y modificar los Puntos de la Copa que recibe.
+          </div>
+
+          <h3 id="periodo-upsolving">Período habilitado</h3>
+          <ul className="rules-list">
+            <li>Se permite realizar upsolving de problemas de cualquiera de las 8 rondas durante toda la duración de la Copa.</li>
+            <li>No es necesario realizar el upsolving inmediatamente después de cada contest.</li>
+            <li>Después del último contest habrá una semana adicional para resolver problemas pendientes.</li>
+            <li>Al finalizar ese período se cerrará el scoreboard y no se admitirán más soluciones para efectos de puntuación.</li>
+            <li>Quienes no puedan asistir a una ronda pueden resolver sus problemas posteriormente y recibir las bonificaciones correspondientes.</li>
+          </ul>
+
+          <h3 id="recursos-upsolving">Recursos permitidos</h3>
+          <p>Durante el upsolving se permite consultar:</p>
+          <ul className="rules-list">
+            <li>Editoriales oficiales.</li>
+            <li>Herramientas de inteligencia artificial como ChatGPT, Claude y Gemini.</li>
+            <li>Documentación de lenguajes y bibliotecas.</li>
+            <li>Otros recursos de aprendizaje.</li>
+          </ul>
+
+          <h3 id="restricciones-contest">Restricciones durante el contest oficial</h3>
+          <ul className="rules-list">
+            <li>No está permitido recibir ayuda de terceros para resolver los problemas.</li>
+            <li>No está permitido consultar editoriales ni soluciones.</li>
+            <li>No está permitido utilizar herramientas de inteligencia artificial para obtener soluciones.</li>
+          </ul>
+
+          <h3 id="objetivo-upsolving">Objetivo</h3>
+          <p>El objetivo principal del upsolving es aprender y comprender los problemas, no simplemente conseguir un Accepted para obtener puntos. Todos los participantes reciben la misma bonificación por resolver un problema mediante upsolving, independientemente de las herramientas o recursos utilizados.</p>
+        </section>
+
+        <section id="sistema-puntuacion" className="rules-section rules-section-featured card animate-fade-up" aria-labelledby="scoring-heading">
+          <h2 id="scoring-heading"><span>05</span> Sistema de puntuación: los tres conceptos fundamentales</h2>
+
+          <h3 id="puntos-atcoder">A. Puntos de AtCoder</h3>
+          <p>Son los puntos originales asignados por AtCoder a cada problema.</p>
+          <ul className="rules-list">
+            <li>Resolver un problema durante el contest oficial otorga el 100 % de sus Puntos de AtCoder originales.</li>
+            <li>Estos puntos forman parte del puntaje de desempeño de la ronda.</li>
+          </ul>
+
+          <h3 id="bonificacion-upsolving">B. Bonificación por upsolving</h3>
+          <p>Es una bonificación para los problemas que no se resolvieron durante el contest oficial y que se resuelven posteriormente.</p>
+          <ul className="rules-list">
+            <li>Cada problema resuelto mediante upsolving aporta el 20 % de su puntaje original de AtCoder.</li>
+            <li>Se necesita obtener Accepted (AC) para recibir la bonificación.</li>
+            <li>No hay penalización por intentos incorrectos ni límite de intentos durante el upsolving.</li>
+            <li>Un problema resuelto durante el contest oficial no genera una bonificación adicional por upsolving.</li>
+            <li>Si la bonificación produce un decimal, se redondea al entero más cercano.</li>
+          </ul>
+
+          <h3 id="puntos-copa">C. Puntos de la Copa</h3>
+          <p>Son los únicos puntos que se acumulan para determinar los ganadores de la Copa.</p>
+          <ul className="rules-list">
+            <li>Se otorgan según la posición en el ranking de desempeño de cada ronda y categoría.</li>
+            <li>Se acumulan entre las 8 rondas.</li>
+            <li>No corresponden a los Puntos de AtCoder ni a las bonificaciones por upsolving.</li>
+          </ul>
+
+          <div className="rules-callout rules-callout-important">
+            <strong>Distinción clave:</strong> los Puntos de AtCoder y las bonificaciones por upsolving no se acumulan directamente para determinar al ganador. Ambos sirven para calcular el puntaje de desempeño, que determina una posición; esa posición define cuántos Puntos de la Copa recibe el participante.
+          </div>
+
+          <h3 id="flujo-puntuacion">Flujo completo de puntuación</h3>
+          <ol className="rules-ordered-list">
+            <li>Resolver problemas durante el contest y mediante upsolving.</li>
+            <li>Calcular el puntaje de desempeño de la ronda.</li>
+            <li>Determinar la posición en el ranking de desempeño.</li>
+            <li>Asignar los Puntos de la Copa según esa posición.</li>
+            <li>Acumular los Puntos de la Copa de las 8 rondas.</li>
+            <li>Determinar los ganadores de cada categoría.</li>
+          </ol>
+
+          <div className="rules-callout">
+            <strong>Ejemplo ilustrativo:</strong> 300 Puntos de AtCoder durante el contest + 140 de bonificación por upsolving = 440 de puntaje de desempeño, posición 1.º y 25 Puntos de la Copa. Los valores reales dependen de cada contest.
+          </div>
+        </section>
+
+        <section id="puntaje-desempeno" className="rules-section card animate-fade-up" aria-labelledby="performance-heading">
+          <h2 id="performance-heading"><span>06</span> Puntaje de desempeño</h2>
+          <p className="rules-formula">
+            <span>Puntaje de desempeño de la ronda</span> = Puntos de AtCoder obtenidos durante el contest + Bonificaciones por upsolving
+          </p>
+          <p>Este puntaje se utiliza para ordenar a los participantes en el ranking de desempeño de cada categoría.</p>
+
+          <div className="rules-table-wrap" role="region" aria-label="Tabla ilustrativa de bonificación por upsolving" tabIndex="0">
+            <table className="rules-table">
+              <thead>
+                <tr>
+                  <th>Problema</th>
+                  <th>Puntaje original de AtCoder</th>
+                  <th>Bonificación por upsolving</th>
+                </tr>
+              </thead>
+              <tbody>
+                {upsolvingExample.map(([problem, original, bonus]) => (
+                  <tr key={problem}>
+                    <td>{problem}</td>
+                    <td>{original}</td>
+                    <td>{bonus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="table-note">Valores de ejemplo. Siempre se utiliza el puntaje real de cada problema en el contest correspondiente.</p>
+        </section>
+
+        <section id="ranking-ronda" className="rules-section card animate-fade-up" aria-labelledby="round-ranking-heading">
+          <h2 id="round-ranking-heading"><span>07</span> Ranking de cada ronda y criterios de desempate</h2>
+          <p>Los participantes se ordenan en el ranking de desempeño usando el puntaje de desempeño de la ronda.</p>
+
+          <h3>Desempates dentro de una ronda</h3>
+          <ol className="rules-ordered-list">
+            <li>Mayor puntaje obtenido durante el contest oficial.</li>
+            <li>Mejor tiempo registrado durante el contest oficial, siguiendo el criterio de AtCoder.</li>
+          </ol>
+          <p>Los intentos incorrectos y los tiempos registrados durante el upsolving no afectan los desempates.</p>
+          <div className="rules-callout">Si persiste un empate exacto después de estos criterios, no existe otro criterio definido actualmente. Esta regla final está pendiente de decisión.</div>
+          <div className="rules-callout">El ranking de cada ronda es provisional hasta el cierre definitivo del período de upsolving.</div>
+        </section>
+
+        <section id="puntos-copa-posicion" className="rules-section rules-section-featured card animate-fade-up" aria-labelledby="cup-points-heading">
+          <h2 id="cup-points-heading"><span>08</span> Puntos de la Copa por posición</h2>
+          <p>Los participantes reciben Puntos de la Copa según su posición en el ranking de desempeño final de cada ronda.</p>
+
+          <div className="rules-table-wrap" role="region" aria-label="Distribución de Puntos de la Copa por posición" tabIndex="0">
+            <table className="rules-table">
+              <thead>
+                <tr>
+                  <th>Posición</th>
+                  <th>Puntos de la Copa</th>
+                </tr>
+              </thead>
+              <tbody>
+                {positionPoints.map(([position, points]) => (
+                  <tr key={position}>
+                    <td>{position}</td>
+                    <td>{points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Condición para recibir al menos un punto</h3>
+          <ul className="rules-list">
+            <li>Haber realizado al menos una submission durante el contest oficial, o</li>
+            <li>Haber resuelto al menos un problema mediante upsolving.</li>
+          </ul>
+          <p>Los participantes sin ninguna actividad no reciben Puntos de la Copa por esa ronda.</p>
+          <p>La distribución se aplica de forma independiente en cada categoría.</p>
+        </section>
+
+        <section id="actualizacion-ranking" className="rules-section card animate-fade-up" aria-labelledby="update-heading">
+          <h2 id="update-heading"><span>09</span> Actualización automática del ranking</h2>
+          <ul className="rules-list">
+            <li>Una herramienta automática consulta y actualiza los resultados cada hora.</li>
+            <li>En cada actualización se revisan los problemas resueltos durante el contest oficial y los problemas aceptados mediante upsolving.</li>
+            <li>Se recalcula el puntaje de desempeño de cada participante.</li>
+            <li>Se actualiza el ranking de desempeño de cada categoría.</li>
+            <li>Se recalculan los Puntos de la Copa según las nuevas posiciones.</li>
+          </ul>
+          <div className="rules-callout rules-callout-important">
+            <strong>Las actualizaciones reemplazan la asignación anterior:</strong> los participantes no reciben Puntos de la Copa adicionales por cada actualización.
+          </div>
+          <p>Por ejemplo, si un participante pasa del segundo puesto al primero después de realizar upsolving, su asignación se actualiza de 20 a 25 Puntos de la Copa. No conserva los 20 puntos para sumarlos a los 25.</p>
+          <p>Mientras el período de upsolving esté abierto, los rankings y Puntos de la Copa son provisionales. Al finalizar se realizará la última actualización y los resultados quedarán definitivos.</p>
+        </section>
+
+        <section id="clasificacion-general" className="rules-section card animate-fade-up" aria-labelledby="general-ranking-heading">
+          <h2 id="general-ranking-heading"><span>10</span> Clasificación general de la Copa</h2>
+          <p>El ganador de cada categoría se determina por la suma de los <strong>Puntos de la Copa</strong> obtenidos en las 8 rondas.</p>
+          <ul className="rules-list">
+            <li>Los Puntos de AtCoder y las bonificaciones por upsolving no se suman directamente al ranking general.</li>
+            <li>Las participantes de Mujeres acumulan Puntos de la Copa independientemente en División 2 y Mujeres.</li>
+          </ul>
+
+          <h3>Desempates de la clasificación general</h3>
+          <ol className="rules-ordered-list">
+            <li>Mayor suma de puntos oficiales obtenidos durante los contests.</li>
+            <li>Mayor cantidad de primeros puestos en las rondas.</li>
+          </ol>
+          <div className="rules-callout">Si persiste un empate después de estos dos criterios, no existe una regla final definida. El criterio de desempate final está pendiente de decisión.</div>
+        </section>
+
+        <section id="premios" className="rules-section card animate-fade-up" aria-labelledby="awards-heading">
+          <h2 id="awards-heading"><span>11</span> Premios</h2>
+          <p>Se entregará un trofeo al primer lugar de cada categoría.</p>
+          <ul className="rules-list">
+            <li>La premiación de Mujeres requiere al menos 3 participantes registradas.</li>
+            <li>La premiación de Externos requiere al menos 5 participantes registrados.</li>
+            <li>Si no se alcanza el mínimo correspondiente, no se entregará premio en esa categoría.</li>
+            <li>Las categorías División 1 y División 2 tendrán premiación propia.</li>
+          </ul>
+          <div className="rules-callout">
+            Una participante de Mujeres puede recibir reconocimiento y trofeo en ambas categorías si también ocupa el primer lugar en División 2.
+          </div>
+        </section>
+
+        <section id="juego-limpio" className="rules-section card animate-fade-up" aria-labelledby="fair-play-heading">
+          <h2 id="fair-play-heading"><span>12</span> Juego limpio</h2>
+          <ul className="rules-list">
+            <li>Cada participante debe utilizar correctamente su cuenta de AtCoder.</li>
+            <li>No está permitido suplantar identidades ni utilizar múltiples cuentas para obtener ventajas.</li>
+            <li>Durante los contests oficiales no se permite compartir código, recibir ayuda externa ni utilizar IA para obtener soluciones.</li>
+            <li>Durante el upsolving se permiten los editoriales, recursos y herramientas definidos en este reglamento.</li>
+            <li>Los organizadores podrán revisar los resultados y corregir errores justificados en la asignación de puntos o clasificación.</li>
+            <li>Cualquier situación no contemplada será evaluada por los organizadores.</li>
+          </ul>
+        </section>
+
+        <aside className="rules-instagram card animate-fade-up" aria-label="Información de redes sociales">
+          <p>
+            Recuerden seguirnos en nuestro Instagram{" "}
+            <a href="https://www.instagram.com/buhos_icpcun" target="_blank" rel="noopener noreferrer">
+              @buhos_icpcun
+            </a>{" "}
+            para estar al tanto de las novedades.
+          </p>
+        </aside>
       </div>
     </>
   );
