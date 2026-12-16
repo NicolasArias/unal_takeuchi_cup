@@ -1,11 +1,21 @@
 import './App.css';
-import { useState } from 'react';
-import { Routes, Route, NavLink } from 'react-router-dom';
+import { useLayoutEffect, useState } from 'react';
+import { Routes, Route, NavLink, useLocation } from 'react-router-dom';
 import Home from './pages/Home';
 import Standings from './pages/Standings';
 import Rules from './pages/Rules';
 import About from './pages/About';
 import Registration from './pages/Registration';
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,6 +24,7 @@ function App() {
 
   return (
     <>
+      <ScrollToTop />
       <div className="scanlines"></div>
       <nav className="navbar">
         <div className="nav-container">
