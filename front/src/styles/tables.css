@@ -1,0 +1,55 @@
+.table-container {
+  border: 2px solid var(--neon-purple);
+  background: rgba(5, 5, 8, 0.8);
+  box-shadow: 0 0 15px rgba(160, 32, 240, 0.3);
+  overflow: auto;
+  max-height: 75vh;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.username-column,
+.username-cell {
+  width: 100%;
+}
+
+.standings-table th,
+.standings-table td {
+  white-space: nowrap;
+}
+
+th {
+  font-family: var(--font-header);
+  background: rgba(20, 5, 30, 0.95);
+  color: var(--neon-cyan);
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--neon-purple);
+  text-shadow: 0 0 5px var(--neon-cyan);
+  text-align: left;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.rank-column,
+.rank-cell {
+  width: 1%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+td {
+  padding: 1.2rem 1.5rem;
+  border-bottom: 1px solid rgba(160, 32, 240, 0.2);
+  font-size: 1rem;
+}
+
+tr:hover td {
+  background: rgba(0, 255, 255, 0.05);
+  color: var(--neon-cyan);
+}

@@ -1,0 +1,214 @@
+/* --- ABOUT PAGE --- */
+.about-eyebrow,
+.about-section-label {
+  color: var(--neon-cyan);
+  font-family: var(--font-header);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(0, 255, 255, 0.55);
+}
+
+.about-eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.about-legacy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 0.38fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-color: var(--neon-pink);
+  background:
+    radial-gradient(ellipse at 85% 50%, rgba(0, 255, 255, 0.1), transparent 40%),
+    var(--bg-card);
+}
+
+.about-legacy-content {
+  min-width: 0;
+  max-width: 66ch;
+}
+
+.about-section-label {
+  margin-bottom: 0.7rem;
+  text-align: left;
+}
+
+.about-legacy h2,
+.about-community h2 {
+  color: var(--text-main);
+  font-size: clamp(1.35rem, 3.2vw, 2rem);
+  letter-spacing: clamp(1px, 0.5vw, 3px);
+  line-height: 1.3;
+  text-shadow: 0 0 10px rgba(255, 0, 255, 0.35);
+  overflow-wrap: anywhere;
+}
+
+.about-legacy p,
+.about-pillar p,
+.about-community p {
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+.about-legacy-note {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border-left: 3px solid var(--neon-cyan);
+  background: rgba(0, 255, 255, 0.06);
+  color: var(--text-main) !important;
+}
+
+.about-legacy-emblem {
+  display: flex;
+  min-height: 175px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  background:
+    linear-gradient(rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px;
+  box-shadow: inset 0 0 24px rgba(0, 255, 255, 0.08), 0 0 18px rgba(0, 255, 255, 0.12);
+}
+
+.about-legacy-emblem span:first-child {
+  color: var(--neon-pink);
+  font-family: var(--font-header);
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-shadow: 0 0 12px var(--neon-pink);
+}
+
+.about-legacy-emblem span:last-child {
+  max-width: 15ch;
+  color: var(--neon-cyan);
+  font-family: var(--font-header);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-align: center;
+  text-shadow: 0 0 6px var(--neon-cyan);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.about-pillar {
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  border-color: rgba(160, 32, 240, 0.75);
+}
+
+.about-pillar-number {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: var(--neon-pink);
+  font-family: var(--font-header);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 7px var(--neon-pink);
+}
+
+.about-pillar h2 {
+  color: var(--neon-cyan);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+  letter-spacing: clamp(0.5px, 0.3vw, 1.5px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.about-pillar p {
+  font-size: 0.95rem;
+}
+
+.about-community {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+  border-color: var(--neon-cyan);
+}
+
+.about-community h2 {
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.25rem, 2.8vw, 1.75rem);
+}
+
+.about-actions {
+  display: flex;
+  min-width: 210px;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.about-actions .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.about-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.65rem;
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.about-contact a {
+  color: var(--neon-cyan);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.about-contact a:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+
+  .about-legacy {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .about-legacy-emblem {
+    min-height: 125px;
+  }
+
+  .about-pillars {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-community {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .about-actions {
+    min-width: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .about-actions .btn {
+    flex: 1 1 200px;
+  }
+}

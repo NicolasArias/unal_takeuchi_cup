@@ -1,0 +1,22 @@
+@media (max-width: 760px) {
+
+  .page-title {
+    letter-spacing: 1.5px;
+    line-height: 1.2;
+  }
+
+  .page-subtitle {
+    margin-bottom: 2rem;
+  }
+
+  .btn {
+    width: 100%;
+    padding-inline: 1rem;
+    text-align: center;
+  }
+
+  th,
+  td {
+    padding: 0.85rem 1rem;
+  }
+}

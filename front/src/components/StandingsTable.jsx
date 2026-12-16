@@ -1,3 +1,5 @@
+import './StandingsTable.css';
+
 export default function StandingsTable({ rows, showStages = false, animateRows = false, animateTable = false }) {
   const stageCount = showStages ? rows[0]?.stages?.length ?? 0 : 0;
 

@@ -1,3 +1,4 @@
+import './ScoringSimulation.css';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 const UPSOLVING_RATE = 0.2;

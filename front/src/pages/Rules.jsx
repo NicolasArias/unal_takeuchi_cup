@@ -1,3 +1,4 @@
+import './Rules.css';
 import { useEffect } from 'react';
 import ScoringSimulation from '../components/ScoringSimulation';
 

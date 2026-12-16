@@ -1,3 +1,4 @@
+import './Registration.css';
 import { Link } from 'react-router-dom';
 
 const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdv7E_-GNUExebJrUGYBQpDS_mr-mMCMZbHHyC79KfEV3C4WA/viewform?usp=header";
