@@ -11,7 +11,7 @@ const participants = [
     contestPoints: 300,
     upsolvingProblems: [
       { id: 'D', originalPoints: 400 },
-      { id: 'F', originalPoints: 300 },
+      { id: 'F', originalPoints: 450 },
     ],
   },
   {
