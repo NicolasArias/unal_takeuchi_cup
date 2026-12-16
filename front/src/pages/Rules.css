@@ -58,6 +58,13 @@
   overflow-wrap: anywhere;
 }
 
+.rules-divider {
+  margin: 2rem 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 255, 255, 0.35);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+}
+
 .rules-section p,
 .rules-section li,
 .rules-instagram p {

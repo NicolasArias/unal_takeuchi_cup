@@ -31,11 +31,11 @@ export default function Home() {
             <span>Resuelve. Aprende. Avanza.</span>
           </h1>
           <p className="home-hero-description">
-            La Copa Takeuchi es una competencia individual en AtCoder ABC, abierta a participantes
-            de la UNAL y externos. Compite por categorías, suma puntos según tu posición y sigue
-            aprendiendo con el upsolving.
+            La Copa Takeuchi es una competencia individual en AtCoder ABC, abierta a la comunidad
+            de programación competitiva de toda Colombia. Las personas avanzadas compiten en
+            División 1, sin importar su afiliación institucional.
           </p>
-          <p className="home-open-note">Para la comunidad UNAL y participantes externos.</p>
+          <p className="home-open-note">También hay categorías para principiantes e intermedios de la UNAL y participantes externos elegibles.</p>
           <div className="home-actions animate-fade-up">
             <Link to="/registration" className="btn btn-primary">Inscríbete</Link>
             <Link to="/rules" className="btn btn-secondary">Reglamento</Link>
@@ -117,8 +117,9 @@ export default function Home() {
           <span className="home-feature-index" aria-hidden="true">02 / CATEGORÍAS</span>
           <h2>Encuentra tu categoría</h2>
           <p>
-            Hay divisiones para integrantes de la UNAL, una categoría Mujeres adicional a División 2
-            y una categoría abierta para participantes externos.
+            Hay División 1 abierta a participantes avanzados de toda Colombia, División 2 para
+            principiantes e intermedios de la UNAL, Mujeres División 1 y Mujeres División 2 como
+            rankings adicionales, y Externos División 2 para participantes externos elegibles.
           </p>
           <Link to="/rules#categorias-divisiones" className="home-text-link">Conoce las categorías <span aria-hidden="true">→</span></Link>
         </article>

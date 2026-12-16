@@ -74,7 +74,7 @@ export default function Rules() {
             </div>
             <div>
               <strong>Premiación</strong>
-              <span>Hasta 4 categorías</span>
+              <span>Hasta 5 categorías</span>
             </div>
           </div>
         </aside>
@@ -100,34 +100,52 @@ export default function Rules() {
 
         <section id="categorias-divisiones" className="rules-section card animate-fade-up" aria-labelledby="categories-heading">
           <h2 id="categories-heading"><span>02</span> Categorías y divisiones</h2>
-          <p>La Copa tiene cuatro categorías, cada una con su propio ranking y acumulación de Puntos de la Copa.</p>
+          <p>La Copa tiene cinco rankings con premiación propia: División 1, División 2, Mujeres División 1, Mujeres División 2 y Externos División 2.</p>
 
           <h3 id="division-1">División 1 — Avanzados</h3>
-          <p>Para integrantes de la UNAL que hayan representado a la universidad en al menos dos competencias regionales.</p>
+          <p>Está abierta a participantes de nivel avanzado de toda Colombia, sin importar su universidad, institución o comunidad. No es necesario pertenecer a la Universidad Nacional de Colombia ni estar vinculado a una institución.</p>
+          <ul className="rules-list">
+            <li>Para esta edición, se considera nivel avanzado haber participado en al menos dos competencias regionales de programación competitiva.</li>
+            <li>Estudiantes y competidores avanzados de cualquier universidad o institución colombiana, así como personas sin afiliación institucional, pueden participar si cumplen este requisito.</li>
+            <li>Todas las personas que cumplan los requisitos compiten en un mismo ranking de División 1, sin distinción de afiliación institucional.</li>
+          </ul>
+
+          <h3 id="categoria-mujeres-division-1">Mujeres División 1</h3>
+          <p>Es una categoría adicional para mujeres que cumplan los requisitos para participar en División 1.</p>
+          <ul className="rules-list">
+            <li>Las participantes compiten simultáneamente en los rankings generales de División 1 y de Mujeres División 1.</li>
+            <li>La categoría tiene un ranking y una acumulación de Puntos de la Copa independientes; no altera ni divide la puntuación de las participantes en División 1.</li>
+            <li>Pueden obtener premios en ambas categorías.</li>
+            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de Mujeres División 1.</li>
+          </ul>
+
+          <hr className="rules-divider" />
 
           <h3 id="division-2">División 2 — Principiantes e intermedios</h3>
-          <p>Para integrantes de la UNAL que estén comenzando o tengan un nivel intermedio de programación competitiva.</p>
+          <p>Para integrantes de la UNAL que estén comenzando o tengan un nivel intermedio de programación competitiva. Las personas externas de nivel principiante o intermedio pueden participar en Externos División 2 si cumplen sus requisitos de experiencia.</p>
 
-          <h3 id="categoria-mujeres">Mujeres</h3>
-          <p>Es una categoría adicional para mujeres que participen en División 2.</p>
+          <h3 id="categoria-mujeres">Mujeres División 2</h3>
+          <p>Es una categoría adicional, exclusiva para mujeres estudiantes de la Universidad Nacional de Colombia que participen en División 2.</p>
           <ul className="rules-list">
-            <li>Las participantes compiten simultáneamente en División 2 y en Mujeres.</li>
-            <li>Tienen rankings y acumulación de Puntos de la Copa independientes en ambas categorías.</li>
+            <li>Las participantes compiten simultáneamente en los rankings generales de División 2 y de Mujeres División 2.</li>
+            <li>La categoría tiene un ranking y una acumulación de Puntos de la Copa independientes; no altera ni divide la puntuación de las participantes en División 2.</li>
             <li>Pueden obtener premios en ambas categorías.</li>
-            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de esta categoría.</li>
+            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de Mujeres División 2.</li>
           </ul>
           <div className="rules-callout">
-            <strong>Participación simultánea:</strong> no implica dividir puntos ni escoger una sola categoría. Una participante puede ganar en ambas.
+            <strong>Participación simultánea:</strong> ninguna de las dos categorías de mujeres exige elegir entre el ranking general y el ranking de mujeres. Las participantes pueden ganar en ambos.
           </div>
 
-          <h3 id="categoria-externos">Externos</h3>
-          <p>Es una categoría para personas que no pertenezcan a la Universidad Nacional de Colombia.</p>
+          <h3 id="categoria-externos">Externos División 2</h3>
+          <p>Es una categoría para participantes externos, es decir, personas que no pertenecen a la Universidad Nacional de Colombia, de nivel principiante o intermedio.</p>
           <ul className="rules-list">
             <li>No es necesario ser estudiante ni egresado de la UNAL para participar.</li>
-            <li>Los participantes externos tienen su propio ranking y acumulación de Puntos de la Copa.</li>
+            <li>Para participar, no deben haber participado en dos o más competencias regionales de programación competitiva; pueden no haber participado en ninguna o haber participado en una.</li>
+            <li>Los participantes tienen su propio ranking y acumulación de Puntos de la Copa en Externos División 2.</li>
+            <li>Los participantes externos de nivel avanzado deben competir en División 1.</li>
             <li>Se necesitan al menos 5 participantes registrados para entregar el premio de esta categoría.</li>
           </ul>
-          <p>Si no se alcanza el mínimo en Mujeres o Externos, los participantes podrán competir normalmente, pero no se entregará el premio correspondiente.</p>
+          <p>Si no se alcanza el mínimo de participantes en Mujeres División 1, Mujeres División 2 o Externos División 2, no se entregará el premio de la categoría correspondiente.</p>
         </section>
 
         <section id="desarrollo-contests" className="rules-section card animate-fade-up" aria-labelledby="contests-heading">
@@ -326,7 +344,7 @@ export default function Rules() {
           <p>El ganador de cada categoría se determina por la suma de los <strong>Puntos de la Copa</strong> obtenidos en las 8 rondas.</p>
           <ul className="rules-list">
             <li>Los Puntos de AtCoder y las bonificaciones por upsolving no se suman directamente al ranking general.</li>
-            <li>Las participantes de Mujeres acumulan Puntos de la Copa independientemente en División 2 y Mujeres.</li>
+            <li>Las participantes de Mujeres División 1 y Mujeres División 2 compiten simultáneamente en el ranking general de su división y en el ranking femenino correspondiente; los Puntos de la Copa se calculan de forma independiente según la posición en cada ranking.</li>
           </ul>
 
           <h3>Desempates de la clasificación general</h3>
@@ -341,13 +359,13 @@ export default function Rules() {
           <h2 id="awards-heading"><span>11</span> Premios</h2>
           <p>Se entregará un trofeo al primer lugar de cada categoría.</p>
           <ul className="rules-list">
-            <li>La premiación de Mujeres requiere al menos 3 participantes registradas.</li>
-            <li>La premiación de Externos requiere al menos 5 participantes registrados.</li>
+            <li>La premiación de Mujeres División 1 y Mujeres División 2 requiere al menos 3 participantes registradas en cada categoría.</li>
+            <li>La premiación de Externos División 2 requiere al menos 5 participantes registrados.</li>
             <li>Si no se alcanza el mínimo correspondiente, no se entregará premio en esa categoría.</li>
             <li>Las categorías División 1 y División 2 tendrán premiación propia.</li>
           </ul>
           <div className="rules-callout">
-            Una participante de Mujeres puede recibir reconocimiento y trofeo en ambas categorías si también ocupa el primer lugar en División 2.
+            Una participante puede recibir el premio de su división general y el de Mujeres División 1 o Mujeres División 2 si ocupa el primer lugar en ambos rankings y se cumple el mínimo de participación de la categoría femenina.
           </div>
         </section>
 

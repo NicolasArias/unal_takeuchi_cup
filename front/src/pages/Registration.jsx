@@ -10,7 +10,7 @@ export default function Registration() {
         <h1 className="page-title animate-flicker">Registro</h1>
         <p className="page-subtitle">
           Inscríbete a la Copa Takeuchi — Vacacional Fin de Año 2026.
-          Abierta a integrantes de la UNAL y participantes externos.
+          División 1 está abierta a participantes avanzados de toda Colombia.
         </p>
       </header>
 
@@ -63,7 +63,7 @@ export default function Registration() {
           </ol>
           <div className="registration-open-note">
             <strong>¿No perteneces a la UNAL?</strong>
-            <span>También puedes participar. Externos tiene su propia categoría y ranking.</span>
+            <span>Si tienes nivel avanzado, puedes participar en División 1 sin importar tu afiliación. Si eres principiante o intermedio, puedes participar en Externos División 2 si no has competido en dos o más regionales.</span>
           </div>
           <Link className="registration-rules-link" to="/rules#categorias-divisiones">
             Consulta las categorías y el reglamento
