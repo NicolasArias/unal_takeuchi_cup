@@ -444,8 +444,15 @@ tr:hover td {
 /* --- RULES PAGE --- */
 .rules-layout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   margin-top: 2rem;
+  min-width: 0;
+}
+
+.rules-layout > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .rules-layout .rules-section {
@@ -470,9 +477,12 @@ tr:hover td {
   gap: 0.75rem;
   color: var(--neon-cyan);
   font-size: clamp(1.35rem, 3vw, 1.85rem);
+  letter-spacing: clamp(1px, 0.5vw, 3px);
   line-height: 1.25;
   text-shadow: 0 0 8px rgba(0, 255, 255, 0.45);
   margin-bottom: 1.25rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .rules-section h2 span {
@@ -485,9 +495,10 @@ tr:hover td {
 .rules-section h3 {
   color: var(--text-main);
   font-size: 1.05rem;
-  letter-spacing: 1.5px;
+  letter-spacing: clamp(0.5px, 0.35vw, 1.5px);
   margin: 1.75rem 0 0.75rem;
   text-shadow: 0 0 6px rgba(255, 255, 255, 0.2);
+  overflow-wrap: anywhere;
 }
 
 .rules-section p,
@@ -495,6 +506,7 @@ tr:hover td {
 .rules-instagram p {
   color: var(--text-muted);
   line-height: 1.75;
+  overflow-wrap: anywhere;
 }
 
 .rules-section a,
@@ -514,7 +526,7 @@ tr:hover td {
 
 .rules-list,
 .rules-ordered-list {
-  margin-left: 1.25rem;
+  margin-left: clamp(0.5rem, 3vw, 1.25rem);
 }
 
 .rules-list {
@@ -549,11 +561,12 @@ tr:hover td {
 
 .rules-callout {
   margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
+  padding: clamp(0.75rem, 3vw, 1rem) clamp(0.75rem, 4vw, 1.25rem);
   border-left: 3px solid var(--neon-cyan);
   background: rgba(0, 255, 255, 0.07);
   color: var(--text-main);
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .rules-callout strong {
@@ -622,12 +635,14 @@ tr:hover td {
 }
 
 .rules-table-wrap {
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
   margin: 1.25rem 0 0.5rem;
   border: 1px solid var(--neon-purple);
   background: rgba(5, 5, 8, 0.82);
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
 }
 
 .rules-table {
@@ -823,7 +838,7 @@ footer {
   }
 
   .rules-table {
-    min-width: 420px;
+    min-width: 400px;
   }
 
   .rules-table th,
