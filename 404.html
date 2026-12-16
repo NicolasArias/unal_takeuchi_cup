@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirigiendo...</title>
+  </head>
+  <body>
+    <script>
+      const basePath = new URL('./', window.location.href).pathname;
+      const requestedRoute =
+        window.location.pathname.slice(basePath.length) +
+        window.location.search +
+        window.location.hash;
+      window.location.replace(
+        `${basePath}?__spa=${encodeURIComponent(requestedRoute)}`
+      );
+    </script>
+  </body>
+</html>
