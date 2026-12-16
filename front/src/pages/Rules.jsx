@@ -29,14 +29,11 @@ const positionPoints = [
 export default function Rules() {
   useEffect(() => {
     const scrollToSection = () => {
-      const hash = window.location.hash;
-      const secondHashIndex = hash.indexOf('#', 1);
-
-      if (secondHashIndex === -1) {
+      const sectionId = decodeURIComponent(window.location.hash.slice(1));
+      if (!sectionId) {
         return;
       }
 
-      const sectionId = decodeURIComponent(hash.slice(secondHashIndex + 1));
       const section = document.getElementById(sectionId);
 
       if (section) {

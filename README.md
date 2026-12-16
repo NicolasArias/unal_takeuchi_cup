@@ -32,6 +32,10 @@ npm run lint
 npm run preview
 ```
 
+## Frontend Routes
+
+The frontend uses clean paths such as `/unal_takeuchi_cup/about`. GitHub Pages serves the app from the repository subpath, so keep `front/public/404.html` in place to restore direct visits to nested routes. Older hash URLs such as `/unal_takeuchi_cup/#/about` are redirected to the matching clean path.
+
 ## Season Source Data
 
 Each season is defined by a `data.json` file under `scripts/<stage>/`. This is the source data used by the standings generator:

@@ -1,45 +1,74 @@
 import { Link } from 'react-router-dom';
 
-export default function Registration() {
-  // Replace with the actual Google Form link when available
-  const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSfRPEFmxR-LLK6Y13GtzVVU3Diux-VUnkcl4rqRl2wYjUs0dg/viewform?usp=sharing&ouid=112318199822184330067"; 
+const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdv7E_-GNUExebJrUGYBQpDS_mr-mMCMZbHHyC79KfEV3C4WA/viewform?usp=header";
 
+export default function Registration() {
   return (
     <>
-      <div className="page-header">
+      <header className="page-header animate-fade-in">
         <h1 className="page-title animate-flicker">Registro</h1>
-        <p className="page-subtitle">Forma parte de la historia de la Copa Takeuchi.</p>
-      </div>
-
-      <div className="card animate-fade-up delay-100">
-        <div style={{ marginBottom: '2rem' }}>
-          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="neon-icon-pink" style={{ marginBottom: '1.5rem' }}>
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-          </svg>
-          <h2 style={{ marginBottom: '1rem' }}>Inscríbete a la COPA TAKEUCHI</h2>
-          <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', lineHeight: '1.6', marginBottom: '2rem' }}>
-            El proceso de registro se realiza a través de <strong>Google Forms</strong>. 
-            Es requisito indispensable iniciar sesión con tu <strong>correo institucional (@unal.edu.co)</strong> para completar la inscripción.
-          </p>
-        </div>
-
-        <a 
-          href={googleFormUrl} 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="btn btn-primary" 
-          style={{ 
-            fontSize: '1.2rem', 
-            padding: '1rem 3rem', 
-            display: 'inline-block'
-          }}
-        >
-          Ir al Formulario de Registro
-        </a>
-
-        <p style={{ marginTop: '2rem', fontSize: '0.9rem', color: 'var(--text-muted)' }}>
-          ¿Tienes dudas sobre los requisitos? <Link to="/rules" style={{ color: 'var(--primary)', textDecoration: 'underline' }}>Revisa el FAQ</Link>
+        <p className="page-subtitle">
+          Inscríbete a la Copa Takeuchi — Vacacional Fin de Año 2026.
+          Abierta a integrantes de la UNAL y participantes externos.
         </p>
+      </header>
+
+      <div className="registration-layout">
+        <section className="registration-card registration-main card animate-fade-up" aria-labelledby="registration-heading">
+          <div className="registration-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <p className="registration-eyebrow">Inscripción oficial</p>
+          <h2 id="registration-heading">Reserva tu lugar en la Copa</h2>
+          <p className="registration-description">
+            Completa el formulario con tu usuario de AtCoder y un correo electrónico de contacto válido.
+            No necesitas un correo institucional para participar.
+          </p>
+          <a
+            href={googleFormUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-primary registration-cta"
+          >
+            Abrir formulario de inscripción
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M15 3h6v6" />
+              <path d="m10 14 11-11" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            </svg>
+          </a>
+          <p className="registration-link-note">El formulario se abrirá en una pestaña nueva.</p>
+        </section>
+
+        <aside className="registration-card registration-details card animate-fade-up" aria-label="Requisitos para la inscripción">
+          <h2>Antes de inscribirte</h2>
+          <ol className="registration-checklist">
+            <li>
+              <span className="registration-step">1</span>
+              <span><strong>Ten una cuenta de AtCoder.</strong> Usarás la misma cuenta durante toda la Copa.</span>
+            </li>
+            <li>
+              <span className="registration-step">2</span>
+              <span><strong>Recuerda tu nombre de usuario</strong> de AtCoder; lo necesitarás en el formulario.</span>
+            </li>
+            <li>
+              <span className="registration-step">3</span>
+              <span><strong>Indica un correo de contacto válido.</strong> No tiene que ser institucional.</span>
+            </li>
+          </ol>
+          <div className="registration-open-note">
+            <strong>¿No perteneces a la UNAL?</strong>
+            <span>También puedes participar. Externos tiene su propia categoría y ranking.</span>
+          </div>
+          <Link className="registration-rules-link" to="/rules#categorias-divisiones">
+            Consulta las categorías y el reglamento
+            <span aria-hidden="true">→</span>
+          </Link>
+        </aside>
       </div>
     </>
   );

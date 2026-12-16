@@ -16,9 +16,22 @@ function App() {
       <div className="scanlines"></div>
       <nav className="navbar">
         <div className="nav-container">
-          <NavLink to="/" className="nav-brand" onClick={closeMenu}>
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
-            Copa Takeuchi
+          <NavLink to="/" className="nav-brand" onClick={closeMenu} aria-label="Copa Takeuchi, inicio">
+            <span className="nav-brand-icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M9 5h14v6a7 7 0 0 1-14 0V5Z" />
+                <path d="M9 8H6a3 3 0 0 0 0 6h4m13-6h3a3 3 0 0 1 0 6h-4" />
+                <path d="M16 18v5m-3 0h6m-8 4h10" />
+                <path className="nav-brand-code" d="m14 8-2 2 2 2m4-4 2 2-2 2" />
+              </svg>
+            </span>
+            <span className="nav-brand-copy">
+              <span className="nav-brand-title">
+                <span className="nav-brand-kicker">Copa</span>
+                <span className="nav-brand-name">Takeuchi</span>
+              </span>
+              <span className="nav-brand-tagline">Programación competitiva</span>
+            </span>
           </NavLink>
           <button
             type="button"
