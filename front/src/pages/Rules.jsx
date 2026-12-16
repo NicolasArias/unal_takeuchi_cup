@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import ScoringSimulation from '../components/ScoringSimulation';
 
 const upsolvingExample = [
   ["A", "100", "20"],
@@ -224,9 +225,7 @@ export default function Rules() {
             <li>Determinar los ganadores de cada categoría.</li>
           </ol>
 
-          <div className="rules-callout">
-            <strong>Ejemplo ilustrativo:</strong> 300 Puntos de AtCoder durante el contest + 140 de bonificación por upsolving = 440 de puntaje de desempeño, posición 1.º y 25 Puntos de la Copa. Los valores reales dependen de cada contest.
-          </div>
+          <ScoringSimulation />
         </section>
 
         <section id="puntaje-desempeno" className="rules-section card animate-fade-up" aria-labelledby="performance-heading">
