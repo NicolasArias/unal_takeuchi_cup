@@ -158,13 +158,13 @@ function PositionLabel({ position }) {
 
 export default function ScoringSimulation() {
   const [currentStageIndex, setCurrentStageIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [isMobile, setIsMobile] = useState(
     () => window.matchMedia('(max-width: 760px)').matches,
   );
   const [mobileView, setMobileView] = useState('explanation');
   const participantElements = useRef(new Map());
   const previousPositions = useRef(new Map());
+  const progressRef = useRef(null);
   const currentStage = stages[currentStageIndex];
   const showsResults = !isMobile || mobileView === 'results';
   const standingsStage = showsResults
@@ -200,28 +200,18 @@ export default function ScoringSimulation() {
     return () => mediaQuery.removeEventListener('change', handleViewportChange);
   }, []);
 
-  useEffect(() => {
-    if (!isPlaying) {
-      return undefined;
+  const scrollToProgress = () => {
+    if (!isMobile) {
+      return;
     }
 
-    const timerId = window.setTimeout(() => {
-      if (isMobile && mobileView === 'explanation') {
-        setMobileView('results');
-        return;
-      }
-
-      if (currentStageIndex === stages.length - 1) {
-        setIsPlaying(false);
-        return;
-      }
-
-      setCurrentStageIndex(currentStageIndex + 1);
-      setMobileView('explanation');
-    }, 3200);
-
-    return () => window.clearTimeout(timerId);
-  }, [currentStageIndex, isMobile, isPlaying, mobileView]);
+    window.requestAnimationFrame(() => {
+      progressRef.current?.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  };
 
   useLayoutEffect(() => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -274,48 +264,37 @@ export default function ScoringSimulation() {
   }, [isMobile, standings]);
 
   const goToStage = (stageIndex) => {
-    setIsPlaying(false);
     setCurrentStageIndex(stageIndex);
     setMobileView('explanation');
+    scrollToProgress();
   };
 
   const goToPreviousView = () => {
-    setIsPlaying(false);
     if (isMobile && mobileView === 'results') {
       setMobileView('explanation');
+      scrollToProgress();
       return;
     }
 
     if (currentStageIndex > 0) {
       setCurrentStageIndex(currentStageIndex - 1);
       setMobileView(isMobile ? 'results' : 'explanation');
+      scrollToProgress();
     }
   };
 
   const goToNextView = () => {
-    setIsPlaying(false);
     if (isMobile && mobileView === 'explanation') {
       setMobileView('results');
+      scrollToProgress();
       return;
     }
 
     if (currentStageIndex < stages.length - 1) {
       setCurrentStageIndex(currentStageIndex + 1);
       setMobileView('explanation');
+      scrollToProgress();
     }
-  };
-
-  const togglePlayback = () => {
-    if (isPlaying) {
-      setIsPlaying(false);
-      return;
-    }
-
-    if (currentStageIndex === stages.length - 1) {
-      setCurrentStageIndex(0);
-      setMobileView('explanation');
-    }
-    setIsPlaying(true);
   };
 
   const progressValue = isMobile
@@ -367,7 +346,7 @@ export default function ScoringSimulation() {
         {announcement}
       </div>
 
-      <div className="scoring-simulation-progress">
+      <div className="scoring-simulation-progress" ref={progressRef}>
         <div
           className="scoring-simulation-progress-track"
           role="progressbar"
@@ -560,7 +539,7 @@ export default function ScoringSimulation() {
         </div>
       </div>
 
-      <div className="scoring-simulation-controls" role="group" aria-label="Controles de la simulación">
+      <div className="scoring-simulation-controls" role="group" aria-label="Navegación de la simulación">
         <button
           type="button"
           className="scoring-simulation-control control-secondary"
@@ -572,14 +551,6 @@ export default function ScoringSimulation() {
         <button
           type="button"
           className="scoring-simulation-control control-primary"
-          aria-pressed={isPlaying}
-          onClick={togglePlayback}
-        >
-          {isPlaying ? 'Pausar' : currentStageIndex === stages.length - 1 ? 'Reproducir de nuevo' : 'Reproducir'}
-        </button>
-        <button
-          type="button"
-          className="scoring-simulation-control control-secondary"
           onClick={goToNextView}
           disabled={nextDisabled}
         >

@@ -520,6 +520,10 @@
 }
 
 @media (max-width: 760px) {
+  .scoring-simulation-progress {
+    scroll-margin-top: 5rem;
+  }
+
   .scoring-simulation-header .scoring-simulation-mobile-instruction {
     display: block;
     margin-top: 0.5rem;
