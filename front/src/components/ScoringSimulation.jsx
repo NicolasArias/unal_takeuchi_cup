@@ -30,6 +30,10 @@ const stages = [
     title: 'Finaliza el contest',
     description: 'Los problemas resueltos durante el contest otorgan el 100 % de sus Puntos de AtCoder. Sin upsolving, el puntaje de desempeño inicial es igual a esos puntos.',
     anaSolvedProblems: 0,
+    highlights: {
+      ana: ['atcoder', 'performance', 'cupPoints'],
+      carlos: ['atcoder', 'performance', 'cupPoints'],
+    },
   },
   {
     id: 'ana-solves-d',
@@ -39,6 +43,9 @@ const stages = [
     description: 'Después del contest, Ana obtiene Accepted en el problema D. La bonificación corresponde al 20 % de su valor original de 400 puntos.',
     anaSolvedProblems: 1,
     problemSolved: 'D',
+    highlights: {
+      ana: ['bonus', 'performance'],
+    },
   },
   {
     id: 'ana-solves-f',
@@ -48,6 +55,10 @@ const stages = [
     description: 'Ana obtiene Accepted también en el problema F. Su bonificación se suma a la obtenida por D; en los resultados verás cómo afecta el ranking.',
     anaSolvedProblems: 2,
     problemSolved: 'F',
+    highlights: {
+      ana: ['bonus', 'performance', 'rank', 'cupPoints'],
+      carlos: ['rank', 'cupPoints'],
+    },
   },
   {
     id: 'cup-points-update',
@@ -57,6 +68,10 @@ const stages = [
     description: 'La posición actual determina una nueva asignación de Puntos de la Copa. La asignación anterior se reemplaza, no se suma a la nueva.',
     anaSolvedProblems: 2,
     showAllocationChange: true,
+    highlights: {
+      ana: ['cupPoints'],
+      carlos: ['cupPoints'],
+    },
   },
   {
     id: 'period-closed',
@@ -66,6 +81,10 @@ const stages = [
     description: 'La herramienta realiza la última actualización. Las posiciones y los Puntos de la Copa quedan definitivos para la ronda.',
     anaSolvedProblems: 2,
     isFinal: true,
+    highlights: {
+      ana: ['cupPoints'],
+      carlos: ['cupPoints'],
+    },
   },
 ];
 
@@ -186,9 +205,18 @@ export default function ScoringSimulation() {
   const solvedBonus = solvedProblem
     ? Math.round(solvedProblem.originalPoints * UPSOLVING_RATE)
     : 0;
-  const changedPositions = showsResults && currentStageIndex >= 2
+  const changedPositions = showsResults && currentStageIndex === 2
     ? standings.filter((participant) => initialById.get(participant.id).position !== participant.position)
     : [];
+  const hasHighlight = (participantId, field) => currentStage.highlights?.[participantId]?.includes(field) ?? false;
+  const isInitialStage = currentStageIndex === 0;
+  const cupPointsChangeLabel = isInitialStage
+    ? 'Asignados'
+    : currentStage.isFinal
+      ? 'Consolidados'
+      : currentStage.showAllocationChange
+        ? 'Reasignados'
+        : 'Actualizados';
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 760px)');
@@ -387,7 +415,7 @@ export default function ScoringSimulation() {
       >
         <div className="scoring-simulation-stage-meta">
           <span>Resultados de la etapa {currentStageIndex + 1}</span>
-          <span className={`scoring-simulation-status${currentStage.isFinal ? ' is-final' : ''}`}>
+          <span className={`scoring-simulation-status${currentStage.isFinal ? ' is-final is-highlighted' : ''}`}>
             {currentStage.isFinal ? 'Resultados definitivos' : 'Ranking provisional'}
           </span>
         </div>
@@ -402,8 +430,11 @@ export default function ScoringSimulation() {
           </p>
         )}
         {currentStage.showAllocationChange && (
-          <div className="scoring-simulation-allocation">
-            <strong>Asignación anterior → nueva</strong>
+          <div className="scoring-simulation-allocation is-highlighted">
+            <strong>
+              Asignación anterior → nueva
+              <span className="scoring-simulation-change-tag">Se reemplaza</span>
+            </strong>
             {standings.map((participant) => (
               <div className="scoring-simulation-allocation-row" key={participant.id}>
                 <span>{participant.name}</span>
@@ -425,7 +456,7 @@ export default function ScoringSimulation() {
         <div className="scoring-simulation-stage">
           <div className="scoring-simulation-stage-meta">
             <span>Etapa {currentStageIndex + 1} / {stages.length}</span>
-            <span className={`scoring-simulation-status${currentStage.isFinal ? ' is-final' : ''}`}>
+            <span className={`scoring-simulation-status${currentStage.isFinal ? ' is-final is-highlighted' : ''}`}>
               {currentStage.isFinal ? 'Resultados definitivos' : 'Ranking provisional'}
             </span>
           </div>
@@ -433,8 +464,11 @@ export default function ScoringSimulation() {
           <p>{currentStage.description}</p>
 
           {solvedProblem && (
-            <div className="scoring-simulation-bonus-callout">
-              <strong>Bonificación por upsolving</strong>
+            <div className="scoring-simulation-bonus-callout is-highlighted">
+              <strong>
+                Bonificación por upsolving
+                <span className="scoring-simulation-change-tag">Nuevo cálculo</span>
+              </strong>
               <span>
                 {solvedProblem.originalPoints} × {Math.round(UPSOLVING_RATE * 100)} % = {solvedBonus} puntos
               </span>
@@ -455,8 +489,11 @@ export default function ScoringSimulation() {
           )}
 
           {currentStage.showAllocationChange && !isMobile && (
-            <div className="scoring-simulation-allocation">
-              <strong>Asignación anterior → nueva</strong>
+            <div className="scoring-simulation-allocation is-highlighted">
+              <strong>
+                Asignación anterior → nueva
+                <span className="scoring-simulation-change-tag">Se reemplaza</span>
+              </strong>
               {standings.map((participant) => (
                 <div className="scoring-simulation-allocation-row" key={participant.id}>
                   <span>{participant.name}</span>
@@ -487,6 +524,12 @@ export default function ScoringSimulation() {
             <h4>Ranking de desempeño</h4>
             <span>Escenario ficticio</span>
           </div>
+          {isInitialStage && (
+            <p className="scoring-simulation-change-legend">
+              <span className="scoring-simulation-change-tag">Valor inicial</span>
+              para AtCoder y desempeño; los Puntos de la Copa se asignan por posición.
+            </p>
+          )}
           <ol className="scoring-simulation-standings" aria-label="Participantes ordenados por puntaje de desempeño">
             {standings.map((participant) => (
               <li
@@ -502,22 +545,45 @@ export default function ScoringSimulation() {
                 aria-label={`${PositionLabel({ position: participant.position })} lugar: ${participant.name}`}
               >
                 <div className="scoring-simulation-participant-heading">
-                  <span className="scoring-simulation-rank" aria-hidden="true">
+                  <span
+                    className={`scoring-simulation-rank${hasHighlight(participant.id, 'rank') ? ' is-highlighted' : ''}`}
+                    aria-hidden="true"
+                  >
                     <PositionLabel position={participant.position} />
                   </span>
-                  <h5>{participant.name}</h5>
-                  <span className="scoring-simulation-cup-points">
-                    <span>Puntos de la Copa</span>
+                  <h5>
+                    {participant.name}
+                    {hasHighlight(participant.id, 'rank') && (
+                      <span className="scoring-simulation-change-tag">Ranking cambió</span>
+                    )}
+                  </h5>
+                  <span className={`scoring-simulation-cup-points${hasHighlight(participant.id, 'cupPoints') ? ' is-highlighted' : ''}`}>
+                    <span className="scoring-simulation-cup-label">
+                      <span>Puntos de la Copa</span>
+                      {hasHighlight(participant.id, 'cupPoints') && (
+                        <span className="scoring-simulation-change-tag">{cupPointsChangeLabel}</span>
+                      )}
+                    </span>
                     <strong><AnimatedNumber value={participant.cupPoints} /></strong>
                   </span>
                 </div>
                 <dl className="scoring-simulation-metrics">
-                  <div className="scoring-simulation-metric metric-atcoder">
-                    <dt>Puntos de AtCoder</dt>
+                  <div className={`scoring-simulation-metric metric-atcoder${hasHighlight(participant.id, 'atcoder') ? ' is-highlighted' : ''}`}>
+                    <dt>
+                      Puntos de AtCoder
+                      {hasHighlight(participant.id, 'atcoder') && !isInitialStage && (
+                        <span className="scoring-simulation-change-tag">Actualizado</span>
+                      )}
+                    </dt>
                     <dd><AnimatedNumber value={participant.contestPoints} /></dd>
                   </div>
-                  <div className="scoring-simulation-metric metric-bonus">
-                    <dt>Bonificación por upsolving</dt>
+                  <div className={`scoring-simulation-metric metric-bonus${hasHighlight(participant.id, 'bonus') ? ' is-highlighted' : ''}`}>
+                    <dt>
+                      Bonificación por upsolving
+                      {hasHighlight(participant.id, 'bonus') && (
+                        <span className="scoring-simulation-change-tag">Actualizada</span>
+                      )}
+                    </dt>
                     <dd><AnimatedNumber value={participant.bonusPoints} /></dd>
                     {participant.bonusDetails.length > 0 && (
                       <small>
@@ -525,8 +591,13 @@ export default function ScoringSimulation() {
                       </small>
                     )}
                   </div>
-                  <div className="scoring-simulation-metric metric-performance">
-                    <dt>Puntaje de desempeño</dt>
+                  <div className={`scoring-simulation-metric metric-performance${hasHighlight(participant.id, 'performance') ? ' is-highlighted' : ''}`}>
+                    <dt>
+                      Puntaje de desempeño
+                      {hasHighlight(participant.id, 'performance') && !isInitialStage && (
+                        <span className="scoring-simulation-change-tag">Actualizado</span>
+                      )}
+                    </dt>
                     <dd><AnimatedNumber value={participant.performancePoints} /></dd>
                   </div>
                 </dl>
