@@ -6,8 +6,8 @@ Website and standings tools for the UNAL Takeuchi Cup, a competitive programming
 
 - `front/`: React and Vite website.
 - `front/src/pages/`: website pages, including the home page and standings.
-- `front/src/data/seasons/`: generated season standings as JSON files.
-- `front/src/data/mockStandings.js`: frontend season data loader that discovers season JSON files automatically.
+- `front/public/seasons/`: generated season standings as JSON files and their index.
+- `front/src/hooks/useSeasonStandings.js`: frontend loader that fetches season data without caching and refreshes it periodically.
 - `scripts/<stage>/data.json`: contest list, point distribution, and participants for a season.
 - `scripts/generate_standings.py`: division-aware standings generator for any season stage.
 
@@ -57,7 +57,7 @@ Each season is defined by a `data.json` file under `scripts/<stage>/`. This is t
 - `points`: points awarded by position within each division.
 - `participants`: registered AtCoder handles and their division. Division `1` is advanced/intermediate and division `2` is beginner.
 
-The generator uses this source file to create the season standings. Participants who do not submit in a processed contest receive `0` for that stage.
+The generator uses this source file to create the season standings in `front/public/seasons/` and updates its `index.json`. Participants who do not submit in a processed contest receive `0` for that stage.
 
 ## Adding A New Season
 
@@ -77,7 +77,7 @@ scripts/2027_I/data.json
 
 The `data.json` file must contain the contest IDs, point distribution, and participants for that season. Copy the structure of `scripts/2026_II/data.json` and update its values.
 
-No workflow or frontend registry change is required. The standings generator automatically finds the latest valid season folder, and the frontend automatically discovers the generated JSON file in `front/src/data/seasons/`.
+No workflow or frontend registry change is required. The standings generator automatically finds the latest valid season folder, creates the corresponding JSON in `front/public/seasons/`, and refreshes the index used by the frontend.
 
 ## Generate Season Standings
 
@@ -96,7 +96,7 @@ python scripts/generate_standings.py 2026_II
 ```
 
 ```text
-front/src/data/seasons/Season_2026_II.json
+front/public/seasons/Season_2026_II.json
 ```
 
 Its behavior is division-aware:
@@ -113,7 +113,7 @@ After generating a new season manually, run the frontend lint and build commands
 
 The [cron-job.org](https://cron-job.org/) job triggers `.github/workflows/update_season_standings.yml` using the `workflow_dispatch` event. The configured cron expression, `*/10 7-9 * * */6`, runs every 10 minutes during hours 07:00 through 09:59 on the configured day interval. The generator finds the latest season folder containing `data.json`, generates its standings, and commits only changed output.
 
-The workflow can also be started manually from the repository's **Actions** tab. It commits and pushes the matching `Season_<stage>.json` only when the generated standings change.
+The workflow can also be started manually from the repository's **Actions** tab. It commits and pushes the matching `Season_<stage>.json` and season index only when the generated standings change. The deployed site fetches those static JSON files without using the browser cache and refreshes the results every minute.
 
 ## Updating Participants
 

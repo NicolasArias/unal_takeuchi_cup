@@ -1,7 +1,7 @@
 import './Home.css';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { mockStandingsData } from '../data/mockStandings';
+import useSeasonStandings from '../hooks/useSeasonStandings';
 import DivisionTabs from '../components/DivisionTabs';
 import StandingsTable from '../components/StandingsTable';
 import TournamentCountdown from '../components/TournamentCountdown';
@@ -11,10 +11,11 @@ import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 export default function Home() {
   const tournamentStatus = useTournamentCountdown();
   const tournamentStarted = tournamentStatus.phase !== 'upcoming';
-  const seasons = Object.keys(mockStandingsData).reverse();
-  const [selectedSeason, setSelectedSeason] = useState(seasons[0]);
+  const { standingsData, seasons, isLoading, error } = useSeasonStandings();
+  const [selectedSeason, setSelectedSeason] = useState(null);
+  const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
-  const seasonData = mockStandingsData[selectedSeason];
+  const seasonData = standingsData[activeSeason];
   const categories = getDivisionCategories(seasonData);
   const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
   const visibleData = getDivisionRows(seasonData, activeCategory);
@@ -71,9 +72,10 @@ export default function Home() {
         <label className="home-season-control">
           <span>Temporada</span>
           <select
-            value={selectedSeason}
+            value={activeSeason ?? ''}
             onChange={(event) => setSelectedSeason(event.target.value)}
             aria-label="Selecciona una temporada"
+            disabled={isLoading || seasons.length === 0}
           >
             {seasons.map(season => (
               <option key={season} value={season}>{season}</option>
@@ -87,7 +89,16 @@ export default function Home() {
           onSelect={setSelectedCategoryId}
         />
 
-        {topCompetitors && topCompetitors.length > 0 ? (
+        {error ? (
+          <div className="home-empty-state" role="alert">
+            <h3>No se pudieron cargar los resultados</h3>
+            <p>{error}</p>
+          </div>
+        ) : isLoading ? (
+          <div className="home-empty-state" role="status">
+            <h3>Cargando resultados...</h3>
+          </div>
+        ) : topCompetitors.length > 0 ? (
           <StandingsTable rows={topCompetitors} />
         ) : (
           <div className="home-empty-state" role="status">

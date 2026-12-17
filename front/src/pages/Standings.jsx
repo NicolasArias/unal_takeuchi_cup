@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { mockStandingsData } from '../data/mockStandings';
+import useSeasonStandings from '../hooks/useSeasonStandings';
 import DivisionTabs from '../components/DivisionTabs';
 import StandingsTable from '../components/StandingsTable';
 import TournamentCountdown from '../components/TournamentCountdown';
@@ -8,13 +8,14 @@ import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Standings() {
   const tournamentStatus = useTournamentCountdown();
-  const seasons = Object.keys(mockStandingsData).reverse();
-  const [selectedSeason, setSelectedSeason] = useState(seasons[0]);
-  const mockData = mockStandingsData[selectedSeason];
+  const { standingsData, seasons, isLoading, error } = useSeasonStandings();
+  const [selectedSeason, setSelectedSeason] = useState(null);
+  const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
+  const seasonData = standingsData[activeSeason];
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
-  const categories = getDivisionCategories(mockData);
+  const categories = getDivisionCategories(seasonData);
   const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
-  const visibleData = getDivisionRows(mockData, activeCategory);
+  const visibleData = getDivisionRows(seasonData, activeCategory);
 
   return (
     <>
@@ -28,8 +29,9 @@ export default function Standings() {
           <p className="page-subtitle" style={{ margin: 0, marginTop: '0.5rem', textAlign: 'left' }}>Tabla de posiciones actual en todas las etapas de AtCoder.</p>
         </div>
         <select
-          value={selectedSeason}
+          value={activeSeason ?? ''}
           onChange={(e) => setSelectedSeason(e.target.value)}
+          disabled={isLoading || seasons.length === 0}
           style={{
             fontSize: '1rem',
             padding: '0.6rem 1.2rem',
@@ -49,7 +51,11 @@ export default function Standings() {
         </select>
       </div>
 
-      {mockData && mockData.length > 0 ? (
+      {error ? (
+        <p role="alert">No se pudieron cargar los resultados: {error}</p>
+      ) : isLoading ? (
+        <p role="status">Cargando resultados...</p>
+      ) : seasonData && seasonData.length > 0 ? (
         <>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.8rem' }}>
             <span style={{ color: 'var(--neon-green)', fontSize: '0.9rem', letterSpacing: '1px', textShadow: '0 0 5px var(--neon-green)' }}>

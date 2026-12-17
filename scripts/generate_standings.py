@@ -279,11 +279,19 @@ def main() -> None:
 
     standings, label = build_standings(data_path)
     output_name = f"Season_{stage}_{label}.json" if label is not None else f"Season_{stage}.json"
-    output_path = PROJECT_ROOT / "front" / "src" / "data" / "seasons" / output_name
+    output_path = PROJECT_ROOT / "front" / "public" / "seasons" / output_name
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as output_file:
         json.dump(standings, output_file, ensure_ascii=False, indent=2)
         output_file.write("\n")
+
+    season_files = sorted(
+        path.name for path in output_path.parent.glob("Season_*.json")
+    )
+    index_path = output_path.parent / "index.json"
+    with index_path.open("w", encoding="utf-8") as index_file:
+        json.dump(season_files, index_file, ensure_ascii=False, indent=2)
+        index_file.write("\n")
     print(f"Wrote {len(standings)} participants to {output_path}")
 
 
