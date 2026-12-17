@@ -1,0 +1,452 @@
+[
+  {
+    "username": "jostos",
+    "division": 1,
+    "totalPoints": 155,
+    "stages": [
+      25,
+      14,
+      12,
+      14,
+      25,
+      25,
+      20,
+      20
+    ]
+  },
+  {
+    "username": "JuanDav111__",
+    "division": 1,
+    "totalPoints": 134,
+    "stages": [
+      17,
+      12,
+      14,
+      17,
+      20,
+      20,
+      17,
+      17
+    ]
+  },
+  {
+    "username": "Anfelesan",
+    "division": 1,
+    "totalPoints": 109,
+    "stages": [
+      0,
+      17,
+      17,
+      25,
+      0,
+      0,
+      25,
+      25
+    ]
+  },
+  {
+    "username": "dani_iel",
+    "division": 1,
+    "totalPoints": 70,
+    "stages": [
+      0,
+      25,
+      25,
+      20,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "NoxBorealis",
+    "division": 1,
+    "totalPoints": 40,
+    "stages": [
+      0,
+      20,
+      20,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "tomagotchi",
+    "division": 1,
+    "totalPoints": 30,
+    "stages": [
+      20,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "sankiago",
+    "division": 1,
+    "totalPoints": 17,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "Casala",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "tklmkn",
+    "division": 2,
+    "totalPoints": 151,
+    "stages": [
+      17,
+      14,
+      14,
+      17,
+      14,
+      25,
+      25,
+      25
+    ]
+  },
+  {
+    "username": "ivant",
+    "division": 2,
+    "totalPoints": 146,
+    "stages": [
+      20,
+      17,
+      20,
+      20,
+      12,
+      17,
+      20,
+      20
+    ]
+  },
+  {
+    "username": "javvargasme",
+    "division": 2,
+    "totalPoints": 133,
+    "stages": [
+      12,
+      25,
+      17,
+      14,
+      17,
+      14,
+      17,
+      17
+    ]
+  },
+  {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 109,
+    "stages": [
+      14,
+      9,
+      9,
+      25,
+      20,
+      20,
+      0,
+      12
+    ]
+  },
+  {
+    "username": "crisleoc",
+    "division": 2,
+    "totalPoints": 105,
+    "stages": [
+      25,
+      20,
+      25,
+      10,
+      25,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "Asternold",
+    "division": 2,
+    "totalPoints": 70,
+    "stages": [
+      10,
+      10,
+      0,
+      12,
+      0,
+      10,
+      14,
+      14
+    ]
+  },
+  {
+    "username": "Santycr123",
+    "division": 2,
+    "totalPoints": 33,
+    "stages": [
+      0,
+      0,
+      12,
+      9,
+      0,
+      12,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "AlexDemon",
+    "division": 2,
+    "totalPoints": 25,
+    "stages": [
+      7,
+      12,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "jugilor",
+    "division": 2,
+    "totalPoints": 22,
+    "stages": [
+      4,
+      4,
+      7,
+      7,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "julianfpo",
+    "division": 2,
+    "totalPoints": 22,
+    "stages": [
+      6,
+      0,
+      8,
+      8,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "rcoon084",
+    "division": 2,
+    "totalPoints": 22,
+    "stages": [
+      4,
+      8,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "Dutano",
+    "division": 2,
+    "totalPoints": 14,
+    "stages": [
+      4,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "julropi25",
+    "division": 2,
+    "totalPoints": 14,
+    "stages": [
+      8,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "cristoferOrdonez",
+    "division": 2,
+    "totalPoints": 9,
+    "stages": [
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "Juancho07",
+    "division": 2,
+    "totalPoints": 7,
+    "stages": [
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "AndresRami",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "bgeorg7",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "C8rl8s",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "etrianad",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "isdelgador",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "jmontanaa",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "username": "mohos_risitas",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]
