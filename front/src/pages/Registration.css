@@ -73,6 +73,20 @@
   flex: 0 0 auto;
 }
 
+.registration-cta:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  filter: grayscale(0.45);
+}
+
+.registration-cta:disabled:hover {
+  background: transparent;
+  color: var(--neon-pink);
+  box-shadow: none;
+  transform: none;
+}
+
 .registration-link-note {
   margin-top: 0.85rem;
   color: var(--text-muted);

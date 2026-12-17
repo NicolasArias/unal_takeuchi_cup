@@ -1,0 +1,117 @@
+.tournament-countdown {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  text-align: center;
+  --countdown-accent: var(--neon-cyan);
+  border-color: var(--countdown-accent);
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.22);
+}
+
+.tournament-countdown--running {
+  --countdown-accent: var(--neon-pink);
+  box-shadow: 0 0 20px rgba(255, 0, 255, 0.22);
+}
+
+.tournament-countdown--ended {
+  --countdown-accent: var(--neon-green);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.18);
+}
+
+.tournament-countdown-eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--countdown-accent);
+  font-family: var(--font-header);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tournament-countdown h2 {
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+  font-size: clamp(1.25rem, 3.5vw, 2rem);
+  line-height: 1.4;
+}
+
+.tournament-countdown-units {
+  display: grid;
+  max-width: 720px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0 auto 1.25rem;
+}
+
+.tournament-countdown-unit {
+  display: grid;
+  min-width: 0;
+  gap: 0.5rem;
+  padding: clamp(0.75rem, 2vw, 1.25rem) 0.5rem;
+  border: 1px solid var(--countdown-accent);
+  background: rgba(5, 5, 8, 0.65);
+}
+
+.tournament-countdown-value {
+  color: var(--countdown-accent);
+  font-family: var(--font-retro);
+  font-size: clamp(0.8rem, 3vw, 1.5rem);
+  text-shadow: 0 0 8px var(--countdown-accent);
+}
+
+.tournament-countdown-label {
+  color: var(--text-muted);
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+  font-weight: 700;
+}
+
+.tournament-countdown-status {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.tournament-countdown--ended .tournament-countdown-status {
+  color: var(--countdown-accent);
+  font-weight: 700;
+}
+
+.tournament-countdown--compact {
+  margin-bottom: 0;
+  padding: 1rem;
+}
+
+.tournament-countdown--compact .tournament-countdown-eyebrow {
+  font-size: 0.68rem;
+}
+
+.tournament-countdown--compact h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+}
+
+.tournament-countdown--compact .tournament-countdown-units {
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.tournament-countdown--compact .tournament-countdown-unit {
+  gap: 0.25rem;
+  padding: 0.5rem 0.25rem;
+}
+
+.tournament-countdown--compact .tournament-countdown-value {
+  font-size: clamp(0.65rem, 1.5vw, 0.9rem);
+}
+
+.tournament-countdown--compact .tournament-countdown-label {
+  font-size: 0.7rem;
+}
+
+.tournament-countdown--compact .tournament-countdown-status {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+  .tournament-countdown-units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

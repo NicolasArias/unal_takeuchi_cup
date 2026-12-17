@@ -1,0 +1,107 @@
+{
+    "label": "winter",
+    "contests": [
+        "abc489",
+        "abc490",
+        "abc491",
+        "abc492",
+        "abc493",
+        "abc494",
+        "abc495",
+        "abc496"
+    ],
+    "points": [25, 20, 17, 14, 12, 10, 9, 8, 7, 6, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "participants": [
+        {
+            "handle": "MarDeHielo",
+            "division": 1,
+            "woman": true
+        },
+        {
+            "handle": "NoxBorealis",
+            "division": 1
+        },
+        {
+            "handle": "sankiago",
+            "division": 1
+        },
+        {
+            "handle": "Anfelesan",
+            "division": 1
+        },
+        {
+            "handle": "rafaelendo",
+            "division": 1
+        },
+        {
+            "handle": "Jaiderbr",
+            "division": 1
+        },
+        {
+            "handle": "Jinxd",
+            "division": 1
+        },
+        {
+            "handle": "jostos",
+            "division": 1
+        },
+        {
+            "handle": "osvarp",
+            "division": 1
+        },
+        {
+            "handle": "danidiaztech",
+            "division": 1
+        },
+        {
+            "handle": "Jeank__",
+            "division": 1
+        },
+        {
+            "handle": "DanC",
+            "division": 1
+        },
+        {
+            "handle": "tklmkn",
+            "division": 2
+        },
+        {
+            "handle": "Santycr123",
+            "division": 2
+        },
+        {
+            "handle": "ivant",
+            "division": 2
+        },
+        {
+            "handle": "DABBinho",
+            "division": 2
+        },
+        {
+            "handle": "javvargasme",
+            "division": 2
+        },
+        {
+            "handle": "Asternold",
+            "division": 2
+        },
+        {
+            "handle": "julropi25",
+            "division": 2,
+            "woman": true
+        },
+        {
+            "handle": "Dasli",
+            "division": 2
+        },
+        {
+            "handle": "Minlu",
+            "division": 2,
+            "woman": true
+        },
+        {
+            "handle": "LofiBeat",
+            "division": 2
+        }
+    ]
+}

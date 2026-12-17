@@ -1,9 +1,14 @@
 import './Registration.css';
 import { Link } from 'react-router-dom';
+import TournamentCountdown from '../components/TournamentCountdown';
+import useTournamentCountdown from '../hooks/useTournamentCountdown';
 
 const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdv7E_-GNUExebJrUGYBQpDS_mr-mMCMZbHHyC79KfEV3C4WA/viewform?usp=header";
 
 export default function Registration() {
+  const tournamentStatus = useTournamentCountdown();
+  const registrationOpen = tournamentStatus.phase === 'upcoming';
+
   return (
     <>
       <header className="page-header animate-fade-in">
@@ -13,6 +18,8 @@ export default function Registration() {
           División 1 está abierta a participantes avanzados de toda Colombia.
         </p>
       </header>
+
+      <TournamentCountdown {...tournamentStatus} />
 
       <div className="registration-layout">
         <section className="registration-card registration-main card animate-fade-up" aria-labelledby="registration-heading">
@@ -29,20 +36,30 @@ export default function Registration() {
             Completa el formulario con tu usuario de AtCoder y un correo electrónico de contacto válido.
             No necesitas un correo institucional para participar.
           </p>
-          <a
-            href={googleFormUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary registration-cta"
-          >
-            Abrir formulario de inscripción
-            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M15 3h6v6" />
-              <path d="m10 14 11-11" />
-              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            </svg>
-          </a>
-          <p className="registration-link-note">El formulario se abrirá en una pestaña nueva.</p>
+          {registrationOpen ? (
+            <a
+              href={googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-primary registration-cta"
+            >
+              Abrir formulario de inscripción
+              <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M15 3h6v6" />
+                <path d="m10 14 11-11" />
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              </svg>
+            </a>
+          ) : (
+            <button type="button" className="btn btn-primary registration-cta" disabled>
+              Inscripciones cerradas
+            </button>
+          )}
+          <p className="registration-link-note">
+            {registrationOpen
+              ? 'El formulario se abrirá en una pestaña nueva.'
+              : 'El registro está cerrado para esta competencia.'}
+          </p>
         </section>
 
         <aside className="registration-card registration-details card animate-fade-up" aria-label="Requisitos para la inscripción">

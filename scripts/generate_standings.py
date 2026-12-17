@@ -106,13 +106,14 @@ def load_cookie() -> str | None:
     return None
 
 
-def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict]]:
+def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict], str | None]:
     with data_path.open(encoding="utf-8") as data_file:
         data = json.load(data_file)
 
     contests = data["contests"]
     points = data["points"]
     participants = data["participants"]
+    label = data.get("label")
 
     if not isinstance(contests, list) or not all(isinstance(item, str) for item in contests):
         raise ValueError("data.json must contain a list of contest IDs")
@@ -120,8 +121,10 @@ def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict]]:
         raise ValueError("data.json must contain a list of integer points")
     if not isinstance(participants, list):
         raise ValueError("data.json must contain a participants list")
+    if "label" in data and not isinstance(label, str):
+        raise ValueError("data.json label must be a string")
 
-    return contests, points, participants
+    return contests, points, participants, label
 
 
 def find_latest_stage() -> str:
@@ -142,8 +145,9 @@ def find_latest_stage() -> str:
     return max(candidates)[2]
 
 
-def build_standings(data_path: Path) -> list[dict]:
-    contests, points, participant_data = load_data(data_path)
+def build_standings(data_path: Path) -> tuple[list[dict], str | None]:
+    contests, points, participant_data, label = load_data(data_path)
+    has_woman_field = any("woman" in participant for participant in participant_data)
     participants = []
     participant_by_handle = {}
 
@@ -162,6 +166,10 @@ def build_standings(data_path: Path) -> list[dict]:
             "totalPoints": 0,
             "stages": [],
         }
+        if has_woman_field:
+            entry["woman"] = participant.get("woman", False)
+            if entry["woman"] is True:
+                entry["woman_stages"] = []
         participants.append(entry)
         participant_by_handle[normalized_handle] = entry
 
@@ -191,10 +199,18 @@ def build_standings(data_path: Path) -> list[dict]:
     for _, _ in completed_contests:
         for participant in participants:
             participant["stages"].append(0)
+            if "woman_stages" in participant:
+                participant["woman_stages"].append(0)
 
     for stage_index, (contest_id, results) in enumerate(completed_contests):
         division_results = {1: [], 2: []}
+        division_woman_results = {1: [], 2: []}
         contest_points = {participant["username"]: 0 for participant in participants}
+        woman_contest_points = {
+            participant["username"]: 0
+            for participant in participants
+            if participant.get("woman") is True
+        }
         for result in results:
             handle = result.get("UserScreenName")
             place = result.get("Place")
@@ -209,23 +225,37 @@ def build_standings(data_path: Path) -> list[dict]:
             ):
                 continue
             division_results[participant["division"]].append((place, participant))
+            if participant.get("woman") is True:
+                division_woman_results[participant["division"]].append((place, participant))
 
         for division in division_results:
             ranked_results = sorted(division_results[division], key=lambda item: item[0])
             for position, (_, participant) in enumerate(ranked_results):
                 contest_points[participant["username"]] = points[position] if position < len(points) else 0
+            ranked_woman_results = sorted(division_woman_results[division], key=lambda item: item[0])
+            for position, (_, participant) in enumerate(ranked_woman_results):
+                woman_contest_points[participant["username"]] = points[position] if position < len(points) else 0
 
         for participant in participants:
             participant["stages"][stage_index] = contest_points[participant["username"]]
+            if "woman_stages" in participant:
+                participant["woman_stages"][stage_index] = woman_contest_points[participant["username"]]
 
         print(f"Processed {contest_id}")
 
     for participant in participants:
         participant["totalPoints"] = sum(participant["stages"])
 
-    return sorted(
-        participants,
-        key=lambda participant: (participant["division"], -participant["totalPoints"], participant["username"].casefold()),
+    return (
+        sorted(
+            participants,
+            key=lambda participant: (
+                participant["division"],
+                -participant["totalPoints"],
+                participant["username"].casefold(),
+            ),
+        ),
+        label,
     )
 
 
@@ -244,11 +274,12 @@ def main() -> None:
         parser.error(str(error))
 
     data_path = SCRIPT_DIR / stage / "data.json"
-    output_path = PROJECT_ROOT / "front" / "src" / "data" / "seasons" / f"Season_{stage}.json"
     if not data_path.is_file():
         parser.error(f"No data file found for stage '{stage}': {data_path}")
 
-    standings = build_standings(data_path)
+    standings, label = build_standings(data_path)
+    output_name = f"Season_{stage}_{label}.json" if label is not None else f"Season_{stage}.json"
+    output_path = PROJECT_ROOT / "front" / "src" / "data" / "seasons" / output_name
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w", encoding="utf-8") as output_file:
         json.dump(standings, output_file, ensure_ascii=False, indent=2)

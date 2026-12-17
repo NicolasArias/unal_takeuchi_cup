@@ -2,23 +2,21 @@ import './Home.css';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { mockStandingsData } from '../data/mockStandings';
+import DivisionTabs from '../components/DivisionTabs';
 import StandingsTable from '../components/StandingsTable';
+import TournamentCountdown from '../components/TournamentCountdown';
+import useTournamentCountdown from '../hooks/useTournamentCountdown';
+import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Home() {
+  const tournamentStatus = useTournamentCountdown();
   const seasons = Object.keys(mockStandingsData).reverse();
   const [selectedSeason, setSelectedSeason] = useState(seasons[0]);
-  const [selectedDivision, setSelectedDivision] = useState(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState(null);
   const seasonData = mockStandingsData[selectedSeason];
-  const divisions = [...new Set(
-    seasonData
-      ?.filter(row => row.division !== undefined && row.division !== null)
-      .map(row => row.division)
-  )].sort((a, b) => a - b);
-  const hasDivisions = divisions.length > 0;
-  const activeDivision = divisions.includes(selectedDivision) ? selectedDivision : divisions[0];
-  const visibleData = hasDivisions
-    ? seasonData.filter(row => row.division === activeDivision)
-    : seasonData;
+  const categories = getDivisionCategories(seasonData);
+  const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
+  const visibleData = getDivisionRows(seasonData, activeCategory);
   const topCompetitors = visibleData.slice(0, 6);
 
   return (
@@ -52,6 +50,8 @@ export default function Home() {
         </aside>
       </section>
 
+      <TournamentCountdown {...tournamentStatus} />
+
       <section className="home-ranking animate-fade-up delay-300" aria-labelledby="ranking-heading">
         <div className="home-section-heading">
           <div>
@@ -75,22 +75,11 @@ export default function Home() {
           </select>
         </label>
 
-        {hasDivisions && (
-          <div className="division-tabs" role="tablist" aria-label="Divisiones">
-            {divisions.map(division => (
-              <button
-                key={division}
-                type="button"
-                role="tab"
-                aria-selected={activeDivision === division}
-                className={`division-tab ${activeDivision === division ? 'active' : ''}`}
-                onClick={() => setSelectedDivision(division)}
-              >
-                División {division}
-              </button>
-            ))}
-          </div>
-        )}
+        <DivisionTabs
+          categories={categories}
+          activeCategoryId={activeCategory?.id}
+          onSelect={setSelectedCategoryId}
+        />
 
         {topCompetitors && topCompetitors.length > 0 ? (
           <StandingsTable rows={topCompetitors} />
