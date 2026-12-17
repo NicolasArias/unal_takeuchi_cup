@@ -34,7 +34,7 @@ export default function Home() {
             de programación competitiva de toda Colombia. Las personas avanzadas compiten en
             División 1, sin importar su afiliación institucional.
           </p>
-          <p className="home-open-note">También hay categorías para principiantes e intermedios de la UNAL y participantes externos elegibles.</p>
+          <p className="home-open-note">División 2 está abierta a principiantes e intermedios de toda la comunidad que hayan competido en cero o una regional.</p>
           <div className="home-actions animate-fade-up">
             <Link
               to={tournamentStarted ? '/standings' : '/registration'}
@@ -112,9 +112,10 @@ export default function Home() {
           <span className="home-feature-index" aria-hidden="true">02 / CATEGORÍAS</span>
           <h2>Encuentra tu categoría</h2>
           <p>
-            Hay División 1 abierta a participantes avanzados de toda Colombia, División 2 para
-            principiantes e intermedios de la UNAL, Mujeres División 1 y Mujeres División 2 como
-            rankings adicionales, y Externos División 2 para participantes externos elegibles.
+            División 1 es para participantes avanzados con al menos dos regionales y División 2
+            para principiantes e intermedios con máximo una regional. Ambas están abiertas a toda
+            la comunidad. Mujeres División 1 y Mujeres División 2 son rankings adicionales para
+            mujeres de toda la comunidad que cumplan los requisitos de su división.
           </p>
           <Link to="/rules#categorias-divisiones" className="home-text-link">Conoce las categorías <span aria-hidden="true">→</span></Link>
         </article>
