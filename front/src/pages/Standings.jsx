@@ -1,40 +1,42 @@
 import { useState } from 'react';
 import { mockStandingsData } from '../data/mockStandings';
+import DivisionTabs from '../components/DivisionTabs';
 import StandingsTable from '../components/StandingsTable';
+import TournamentCountdown from '../components/TournamentCountdown';
+import useTournamentCountdown from '../hooks/useTournamentCountdown';
+import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Standings() {
+  const tournamentStatus = useTournamentCountdown();
   const seasons = Object.keys(mockStandingsData).reverse();
   const [selectedSeason, setSelectedSeason] = useState(seasons[0]);
   const mockData = mockStandingsData[selectedSeason];
-  const divisions = [...new Set(
-    mockData
-      ?.filter(row => row.division !== undefined && row.division !== null)
-      .map(row => row.division)
-  )].sort((a, b) => a - b);
-  const hasDivisions = divisions.length > 0;
-  const [selectedDivision, setSelectedDivision] = useState(null);
-  const activeDivision = divisions.includes(selectedDivision) ? selectedDivision : divisions[0];
-  const visibleData = hasDivisions
-    ? mockData.filter(row => row.division === activeDivision)
-    : mockData;
+  const [selectedCategoryId, setSelectedCategoryId] = useState(null);
+  const categories = getDivisionCategories(mockData);
+  const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
+  const visibleData = getDivisionRows(mockData, activeCategory);
 
   return (
     <>
+      {tournamentStatus.phase === 'upcoming' && (
+        <TournamentCountdown {...tournamentStatus} />
+      )}
+
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem', marginBottom: '3rem' }}>
         <div>
           <h1 className="page-title animate-flicker" style={{ margin: 0, textAlign: 'left' }}>Clasificación Global</h1>
           <p className="page-subtitle" style={{ margin: 0, marginTop: '0.5rem', textAlign: 'left' }}>Tabla de posiciones actual en todas las etapas de AtCoder.</p>
         </div>
-        <select 
-          value={selectedSeason} 
+        <select
+          value={selectedSeason}
           onChange={(e) => setSelectedSeason(e.target.value)}
-          style={{ 
-            fontSize: '1rem', 
-            padding: '0.6rem 1.2rem', 
-            borderRadius: '2px', 
-            backgroundColor: 'rgba(5, 5, 8, 0.9)', 
-            color: 'var(--neon-green)', 
-            border: '2px solid var(--neon-green)', 
+          style={{
+            fontSize: '1rem',
+            padding: '0.6rem 1.2rem',
+            borderRadius: '2px',
+            backgroundColor: 'rgba(5, 5, 8, 0.9)',
+            color: 'var(--neon-green)',
+            border: '2px solid var(--neon-green)',
             boxShadow: '0 0 10px var(--neon-green)',
             cursor: 'pointer',
             fontFamily: 'var(--font-header)',
@@ -55,22 +57,11 @@ export default function Standings() {
             </span>
           </div>
 
-          {hasDivisions && (
-            <div className="division-tabs" role="tablist" aria-label="Divisiones">
-              {divisions.map(division => (
-                <button
-                  key={division}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeDivision === division}
-                  className={`division-tab ${activeDivision === division ? 'active' : ''}`}
-                  onClick={() => setSelectedDivision(division)}
-                >
-                  División {division}
-                </button>
-              ))}
-            </div>
-          )}
+          <DivisionTabs
+            categories={categories}
+            activeCategoryId={activeCategory?.id}
+            onSelect={setSelectedCategoryId}
+          />
 
           <StandingsTable rows={visibleData} showStages animateRows animateTable />
         </>

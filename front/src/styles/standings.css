@@ -31,3 +31,17 @@
   outline: 2px solid var(--neon-pink);
   outline-offset: 2px;
 }
+
+.division-tab-label-mobile {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .division-tab-label-desktop {
+    display: none;
+  }
+
+  .division-tab-label-mobile {
+    display: inline;
+  }
+}

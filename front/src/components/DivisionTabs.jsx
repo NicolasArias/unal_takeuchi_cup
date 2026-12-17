@@ -9,10 +9,14 @@ export default function DivisionTabs({ categories, activeCategoryId, onSelect })
           type="button"
           role="tab"
           aria-selected={activeCategoryId === category.id}
+          aria-label={category.label}
           className={`division-tab ${activeCategoryId === category.id ? 'active' : ''}`}
           onClick={() => onSelect(category.id)}
         >
-          {category.label}
+          <span className="division-tab-label-desktop" aria-hidden="true">{category.label}</span>
+          <span className="division-tab-label-mobile" aria-hidden="true">
+            {category.label.replace(/^División/, 'Div')}
+          </span>
         </button>
       ))}
     </div>

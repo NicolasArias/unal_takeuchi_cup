@@ -57,7 +57,7 @@ export default function TournamentCountdown({ phase, remainingMs, compact = fals
           </div>
           <p className="tournament-countdown-status" role="status">
             {isUpcoming
-              ? 'Las inscripciones están abiertas hasta que comience la primera ronda.'
+              ? 'Las inscripciones estarán abiertas hasta que comience la primera ronda.'
               : 'El contest ya está corriendo y las inscripciones están cerradas.'}
           </p>
         </>

@@ -10,6 +10,7 @@ import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Home() {
   const tournamentStatus = useTournamentCountdown();
+  const tournamentStarted = tournamentStatus.phase !== 'upcoming';
   const seasons = Object.keys(mockStandingsData).reverse();
   const [selectedSeason, setSelectedSeason] = useState(seasons[0]);
   const [selectedCategoryId, setSelectedCategoryId] = useState(null);
@@ -35,7 +36,12 @@ export default function Home() {
           </p>
           <p className="home-open-note">También hay categorías para principiantes e intermedios de la UNAL y participantes externos elegibles.</p>
           <div className="home-actions animate-fade-up">
-            <Link to="/registration" className="btn btn-primary">Inscríbete</Link>
+            <Link
+              to={tournamentStarted ? '/standings' : '/registration'}
+              className="btn btn-primary"
+            >
+              {tournamentStarted ? 'Ver resultados' : 'Inscríbete'}
+            </Link>
             <Link to="/rules" className="btn btn-secondary">Reglamento</Link>
           </div>
         </div>
