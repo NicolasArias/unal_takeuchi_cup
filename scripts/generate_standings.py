@@ -1,128 +1,100 @@
-"""Generate Season standings from AtCoder contest results."""
+"""Generate Copa Takeuchi summary and detailed standings from AtCoder."""
 
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
-import sys
-from datetime import datetime, timezone
-from html.parser import HTMLParser
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from typing import Any, Protocol
+
+from atcoder_upsolving import (
+    AcceptedSubmission,
+    AtCoderClient,
+    ContestInfo,
+    ContestProblem,
+    ProblemInfo,
+)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
-ATCODER_BASE_URL = "https://atcoder.jp/contests"
-ENV_PATH = SCRIPT_DIR / ".env"
 STAGE_ORDER = {"I": 1, "II": 2, "III": 3}
 STAGE_PATTERN = re.compile(r"(?P<year>\d{4})_(?P<stage>I|II|III)")
+UPSOLVING_GRACE_PERIOD = timedelta(days=7)
 
 
-def fetch_json(url: str, cookie: str | None = None) -> object:
-    headers = {"User-Agent": "unal-takeuchi-cup-standings/1.0"}
-    if cookie:
-        headers["Cookie"] = cookie
-    request = Request(url, headers=headers)
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+class AtCoderDataSource(Protocol):
+    def get_contest(self, contest_id: str) -> ContestInfo: ...
+
+    def get_problems(
+        self, contest: ContestInfo
+    ) -> tuple[ContestProblem, ...]: ...
+
+    def get_problem(
+        self, contest: ContestInfo, problem: ContestProblem
+    ) -> ProblemInfo: ...
+
+    def fetch_contest_results(
+        self, contest_id: str
+    ) -> list[dict[str, Any]]: ...
+
+    def fetch_provisional_standings(
+        self, contest_id: str
+    ) -> list[dict[str, Any]]: ...
+
+    def fetch_accepted_submissions(
+        self, username: str, contest_id: str
+    ) -> list[AcceptedSubmission]: ...
 
 
-def fetch_text(url: str) -> str:
-    request = Request(url, headers={"User-Agent": "unal-takeuchi-cup-standings/1.0"})
-    with urlopen(request, timeout=30) as response:
-        return response.read().decode("utf-8")
-
-
-class ContestTimeParser(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self.start_time: str | None = None
-        self._inside_contest_time = False
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        attributes = dict(attrs)
-        classes = attributes.get("class", "") or ""
-        if tag == "time" and "fixtime-full" in classes and self.start_time is None:
-            self._inside_contest_time = True
-
-    def handle_data(self, data: str) -> None:
-        if self._inside_contest_time:
-            self.start_time = data.strip()
-            self._inside_contest_time = False
-
-
-def contest_has_started(contest_id: str, now: datetime) -> bool:
-    contest_page_url = f"{ATCODER_BASE_URL}/{contest_id}"
-    parser = ContestTimeParser()
-    parser.feed(fetch_text(contest_page_url))
-    if parser.start_time is None:
-        raise ValueError(f"Missing ContestStartTime for {contest_id}")
-
-    contest_start = datetime.strptime(parser.start_time, "%Y-%m-%d %H:%M:%S%z")
-    return contest_start <= now
-
-
-def fetch_contest_results(contest_id: str) -> list[dict]:
-    results_url = f"{ATCODER_BASE_URL}/{contest_id}/results/json"
-    results = fetch_json(results_url)
-    if not isinstance(results, list):
-        raise ValueError(f"Unexpected results response for {contest_id}")
-    return [row for row in results if isinstance(row, dict)]
-
-
-def fetch_provisional_standings(contest_id: str, cookie: str | None) -> list[dict]:
-    if cookie is None:
-        return []
-
-    standings_url = f"{ATCODER_BASE_URL}/{contest_id}/standings/json"
-    standings = fetch_json(standings_url, cookie)
-    if not isinstance(standings, dict) or not isinstance(standings.get("StandingsData"), list):
-        raise ValueError(f"Unexpected standings response for {contest_id}")
-
-    return [
-        {**row, "Place": row.get("Rank")}
-        for row in standings["StandingsData"]
-        if isinstance(row, dict)
-    ]
-
-
-def load_cookie() -> str | None:
-    cookie = os.getenv("ATCODER_COOKIE")
-    if cookie:
-        return cookie
-
-    if not ENV_PATH.is_file():
-        return None
-
-    for line in ENV_PATH.read_text(encoding="utf-8").splitlines():
-        name, separator, value = line.partition("=")
-        if separator and name.strip() == "ATCODER_COOKIE":
-            cookie = value.strip().strip('"').strip("'")
-            return cookie or None
-    return None
-
-
-def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict], str | None]:
+def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict[str, Any]], str | None]:
     with data_path.open(encoding="utf-8") as data_file:
         data = json.load(data_file)
 
-    contests = data["contests"]
-    points = data["points"]
-    participants = data["participants"]
+    if not isinstance(data, dict):
+        raise ValueError("Season data must be a JSON object")
+
+    contests = data.get("contests")
+    points = data.get("points")
+    participants = data.get("participants")
     label = data.get("label")
 
-    if not isinstance(contests, list) or not all(isinstance(item, str) for item in contests):
+    if not isinstance(contests, list) or not all(
+        isinstance(item, str) and item for item in contests
+    ):
         raise ValueError("data.json must contain a list of contest IDs")
-    if not isinstance(points, list) or not all(isinstance(item, int) for item in points):
-        raise ValueError("data.json must contain a list of integer points")
-    if not isinstance(participants, list):
+    if not contests:
+        raise ValueError("data.json must contain at least one contest ID")
+    if len(set(contests)) != len(contests):
+        raise ValueError("data.json cannot contain duplicate contest IDs")
+    if not isinstance(points, list) or not all(
+        type(item) is int and item >= 0 for item in points
+    ):
+        raise ValueError("data.json must contain a list of non-negative integer points")
+    if not isinstance(participants, list) or not all(
+        isinstance(item, dict) for item in participants
+    ):
         raise ValueError("data.json must contain a participants list")
-    if "label" in data and not isinstance(label, str):
+    if label is not None and not isinstance(label, str):
         raise ValueError("data.json label must be a string")
+
+    seen_handles: set[str] = set()
+    for participant in participants:
+        handle = participant.get("handle")
+        division = participant.get("division")
+        if not isinstance(handle, str) or not handle.strip():
+            raise ValueError("Every participant must have a non-empty handle")
+        if type(division) is not int or division not in (1, 2):
+            raise ValueError(f"Unsupported division {division} for {handle}")
+        if "woman" in participant and not isinstance(participant["woman"], bool):
+            raise ValueError(f"woman must be a boolean for {handle}")
+
+        normalized_handle = handle.casefold()
+        if normalized_handle in seen_handles:
+            raise ValueError(f"Duplicate participant handle: {handle}")
+        seen_handles.add(normalized_handle)
 
     return contests, points, participants, label
 
@@ -141,122 +113,503 @@ def find_latest_stage() -> str:
             )
 
     if not candidates:
-        raise ValueError("No season folders matching YYYY_I, YYYY_II, or YYYY_III were found")
+        raise ValueError(
+            "No season folders matching YYYY_I, YYYY_II, or YYYY_III were found"
+        )
     return max(candidates)[2]
 
 
-def build_standings(data_path: Path) -> tuple[list[dict], str | None]:
-    contests, points, participant_data, label = load_data(data_path)
-    has_woman_field = any("woman" in participant for participant in participant_data)
-    participants = []
-    participant_by_handle = {}
+def _rank_value(value: object) -> int | None:
+    if type(value) is int and value > 0:
+        return value
+    return None
 
-    for participant in participant_data:
+
+def _score_from_standings(value: object) -> int | float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return 0
+
+    score = value / 100
+    return int(score) if score.is_integer() else score
+
+
+def _problem_result(
+    problem: ProblemInfo,
+    obtained_score: int | float,
+    upsolved: bool,
+    epoch_second: int | None = None,
+    submission_id: int | None = None,
+    contest_id: str | None = None,
+) -> dict[str, Any]:
+    submission_date = (
+        datetime.fromtimestamp(epoch_second, timezone.utc).isoformat()
+        if epoch_second is not None
+        else None
+    )
+    submission_link = (
+        f"https://atcoder.jp/contests/{contest_id}/submissions/{submission_id}"
+        if contest_id is not None and submission_id is not None
+        else None
+    )
+    return {
+        "problemId": problem.problem_id,
+        "name": problem.name,
+        "officialScore": problem.score,
+        "obtainedScore": obtained_score,
+        "upsolved": upsolved,
+        "submissionDate": submission_date,
+        "submissionLink": submission_link,
+    }
+
+
+def _build_provisional_results(
+    client: AtCoderDataSource,
+    contest: ContestInfo,
+    participants: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    standings = client.fetch_provisional_standings(contest.contest_id)
+    problems = [
+        client.get_problem(contest, problem)
+        for problem in client.get_problems(contest)
+    ]
+    results = {
+        participant["handle"].casefold(): {
+            "atcoderRank": None,
+            "totalPoints": 0,
+            "active": False,
+            "solvedProblems": [],
+        }
+        for participant in participants
+    }
+
+    for row in standings:
+        handle = row.get("UserScreenName")
+        if not isinstance(handle, str):
+            continue
+        participant_result = results.get(handle.casefold())
+        if participant_result is None:
+            continue
+
+        participant_result["atcoderRank"] = _rank_value(row.get("Rank"))
+        participant_result["active"] = True
+        task_results = row.get("TaskResults")
+        if not isinstance(task_results, dict):
+            continue
+
+        for problem in problems:
+            task_result = task_results.get(problem.problem_id)
+            if not isinstance(task_result, dict):
+                continue
+            obtained_score = _score_from_standings(task_result.get("Score"))
+            if obtained_score <= 0:
+                continue
+
+            participant_result["solvedProblems"].append(
+                _problem_result(problem, obtained_score, upsolved=False)
+            )
+            participant_result["totalPoints"] += obtained_score
+
+    return results
+
+
+def _build_official_results(
+    client: AtCoderDataSource,
+    contest: ContestInfo,
+    participants: list[dict[str, Any]],
+    official_rows: list[dict[str, Any]],
+    upsolving_cutoff: datetime | None,
+    now: datetime,
+) -> dict[str, dict[str, Any]]:
+    if contest.start is None or contest.end is None:
+        raise ValueError(f"Contest dates are unavailable for {contest.contest_id}")
+
+    problems = [
+        client.get_problem(contest, problem)
+        for problem in client.get_problems(contest)
+    ]
+    official_by_handle: dict[str, dict[str, Any]] = {}
+    for row in official_rows:
+        handle = row.get("UserScreenName")
+        if isinstance(handle, str):
+            official_by_handle[handle.casefold()] = row
+
+    results: dict[str, dict[str, Any]] = {}
+    contest_start = int(contest.start.timestamp())
+    contest_end = int(contest.end.timestamp())
+    valid_upsolve_until = (
+        min(int(upsolving_cutoff.timestamp()), int(now.timestamp()))
+        if upsolving_cutoff is not None
+        else int(now.timestamp())
+    )
+
+    for participant in participants:
         handle = participant["handle"]
-        division = participant["division"]
-        if division not in (1, 2):
-            raise ValueError(f"Unsupported division {division} for {handle}")
-        normalized_handle = handle.casefold()
-        if normalized_handle in participant_by_handle:
-            raise ValueError(f"Duplicate participant handle: {handle}")
+        official_row = official_by_handle.get(handle.casefold())
+        result = {
+            "atcoderRank": (
+                _rank_value(official_row.get("Place"))
+                if official_row is not None
+                else None
+            ),
+            "totalPoints": 0,
+            "active": official_row is not None,
+            "solvedProblems": [],
+            "lastSolvedAt": None,
+        }
 
-        entry = {
-            "username": handle,
-            "division": division,
+        submissions = client.fetch_accepted_submissions(
+            handle,
+            contest.contest_id,
+        )
+        first_accepted_by_problem = {}
+        for submission in submissions:
+            existing = first_accepted_by_problem.get(submission.problem_id)
+            if existing is None or submission.epoch_second < existing.epoch_second:
+                first_accepted_by_problem[submission.problem_id] = submission
+
+        for problem in problems:
+            submission = first_accepted_by_problem.get(problem.problem_id)
+            if submission is None:
+                continue
+
+            if contest_start <= submission.epoch_second <= contest_end:
+                obtained_score = problem.score
+                is_upsolve = False
+                result["active"] = True
+            elif contest_end < submission.epoch_second <= valid_upsolve_until:
+                obtained_score = (problem.score * 20 + 50) // 100
+                is_upsolve = True
+                result["active"] = True
+            else:
+                continue
+
+            result["solvedProblems"].append(
+                _problem_result(
+                    problem,
+                    obtained_score,
+                    upsolved=is_upsolve,
+                    epoch_second=submission.epoch_second,
+                    submission_id=submission.submission_id,
+                    contest_id=contest.contest_id,
+                )
+            )
+            result["totalPoints"] += obtained_score
+            last_solved_at = result["lastSolvedAt"]
+            if last_solved_at is None or submission.epoch_second > last_solved_at:
+                result["lastSolvedAt"] = submission.epoch_second
+
+        results[handle.casefold()] = result
+
+    return results
+
+
+def _build_divisions(
+    participants: list[dict[str, Any]],
+    participant_results: dict[str, dict[str, Any]],
+    points: list[int],
+    has_woman_field: bool,
+) -> tuple[list[dict[str, Any]], dict[str, int], dict[str, int]]:
+    categories = [
+        ("division-1", 1, False),
+        ("division-2", 2, False),
+    ]
+    if has_woman_field:
+        categories.extend(
+            [
+                ("division-1-women", 1, True),
+                ("division-2-women", 2, True),
+            ]
+        )
+
+    divisions = []
+    general_cup_points: dict[str, int] = {}
+    woman_cup_points: dict[str, int] = {}
+
+    for category_id, division, women_only in categories:
+        members = [
+            participant
+            for participant in participants
+            if participant["division"] == division
+            and (not women_only or participant.get("woman") is True)
+        ]
+        active = [
+            participant
+            for participant in members
+            if participant_results[participant["handle"].casefold()]["active"]
+        ]
+
+        def ranking_key(
+            participant: dict[str, Any],
+        ) -> tuple[int | float, int | float, int | float, str]:
+            result = participant_results[participant["handle"].casefold()]
+            atcoder_rank = result["atcoderRank"]
+            last_solved_at = result.get("lastSolvedAt")
+            return (
+                -result["totalPoints"],
+                atcoder_rank if atcoder_rank is not None else float("inf"),
+                last_solved_at
+                if atcoder_rank is None and last_solved_at is not None
+                else float("inf"),
+                participant["handle"].casefold(),
+            )
+
+        active.sort(key=ranking_key)
+
+        category_points: dict[str, int] = {}
+        for position, participant in enumerate(active):
+            category_points[participant["handle"].casefold()] = (
+                points[position] if position < len(points) else 0
+            )
+
+        active_handles = {
+            participant["handle"].casefold() for participant in active
+        }
+        inactive = sorted(
+            (
+                participant
+                for participant in members
+                if participant["handle"].casefold() not in active_handles
+            ),
+            key=lambda participant: participant["handle"].casefold(),
+        )
+        ordered_members = active + inactive
+        division_participants = []
+        for participant in ordered_members:
+            handle_key = participant["handle"].casefold()
+            result = participant_results[handle_key]
+            cup_points = category_points.get(handle_key, 0)
+            if women_only:
+                woman_cup_points[handle_key] = cup_points
+            else:
+                general_cup_points[handle_key] = cup_points
+
+            division_participants.append(
+                {
+                    "username": participant["handle"],
+                    "atcoderRank": result["atcoderRank"],
+                    "totalPoints": result["totalPoints"],
+                    "cupPoints": cup_points,
+                    "solvedProblems": result["solvedProblems"],
+                }
+            )
+
+        divisions.append(
+            {
+                "id": category_id,
+                "participants": division_participants,
+            }
+        )
+
+    return divisions, general_cup_points, woman_cup_points
+
+
+def _build_stage(
+    client: AtCoderDataSource,
+    contest: ContestInfo,
+    participants: list[dict[str, Any]],
+    points: list[int],
+    has_woman_field: bool,
+    upsolving_cutoff: datetime | None,
+    now: datetime,
+) -> tuple[dict[str, Any], dict[str, int], dict[str, int], bool]:
+    if contest.start is None or contest.end is None:
+        status = "unannounced"
+        participant_results = {
+            participant["handle"].casefold(): {
+                "atcoderRank": None,
+                "totalPoints": 0,
+                "active": False,
+                "solvedProblems": [],
+            }
+            for participant in participants
+        }
+    elif now < contest.start:
+        status = "upcoming"
+        participant_results = {
+            participant["handle"].casefold(): {
+                "atcoderRank": None,
+                "totalPoints": 0,
+                "active": False,
+                "solvedProblems": [],
+            }
+            for participant in participants
+        }
+    elif now < contest.end:
+        status = "provisional"
+        participant_results = _build_provisional_results(
+            client,
+            contest,
+            participants,
+        )
+    else:
+        official_rows = client.fetch_contest_results(contest.contest_id)
+        if official_rows:
+            status = "official"
+            participant_results = _build_official_results(
+                client,
+                contest,
+                participants,
+                official_rows,
+                upsolving_cutoff,
+                now,
+            )
+        else:
+            status = "provisional"
+            participant_results = _build_provisional_results(
+                client,
+                contest,
+                participants,
+            )
+
+    divisions, general_points, woman_points = _build_divisions(
+        participants,
+        participant_results,
+        points,
+        has_woman_field,
+    )
+    stage = {
+        "id": contest.contest_id,
+        "name": contest.name,
+        "startDate": contest.start.isoformat() if contest.start else None,
+        "endDate": contest.end.isoformat() if contest.end else None,
+        "url": contest.url,
+        "status": status,
+        "divisions": divisions,
+    }
+    return (
+        stage,
+        general_points,
+        woman_points,
+        status not in ("upcoming", "unannounced"),
+    )
+
+
+def build_standings(
+    data_path: Path,
+    client: AtCoderDataSource | None = None,
+    now: datetime | None = None,
+) -> tuple[list[dict[str, Any]], dict[str, Any], str | None]:
+    contest_ids, points, participant_data, label = load_data(data_path)
+    if now is None:
+        now = datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware")
+
+    has_woman_field = any("woman" in participant for participant in participant_data)
+    participants = [
+        {
+            "handle": participant["handle"],
+            "division": participant["division"],
+            "woman": participant.get("woman", False),
+        }
+        for participant in participant_data
+    ]
+    client = client or AtCoderClient()
+
+    contests = sorted(
+        (client.get_contest(contest_id) for contest_id in contest_ids),
+        key=lambda contest: (
+            contest.start is None,
+            contest.start
+            if contest.start is not None
+            else datetime.max.replace(tzinfo=timezone.utc),
+            contest.contest_id,
+        ),
+    )
+    upsolving_cutoff = (
+        max(contest.end for contest in contests if contest.end is not None)
+        + UPSOLVING_GRACE_PERIOD
+        if all(contest.end is not None for contest in contests)
+        else None
+    )
+    summary = [
+        {
+            "username": participant["handle"],
+            "division": participant["division"],
             "totalPoints": 0,
             "stages": [],
         }
-        if has_woman_field:
-            entry["woman"] = participant.get("woman", False)
-            if entry["woman"] is True:
-                entry["woman_stages"] = []
-        participants.append(entry)
-        participant_by_handle[normalized_handle] = entry
+        for participant in participants
+    ]
+    summary_by_handle = {
+        participant["username"].casefold(): participant for participant in summary
+    }
+    if has_woman_field:
+        for participant, source in zip(summary, participants):
+            participant["woman"] = source["woman"]
+            if source["woman"]:
+                participant["woman_stages"] = []
 
-    now = datetime.now(timezone.utc)
-    cookie = load_cookie()
-    completed_contests = []
+    detailed_stages = []
+    for contest in contests:
+        stage, general_points, woman_points, started = _build_stage(
+            client,
+            contest,
+            participants,
+            points,
+            has_woman_field,
+            upsolving_cutoff,
+            now,
+        )
+        detailed_stages.append(stage)
 
-    for contest_id in contests:
-        try:
-            if not contest_has_started(contest_id, now):
-                print(f"Skipping future contest {contest_id}")
-                continue
-            results = fetch_contest_results(contest_id)
-            if not results:
-                results = fetch_provisional_standings(contest_id, cookie)
-                if results:
-                    print(f"Using provisional standings for {contest_id}")
-                else:
-                    print(f"Skipping {contest_id}: results are not published yet")
-                    continue
-        except (HTTPError, URLError, TimeoutError, ValueError) as error:
-            print(f"Skipping {contest_id}: {error}", file=sys.stderr)
-            continue
+        if started:
+            for participant in participants:
+                handle_key = participant["handle"].casefold()
+                summary_row = summary_by_handle[handle_key]
+                summary_row["stages"].append(general_points.get(handle_key, 0))
+                if participant["woman"] is True:
+                    summary_row["woman_stages"].append(
+                        woman_points.get(handle_key, 0)
+                    )
 
-        completed_contests.append((contest_id, results))
-
-    for _, _ in completed_contests:
-        for participant in participants:
-            participant["stages"].append(0)
-            if "woman_stages" in participant:
-                participant["woman_stages"].append(0)
-
-    for stage_index, (contest_id, results) in enumerate(completed_contests):
-        division_results = {1: [], 2: []}
-        division_woman_results = {1: [], 2: []}
-        contest_points = {participant["username"]: 0 for participant in participants}
-        woman_contest_points = {
-            participant["username"]: 0
-            for participant in participants
-            if participant.get("woman") is True
-        }
-        for result in results:
-            handle = result.get("UserScreenName")
-            place = result.get("Place")
-            competitions = result.get("Competitions")
-            participant = participant_by_handle.get(handle.casefold()) if isinstance(handle, str) else None
-            if (
-                participant is None
-                or not isinstance(place, int)
-                or place < 1
-                or not isinstance(competitions, int)
-                or competitions < 1
-            ):
-                continue
-            division_results[participant["division"]].append((place, participant))
-            if participant.get("woman") is True:
-                division_woman_results[participant["division"]].append((place, participant))
-
-        for division in division_results:
-            ranked_results = sorted(division_results[division], key=lambda item: item[0])
-            for position, (_, participant) in enumerate(ranked_results):
-                contest_points[participant["username"]] = points[position] if position < len(points) else 0
-            ranked_woman_results = sorted(division_woman_results[division], key=lambda item: item[0])
-            for position, (_, participant) in enumerate(ranked_woman_results):
-                woman_contest_points[participant["username"]] = points[position] if position < len(points) else 0
-
-        for participant in participants:
-            participant["stages"][stage_index] = contest_points[participant["username"]]
-            if "woman_stages" in participant:
-                participant["woman_stages"][stage_index] = woman_contest_points[participant["username"]]
-
-        print(f"Processed {contest_id}")
-
-    for participant in participants:
+    for participant in summary:
         participant["totalPoints"] = sum(participant["stages"])
 
-    return (
-        sorted(
-            participants,
-            key=lambda participant: (
-                participant["division"],
-                -participant["totalPoints"],
-                participant["username"].casefold(),
-            ),
-        ),
-        label,
+    summary.sort(
+        key=lambda participant: (
+            participant["division"],
+            -participant["totalPoints"],
+            participant["username"].casefold(),
+        )
     )
+    return summary, {"stages": detailed_stages}, label
+
+
+def write_standings_outputs(
+    summary: list[dict[str, Any]],
+    detailed: dict[str, Any],
+    stage_name: str,
+    label: str | None,
+    project_root: Path = PROJECT_ROOT,
+) -> tuple[Path, Path]:
+    output_name = (
+        f"Season_{stage_name}_{label}.json"
+        if label is not None
+        else f"Season_{stage_name}.json"
+    )
+    summary_dir = project_root / "front" / "public" / "seasons"
+    detailed_dir = project_root / "front" / "public" / "detailed-seasons"
+    summary_dir.mkdir(parents=True, exist_ok=True)
+    detailed_dir.mkdir(parents=True, exist_ok=True)
+
+    summary_path = summary_dir / output_name
+    detailed_path = detailed_dir / output_name
+    for output_path, content in (
+        (summary_path, summary),
+        (detailed_path, detailed),
+    ):
+        with output_path.open("w", encoding="utf-8") as output_file:
+            json.dump(content, output_file, ensure_ascii=False, indent=2)
+            output_file.write("\n")
+
+    season_files = sorted(path.name for path in summary_dir.glob("Season_*.json"))
+    index_path = summary_dir / "index.json"
+    with index_path.open("w", encoding="utf-8") as index_file:
+        json.dump(season_files, index_file, ensure_ascii=False, indent=2)
+        index_file.write("\n")
+
+    return summary_path, detailed_path
 
 
 def main() -> None:
@@ -269,30 +622,23 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
-        stage = args.stage or find_latest_stage()
+        stage_name = args.stage or find_latest_stage()
     except ValueError as error:
         parser.error(str(error))
 
-    data_path = SCRIPT_DIR / stage / "data.json"
+    data_path = SCRIPT_DIR / stage_name / "data.json"
     if not data_path.is_file():
-        parser.error(f"No data file found for stage '{stage}': {data_path}")
+        parser.error(f"No data file found for stage '{stage_name}': {data_path}")
 
-    standings, label = build_standings(data_path)
-    output_name = f"Season_{stage}_{label}.json" if label is not None else f"Season_{stage}.json"
-    output_path = PROJECT_ROOT / "front" / "public" / "seasons" / output_name
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    with output_path.open("w", encoding="utf-8") as output_file:
-        json.dump(standings, output_file, ensure_ascii=False, indent=2)
-        output_file.write("\n")
-
-    season_files = sorted(
-        path.name for path in output_path.parent.glob("Season_*.json")
+    summary, detailed, label = build_standings(data_path)
+    summary_path, detailed_path = write_standings_outputs(
+        summary,
+        detailed,
+        stage_name,
+        label,
     )
-    index_path = output_path.parent / "index.json"
-    with index_path.open("w", encoding="utf-8") as index_file:
-        json.dump(season_files, index_file, ensure_ascii=False, indent=2)
-        index_file.write("\n")
-    print(f"Wrote {len(standings)} participants to {output_path}")
+    print(f"Wrote {len(summary)} participants to {summary_path}")
+    print(f"Wrote detailed standings to {detailed_path}")
 
 
 if __name__ == "__main__":

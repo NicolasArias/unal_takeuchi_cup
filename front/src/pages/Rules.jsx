@@ -266,11 +266,11 @@ export default function Rules() {
 
           <h3>Desempates dentro de una ronda</h3>
           <ol className="rules-ordered-list">
-            <li>Mayor puntaje obtenido durante el contest oficial.</li>
-            <li>Mejor tiempo registrado durante el contest oficial, siguiendo el criterio de AtCoder.</li>
+            <li>Mayor puntaje de desempeño de la ronda.</li>
+            <li>Mejor posición en el ranking oficial de AtCoder, cuando esté disponible.</li>
+            <li>Si ambos no tienen ranking oficial, queda primero quien haya resuelto antes su último problema. Se toma la primera submission Accepted de ese problema.</li>
           </ol>
-          <p>Los intentos incorrectos y los tiempos registrados durante el upsolving no afectan los desempates.</p>
-          <div className="rules-callout">Si persiste un empate exacto después de estos criterios, no existe otro criterio definido actualmente. Esta regla final está pendiente de decisión.</div>
+          <p>Los intentos incorrectos no afectan los desempates. El tiempo de upsolving solo se usa en el último criterio.</p>
           <div className="rules-callout">El ranking de cada ronda es provisional hasta el cierre definitivo del período de upsolving.</div>
         </section>
 

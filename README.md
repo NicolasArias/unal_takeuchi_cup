@@ -6,15 +6,18 @@ Website and standings tools for the UNAL Takeuchi Cup, a competitive programming
 
 - `front/`: React and Vite website.
 - `front/src/pages/`: website pages, including the home page and standings.
-- `front/public/seasons/`: generated season standings as JSON files and their index.
+- `front/public/seasons/`: generated cup-points standings as JSON files and their index.
+- `front/public/detailed-seasons/`: generated per-contest performance standings, including solved and upsolved problems.
 - `front/src/hooks/useSeasonStandings.js`: frontend loader that fetches season data without caching and refreshes it periodically.
 - `scripts/<stage>/data.json`: contest list, point distribution, and participants for a season.
 - `scripts/generate_standings.py`: division-aware standings generator for any season stage.
+- `scripts/atcoder_upsolving.py`: shared AtCoder client and accepted-submission utilities used by the generator.
 
 ## Requirements
 
 - Node.js `20.19+` or `22.12+` for the current Vite version.
 - Python 3.10 or newer for the standings generator.
+- Python packages listed in `scripts/requirements.txt` for AtCoder requests and HTML parsing.
 
 ## Run The Website
 
@@ -57,7 +60,7 @@ Each season is defined by a `data.json` file under `scripts/<stage>/`. This is t
 - `points`: points awarded by position within each division.
 - `participants`: registered AtCoder handles and their division. Division `1` is advanced/intermediate and division `2` is beginner.
 
-The generator uses this source file to create the season standings in `front/public/seasons/` and updates its `index.json`. Participants who do not submit in a processed contest receive `0` for that stage.
+The generator uses this source file to create the cup-points standings in `front/public/seasons/` and updates its `index.json`. It also creates a detailed file with the same name in `front/public/detailed-seasons/`. Participants who do not have contest activity receive `0` cup points for that stage.
 
 ## Adding A New Season
 
@@ -77,17 +80,20 @@ scripts/2027_I/data.json
 
 The `data.json` file must contain the contest IDs, point distribution, and participants for that season. Copy the structure of `scripts/2026_II/data.json` and update its values.
 
-No workflow or frontend registry change is required. The standings generator automatically finds the latest valid season folder, creates the corresponding JSON in `front/public/seasons/`, and refreshes the index used by the frontend.
+No workflow or frontend registry change is required. The standings generator automatically finds the latest valid season folder, creates the summary and detailed JSON files, and refreshes the summary index used by the frontend.
 
 ## Generate Season Standings
 
 From the repository root, run:
 
 ```powershell
+python -m pip install -r scripts/requirements.txt
 python scripts/generate_standings.py
 ```
 
-The optional stage argument selects `scripts/<stage>/data.json`. When omitted, the generator automatically selects the latest season folder containing `data.json`. It fetches each AtCoder contest's public start time and results, and writes:
+The generator uses `ATCODER_COOKIE` for provisional standings. Set it in the environment or in `scripts/.env`; never commit the cookie.
+
+The optional stage argument selects `scripts/<stage>/data.json`. When omitted, the generator automatically selects the latest season folder containing `data.json`. It reads contest metadata, official or provisional standings, problem scores, and accepted submissions as each contest becomes eligible, then writes:
 
 To generate a specific season, pass its stage explicitly:
 
@@ -97,15 +103,20 @@ python scripts/generate_standings.py 2026_II
 
 ```text
 front/public/seasons/Season_2026_II.json
+front/public/detailed-seasons/Season_2026_II.json
 ```
 
-Its behavior is division-aware:
+The detailed file contains contest metadata and independent division rankings. Each solved problem has an `upsolved` boolean indicating whether it was solved after the contest. Participant performance points are the sum of official problem scores and eligible upsolving bonuses; the `cupPoints` field is assigned by the participant's final position in each division. An upsolve adds 20% of the problem's AtCoder score, rounded to the nearest integer. Performance ties use official AtCoder rank when available; if both participants lack a rank, the earlier first-accepted submission time for the last problem they solved wins.
+
+The generator does not fetch standings or submissions for contests that have not started. It uses provisional AtCoder standings while a contest is running or when official results are not yet published. Once official results are available, it scans accepted submissions and includes post-contest solves through one week after the final configured contest ends.
+Contest metadata missing from AtCoder Problems is retrieved from the AtCoder contest page when available. Contests not yet published by AtCoder remain as unannounced entries in the detailed output and are skipped in summary scoring until announced.
+
+Summary and detailed standings are division-aware:
 
 - Rankings and points are calculated separately for each division.
 - The point list in `data.json` is applied from first place within each division.
-- Participants absent from a contest result receive `0` for that stage.
-- Future contests are skipped.
-- Unavailable contests are reported and skipped so the remaining results can still be generated.
+- Women's division rankings are generated when the participant data includes the `woman` field.
+- Participants without contest activity remain in the output with `0` cup points.
 
 After generating a new season manually, run the frontend lint and build commands.
 
@@ -113,7 +124,7 @@ After generating a new season manually, run the frontend lint and build commands
 
 The [cron-job.org](https://cron-job.org/) job triggers `.github/workflows/update_season_standings.yml` using the `workflow_dispatch` event. The configured cron expression, `*/10 7-9 * * */6`, runs every 10 minutes during hours 07:00 through 09:59 on the configured day interval. The generator finds the latest season folder containing `data.json`, generates its standings, and commits only changed output.
 
-The workflow can also be started manually from the repository's **Actions** tab. It commits and pushes the matching `Season_<stage>.json` and season index only when the generated standings change. The deployed site fetches those static JSON files without using the browser cache and refreshes the results every minute.
+The workflow can also be started manually from the repository's **Actions** tab. It installs `scripts/requirements.txt`, then commits and pushes both matching `Season_<stage>.json` outputs and the season index only when the generated standings change. The deployed site fetches the summary JSON files without using the browser cache and refreshes the results every minute.
 
 ## Updating Participants
 
