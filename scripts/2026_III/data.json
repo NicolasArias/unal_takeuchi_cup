@@ -62,6 +62,10 @@
             "division": 1
         },
         {
+            "handle": "dani_iel",
+            "division": 1
+        },
+        {
             "handle": "tklmkn",
             "division": 2
         },
@@ -107,6 +111,15 @@
             "handle": "rcoon084",
             "division": 2,
             "woman": true
+        },
+        {
+            "handle": "paula_249",
+            "division": 2,
+            "woman": true
+        },
+        {
+            "handle": "jugilor",
+            "division": 2
         }
     ]
 }
