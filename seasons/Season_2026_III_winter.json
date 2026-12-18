@@ -14,6 +14,13 @@
     "woman": false
   },
   {
+    "username": "dani_iel",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
     "username": "danidiaztech",
     "division": 1,
     "totalPoints": 0,
@@ -120,6 +127,13 @@
     "woman": false
   },
   {
+    "username": "jugilor",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
     "username": "julropi25",
     "division": 2,
     "totalPoints": 0,
@@ -136,6 +150,14 @@
   },
   {
     "username": "Minlu",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": true,
+    "woman_stages": []
+  },
+  {
+    "username": "paula_249",
     "division": 2,
     "totalPoints": 0,
     "stages": [],
