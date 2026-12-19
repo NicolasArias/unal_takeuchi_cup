@@ -16,6 +16,11 @@
   box-shadow: 0 0 20px rgba(57, 255, 20, 0.18);
 }
 
+.tournament-countdown--upsolving {
+  --countdown-accent: var(--neon-green);
+  box-shadow: 0 0 20px rgba(57, 255, 20, 0.18);
+}
+
 .tournament-countdown-eyebrow {
   margin-bottom: 0.5rem;
   color: var(--countdown-accent);
@@ -72,6 +77,18 @@
 .tournament-countdown--ended .tournament-countdown-status {
   color: var(--countdown-accent);
   font-weight: 700;
+}
+
+.tournament-countdown-refresh-error {
+  margin: 0.75rem 0 0;
+  color: var(--neon-pink);
+  font-size: 0.85rem;
+}
+
+.tournament-countdown-action {
+  display: inline-block;
+  margin-top: 1.25rem;
+  text-decoration: none;
 }
 
 .tournament-countdown--compact {

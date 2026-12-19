@@ -10,7 +10,7 @@ import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Home() {
   const tournamentStatus = useTournamentCountdown();
-  const tournamentStarted = tournamentStatus.phase !== 'upcoming';
+  const tournamentStarted = tournamentStatus.tournamentStarted;
   const { standingsData, seasons, isLoading, error } = useSeasonStandings();
   const [selectedSeason, setSelectedSeason] = useState(null);
   const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
@@ -23,6 +23,9 @@ export default function Home() {
 
   return (
     <>
+      {tournamentStatus.phase === 'running' && (
+        <TournamentCountdown {...tournamentStatus} />
+      )}
       <section className="home-hero card animate-fade-in" aria-labelledby="home-heading">
         <div className="home-hero-copy">
           <p className="home-eyebrow">Una iniciativa de Búhos ICPC</p>
@@ -57,7 +60,9 @@ export default function Home() {
         </aside>
       </section>
 
-      <TournamentCountdown {...tournamentStatus} />
+      {tournamentStatus.phase !== 'running' && (
+        <TournamentCountdown {...tournamentStatus} />
+      )}
 
       <section className="home-ranking animate-fade-up delay-300" aria-labelledby="ranking-heading">
         <div className="home-section-heading">

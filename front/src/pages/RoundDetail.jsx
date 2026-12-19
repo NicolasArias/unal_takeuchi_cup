@@ -190,8 +190,9 @@ function RoundDetailContent({
         contestUrl={stage.url}
         contestStartDate={stage.startDate}
         selectedUsername={selectedUsername}
+        isUpcoming={Number.isFinite(startTime) && !hasStarted}
       />
-      {problems.length === 0 && (
+      {problems.length === 0 && hasStarted && (
         <p className="round-detail-no-problems" role="status">
           Los problemas aparecerán cuando estén disponibles en AtCoder.
         </p>
@@ -218,15 +219,29 @@ export default function RoundDetail() {
 
   if (error) {
     return (
-      <section className="round-detail-message" role="alert">
-        <h1>No se pudo cargar el detalle</h1>
-        <p>{error}</p>
-        <Link to={standingsPath}>Volver a la clasificación</Link>
-      </section>
+      <Navigate
+        to={standingsPath}
+        replace
+        state={redirectState(
+          `No se puede mostrar el detalle de ${seasonSlug?.replaceAll('_', ' ')}: ${error}`
+        )}
+      />
     );
   }
 
-  if (!exists || !Number.isInteger(parsedRoundNumber) || parsedRoundNumber < 1) {
+  if (!exists) {
+    return (
+      <Navigate
+        to={standingsPath}
+        replace
+        state={redirectState(
+          `No se puede mostrar ${seasonSlug?.replaceAll('_', ' ')}: la temporada no existe o no tiene datos detallados disponibles.`
+        )}
+      />
+    );
+  }
+
+  if (!Number.isInteger(parsedRoundNumber) || parsedRoundNumber < 1) {
     return (
       <Navigate
         to={standingsPath}

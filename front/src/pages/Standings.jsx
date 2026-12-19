@@ -24,12 +24,13 @@ export default function Standings() {
 
   return (
     <>
-      {tournamentStatus.phase === 'upcoming' && (
-        <TournamentCountdown {...tournamentStatus} />
-      )}
+      <TournamentCountdown
+        {...tournamentStatus}
+        compact={['running', 'upsolving', 'ended'].includes(tournamentStatus.phase)}
+      />
 
       {location.state?.notice && (
-        <p className="round-detail-redirect-notice" role="status">
+        <p className="round-detail-redirect-notice" role="alert">
           {location.state.notice}
         </p>
       )}

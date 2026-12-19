@@ -7,7 +7,13 @@ const googleFormUrl = "https://docs.google.com/forms/d/e/1FAIpQLSdv7E_-GNUExebJr
 
 export default function Registration() {
   const tournamentStatus = useTournamentCountdown();
-  const registrationOpen = tournamentStatus.phase === 'upcoming';
+  const registrationOpen = tournamentStatus.registrationOpen;
+  const isCheckingCalendar = tournamentStatus.phase === 'loading';
+  const registrationNote = isCheckingCalendar
+    ? 'Estamos verificando la fecha de inicio de la primera ronda.'
+    : registrationOpen
+      ? 'El formulario se abrirá en una pestaña nueva.'
+      : 'El registro está cerrado para esta competencia.';
 
   return (
     <>
@@ -36,7 +42,11 @@ export default function Registration() {
             Completa el formulario con tu usuario de AtCoder y un correo electrónico de contacto válido.
             No necesitas un correo institucional para participar.
           </p>
-          {registrationOpen ? (
+          {isCheckingCalendar ? (
+            <button type="button" className="btn btn-primary registration-cta" disabled>
+              Verificando calendario...
+            </button>
+          ) : registrationOpen ? (
             <a
               href={googleFormUrl}
               target="_blank"
@@ -55,11 +65,7 @@ export default function Registration() {
               Inscripciones cerradas
             </button>
           )}
-          <p className="registration-link-note">
-            {registrationOpen
-              ? 'El formulario se abrirá en una pestaña nueva.'
-              : 'El registro está cerrado para esta competencia.'}
-          </p>
+          <p className="registration-link-note">{registrationNote}</p>
         </section>
 
         <aside className="registration-card registration-details card animate-fade-up" aria-label="Requisitos para la inscripción">

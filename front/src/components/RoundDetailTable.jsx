@@ -35,8 +35,19 @@ export default function RoundDetailTable({
   contestUrl,
   contestStartDate,
   selectedUsername,
+  isUpcoming = false,
 }) {
   const selectedRowRef = useRef(null);
+  const displayedProblems = isUpcoming
+    ? 'ABCDEFG'.split('').map(index => (
+      problems.find(problem => problem.index.toUpperCase() === index) ?? {
+        id: `upcoming-${index}`,
+        index,
+        name: `Problem ${index}`,
+        officialScore: null,
+      }
+    ))
+    : problems;
 
   useEffect(() => {
     if (!selectedRowRef.current) return;
@@ -99,15 +110,17 @@ export default function RoundDetailTable({
             >
               UPS points
             </th>
-            {problems.map(problem => (
+            {displayedProblems.map(problem => (
               <th
                 key={problem.id}
                 className="round-detail-problem-heading"
-                title={`${problem.name}. Puntaje original de AtCoder: ${problem.officialScore} puntos. La celda indica si se resolvió durante el contest o mediante upsolving, los puntos obtenidos y el tiempo hasta el primer Accepted.`}
+                title={isUpcoming
+                  ? `${problem.name}. Puntaje aún no publicado.`
+                  : `${problem.name}. Puntaje original de AtCoder: ${problem.officialScore} puntos. La celda indica si se resolvió durante el contest o mediante upsolving, los puntos obtenidos y el tiempo hasta el primer Accepted.`}
                 tabIndex={0}
               >
                 <span>{problem.index}</span>
-                <small>{problem.officialScore} pts</small>
+                <small>{isUpcoming ? '? pts' : `${problem.officialScore} pts`}</small>
               </th>
             ))}
           </tr>
@@ -164,7 +177,7 @@ export default function RoundDetailTable({
                 <td>{participant.totalPoints}</td>
                 <td>{officialPoints}</td>
                 <td>{upsolvingPoints}</td>
-                {problems.map(problem => {
+                {displayedProblems.map(problem => {
                   const solved = getProblemCell(participant, problem);
                   if (!solved) {
                     return <td key={problem.id} className="round-detail-unsolved">—</td>;

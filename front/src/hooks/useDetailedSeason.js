@@ -27,19 +27,29 @@ export default function useDetailedSeason(seasonSlug) {
           { cache: 'no-store' }
         );
 
-        if (response.status !== 404) {
-          if (!response.ok) {
-            throw new Error(`No se pudo cargar ${file} (${response.status}).`);
-          }
-
-          const data = await response.json();
-          if (!Array.isArray(data?.stages)) {
-            throw new Error('El archivo detallado de la temporada tiene un formato inválido.');
-          }
-
-          result.detailedData = data;
-          result.exists = true;
+        if (response.status === 404) return;
+        if (!response.ok) {
+          throw new Error(`No se pudo cargar ${file} (${response.status}).`);
         }
+
+        const contentType = response.headers.get('content-type')?.toLowerCase() ?? '';
+        const responseText = await response.text();
+        if (contentType.includes('text/html') || responseText.trimStart().startsWith('<')) {
+          return;
+        }
+
+        let data;
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error('El archivo detallado de la temporada no contiene JSON válido.');
+        }
+        if (!Array.isArray(data?.stages)) {
+          throw new Error('El archivo detallado de la temporada tiene un formato inválido.');
+        }
+
+        result.detailedData = data;
+        result.exists = true;
       } catch (loadError) {
         result.error = loadError instanceof Error
           ? loadError.message

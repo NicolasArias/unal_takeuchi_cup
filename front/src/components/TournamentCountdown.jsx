@@ -1,4 +1,5 @@
 import './TournamentCountdown.css';
+import { Link } from 'react-router-dom';
 
 const timeUnits = [
   { key: 'days', label: 'Días', divisor: 86400 },
@@ -35,41 +36,106 @@ export function CountdownUnits({ remainingMs, ariaLabel }) {
   );
 }
 
-export default function TournamentCountdown({ phase, remainingMs, compact = false }) {
+export default function TournamentCountdown({
+  phase,
+  remainingMs,
+  compact = false,
+  error,
+  stage,
+  roundUrl,
+  isFirstRound,
+}) {
+  if (phase === 'loading') {
+    return (
+      <section className="tournament-countdown card" role="status">
+        <p className="tournament-countdown-eyebrow">Calendario de la Copa</p>
+        <h2>Cargando próxima competencia...</h2>
+      </section>
+    );
+  }
+
+  if (phase === 'error') {
+    return (
+      <section className="tournament-countdown card" role="alert">
+        <p className="tournament-countdown-eyebrow">Calendario no disponible</p>
+        <h2>No se pudo cargar el calendario de la Copa</h2>
+        <p className="tournament-countdown-status">{error}</p>
+      </section>
+    );
+  }
+
   const isUpcoming = phase === 'upcoming';
+  const isRunning = phase === 'running';
+  const isUpsolving = phase === 'upsolving';
+  const isUnannounced = phase === 'unannounced';
   const isEnded = phase === 'ended';
-  const title = isUpcoming
-    ? 'El torneo comienza en'
-    : isEnded
-      ? 'El torneo ya terminó'
-      : 'El torneo termina en';
+  let title = 'El torneo ya terminó';
+  let eyebrow = 'Competencia finalizada';
+  let timerLabel = 'Tiempo restante para finalizar el upsolving';
+  if (isUpcoming) {
+    title = isFirstRound ? 'El torneo comienza en' : 'La próxima ronda comienza en';
+    eyebrow = isFirstRound ? 'Inicio de la Copa' : 'Próxima ronda';
+    timerLabel = isFirstRound
+      ? 'Tiempo para el inicio del torneo'
+      : 'Tiempo para la próxima ronda';
+  } else if (isRunning) {
+    title = 'El contest termina en';
+    eyebrow = 'Contest en curso';
+    timerLabel = 'Tiempo restante del contest';
+  } else if (isUpsolving) {
+    title = 'El upsolving termina en';
+    eyebrow = 'Etapa de upsolving';
+  } else if (isUnannounced) {
+    title = 'La próxima ronda aún no tiene fecha';
+    eyebrow = 'Calendario por actualizar';
+  }
 
   return (
     <section
       className={`tournament-countdown tournament-countdown--${phase}${compact ? ' tournament-countdown--compact' : ''} card`}
       aria-labelledby="tournament-countdown-title"
     >
-      <p className="tournament-countdown-eyebrow">
-        {isUpcoming ? 'Próxima competencia' : isEnded ? 'Competencia finalizada' : 'Competencia en curso'}
-      </p>
+      <p className="tournament-countdown-eyebrow">{eyebrow}</p>
       <h2 id="tournament-countdown-title">{title}</h2>
 
-      {isEnded ? (
+      {isEnded || isUnannounced ? (
         <p className="tournament-countdown-status" role="status">
-          Los resultados están consolidados.
+          {isEnded
+            ? 'La Copa terminó. Consulta los resultados finales en la clasificación.'
+            : `${stage?.name ?? 'La próxima ronda'} aún no tiene una fecha publicada por AtCoder.`}
         </p>
       ) : (
         <>
           <CountdownUnits
             remainingMs={remainingMs}
-            ariaLabel={isUpcoming ? 'Tiempo para el inicio del contest' : 'Tiempo restante del contest'}
+            ariaLabel={timerLabel}
           />
           <p className="tournament-countdown-status" role="status">
             {isUpcoming
-              ? 'Las inscripciones estarán abiertas hasta que comience la primera ronda.'
-              : 'El contest ya está corriendo y las inscripciones están cerradas.'}
+              ? `${stage?.name ?? 'La ronda'} ${isFirstRound ? 'marca el inicio de la Copa.' : 'es la siguiente del calendario.'}`
+              : isRunning
+                ? `${stage?.name ?? 'El contest'} está en curso. Consulta la tabla provisional en vivo.`
+                : 'Las rondas terminaron. Puedes seguir haciendo upsolving hasta la fecha límite.'}
           </p>
+          {roundUrl && (
+            <Link
+              className={`btn ${isRunning ? 'btn-secondary' : 'btn-primary'} tournament-countdown-action`}
+              to={roundUrl}
+            >
+              {isRunning ? 'Ver scoreboard en vivo' : 'Ver próxima ronda'}
+            </Link>
+          )}
         </>
+      )}
+      {isEnded && (
+        <Link className="btn btn-secondary tournament-countdown-action" to="/standings">
+          Ver resultados
+        </Link>
+      )}
+      {error && (
+        <p className="tournament-countdown-refresh-error" role="status">
+          No se pudo actualizar el calendario: {error}
+        </p>
       )}
     </section>
   );
