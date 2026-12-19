@@ -1,0 +1,138 @@
+.participant-upsolve-mobile,
+.participant-solves-mobile {
+  display: none;
+}
+
+.participant-upsolve-impact {
+  display: grid;
+  min-width: 330px;
+  gap: 0.65rem;
+}
+
+.participant-impact-eyebrow {
+  margin: 0;
+  color: var(--neon-cyan);
+  font-family: var(--font-header);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.participant-impact-summary {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.participant-impact-cup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.55rem;
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.participant-impact-cup strong {
+  font-size: inherit;
+}
+
+.participant-impact-rank-points {
+  color: var(--neon-green) !important;
+}
+
+.participant-impact-cup-points {
+  color: var(--neon-pink) !important;
+  font-weight: 700;
+}
+
+.participant-impact-cup-neutral {
+  color: var(--text-muted);
+}
+
+.participant-impact-rank {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.15rem 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(160, 32, 240, 0.25);
+}
+
+.participant-impact-rank > span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.participant-impact-rank > strong {
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.participant-impact-rank > small {
+  grid-column: 1 / -1;
+  color: var(--neon-green);
+  font-size: 0.78rem;
+}
+
+.participant-impact-neighbors {
+  min-width: 0;
+}
+
+.participant-impact-neighbors > p {
+  margin: 0 0 0.35rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.participant-impact-neighbors li {
+  display: grid;
+  grid-template-columns: minmax(100px, 1.2fr) minmax(80px, 1fr) minmax(80px, 1fr);
+  gap: 0.35rem;
+  align-items: start;
+}
+
+.participant-impact-neighbors ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.participant-impact-neighbors li {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.participant-impact-neighbors li strong {
+  color: var(--text-main);
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+
+.participant-impact-neighbors li > span {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.participant-impact-neighbors li small {
+  color: var(--neon-cyan);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.participant-solve-problem-link {
+  display: flex;
+  flex-direction: column;
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+.participant-solve-problem-link:hover {
+  color: var(--neon-pink);
+  text-decoration: underline;
+}
+
+.participant-solve-problem-link .participant-problem-name {
+  max-width: 14rem;
+}

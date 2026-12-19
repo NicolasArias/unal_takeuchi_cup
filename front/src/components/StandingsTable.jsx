@@ -64,21 +64,25 @@ export default function StandingsTable({
                 <td className="rank-cell"><div className={`rank-badge ${rankClass}`}>{index + 1}</div></td>
                 <td className="username-cell">
                   <div style={{ fontWeight: 600 }}>
+                    {seasonSlug ? (
+                      <Link
+                        className="participant-stats-link"
+                        to={`/${encodeURIComponent(seasonSlug)}/participants/${encodeURIComponent(row.username)}`}
+                      >
+                        {row.username}
+                      </Link>
+                    ) : (
+                      row.username
+                    )}
                     <a
-                      href={`https://atcoder.jp/users/${row.username}`}
+                      className="standings-atcoder-profile-link"
+                      href={`https://atcoder.jp/users/${encodeURIComponent(row.username)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: 'var(--neon-cyan)', textDecoration: 'none', transition: 'all 0.3s' }}
-                      onMouseOver={(event) => {
-                        event.currentTarget.style.textDecoration = 'underline';
-                        event.currentTarget.style.textShadow = '0 0 8px var(--neon-cyan)';
-                      }}
-                      onMouseOut={(event) => {
-                        event.currentTarget.style.textDecoration = 'none';
-                        event.currentTarget.style.textShadow = 'none';
-                      }}
+                      aria-label={`Ver perfil de AtCoder de ${row.username}`}
+                      title="Ver perfil en AtCoder"
                     >
-                      {row.username}
+                      ↗
                     </a>
                   </div>
                 </td>

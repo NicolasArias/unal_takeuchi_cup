@@ -591,7 +591,11 @@ def build_standings(
     return (
         summary,
         {
+            "cupPointsByRank": points,
             "generatedAt": now.isoformat(),
+            "upsolvingCutoff": (
+                upsolving_cutoff.isoformat() if upsolving_cutoff is not None else None
+            ),
             "stages": detailed_stages,
         },
         label,

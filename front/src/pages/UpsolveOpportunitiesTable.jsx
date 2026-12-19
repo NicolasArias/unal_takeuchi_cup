@@ -1,0 +1,276 @@
+import { useMemo, useState } from 'react';
+import AtCoderContestLink from '../components/AtCoderContestLink';
+import { getContestLabel, truncateProblemName } from '../utils/participantDisplay';
+
+function formatNumber(value) {
+  return new Intl.NumberFormat('es-CO').format(value);
+}
+
+function compareValues(left, right, key) {
+  if (key === 'contest') return left.stageIndex - right.stageIndex;
+  if (key === 'problem') {
+    return left.problem.index.localeCompare(right.problem.index, undefined, { numeric: true });
+  }
+  if (key === 'difficulty') return left.problem.officialScore - right.problem.officialScore;
+  if (key === 'rankPoints') return left.bonusPoints - right.bonusPoints;
+  return left.projectedRank - right.projectedRank;
+}
+
+function SortableHeader({ label, title, sortKey, activeSort, onSort }) {
+  const active = activeSort.key === sortKey;
+  const direction = active ? activeSort.direction : null;
+  return (
+    <th aria-sort={direction ? (direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button
+        type="button"
+        className="participant-sort-button"
+        title={title}
+        aria-label={title ? `${label}: ${title}` : `Ordenar por ${label}`}
+        onClick={() => onSort(sortKey)}
+      >
+        {label}
+        <span aria-hidden="true">{direction === 'asc' ? ' ↑' : direction === 'desc' ? ' ↓' : ' ↕'}</span>
+      </button>
+    </th>
+  );
+}
+
+function formatGap(points) {
+  if (points === 0) return 'empate en puntos';
+  return points > 0
+    ? `${formatNumber(points)} pts por delante`
+    : `${formatNumber(Math.abs(points))} pts por detrás`;
+}
+
+function getRankChangeLabel(rankChange) {
+  if (rankChange > 0) {
+    return `Subirías ${rankChange} puesto${rankChange === 1 ? '' : 's'}`;
+  }
+  if (rankChange < 0) {
+    const places = Math.abs(rankChange);
+    return `Bajarías ${places} puesto${places === 1 ? '' : 's'}`;
+  }
+  return 'Mantendrías tu puesto';
+}
+
+function ImpactCell({ opportunity, currentRank }) {
+  const rankChange = currentRank - opportunity.projectedRank;
+  const cupPointChange = opportunity.projectedCupPoints - opportunity.currentCupPoints;
+
+  return (
+    <div className="participant-upsolve-impact">
+      <p className="participant-impact-eyebrow">Impacto si resuelves</p>
+      <div className="participant-impact-summary">
+        <p className="participant-impact-cup">
+          <span>Puntos de Copa</span>
+          <strong className={cupPointChange === 0
+            ? 'participant-impact-cup-neutral'
+            : 'participant-impact-cup-points'}
+          >
+            {cupPointChange > 0 ? '+' : cupPointChange < 0 ? '−' : ''}
+            {formatNumber(Math.abs(cupPointChange))} pts
+          </strong>
+          <small>
+            {cupPointChange > 0
+              ? 'Ganarías'
+              : cupPointChange < 0
+                ? 'Perderías'
+                : 'Sin cambio'}
+          </small>
+        </p>
+        <div className="participant-impact-rank">
+          <span>Puesto actual → estimado</span>
+          <strong>#{currentRank} → #{opportunity.projectedRank}</strong>
+          <small>{getRankChangeLabel(rankChange)}</small>
+        </div>
+      </div>
+      {opportunity.neighborComparisons.length > 0 && (
+        <div className="participant-impact-neighbors">
+          <p>Distancia con participantes cercanos</p>
+          <ul>
+            {opportunity.neighborComparisons.map(neighbor => (
+              <li key={neighbor.username}>
+                <strong>{neighbor.relation} · {neighbor.username}</strong>
+                <span>
+                  <small>Ahora</small>
+                  {formatGap(neighbor.currentGap)}
+                </span>
+                <span>
+                  <small>Si resuelves</small>
+                  {formatGap(neighbor.projectedGap)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProblemLink({ opportunity, problemLabel, shortProblemLabel }) {
+  if (!opportunity.stage.url) {
+    return (
+      <span className="participant-problem-link" title={problemLabel}>
+        {shortProblemLabel}
+      </span>
+    );
+  }
+
+  return (
+    <a
+      className="participant-problem-link"
+      href={`${opportunity.stage.url.replace(/\/$/, '')}/tasks/${opportunity.problem.id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      title={problemLabel}
+    >
+      {shortProblemLabel}
+    </a>
+  );
+}
+
+function MobileSortControls({ activeSort, onSort }) {
+  const sortOptions = [
+    ['contest', 'Ronda'],
+    ['problem', 'Problema'],
+    ['difficulty', 'Puntos ATC'],
+    ['rankPoints', 'Δ ranking'],
+    ['impact', 'Puesto estimado'],
+  ];
+
+  return (
+    <div className="participant-mobile-sort-controls">
+      <label htmlFor="participant-upsolve-sort">Ordenar por</label>
+      <select
+        id="participant-upsolve-sort"
+        value={activeSort.key}
+        onChange={event => onSort(event.target.value)}
+      >
+        {sortOptions.map(([key, label]) => (
+          <option key={key} value={key}>{label}</option>
+        ))}
+      </select>
+      <button
+        type="button"
+        onClick={() => onSort(activeSort.key)}
+        aria-label={`Cambiar a orden ${activeSort.direction === 'asc' ? 'descendente' : 'ascendente'}`}
+      >
+        {activeSort.direction === 'asc' ? '↑' : '↓'}
+      </button>
+    </div>
+  );
+}
+
+export default function UpsolveOpportunitiesTable({ opportunities, currentRank }) {
+  const [activeSort, setActiveSort] = useState({ key: 'contest', direction: 'asc' });
+  const sortedOpportunities = useMemo(() => (
+    [...opportunities].sort((left, right) => (
+      compareValues(left, right, activeSort.key) * (activeSort.direction === 'asc' ? 1 : -1)
+      || left.stageIndex - right.stageIndex
+    ))
+  ), [opportunities, activeSort]);
+
+  const handleSort = key => {
+    setActiveSort(current => ({
+      key,
+      direction: current.key === key
+        ? (current.direction === 'asc' ? 'desc' : 'asc')
+        : 'asc',
+    }));
+  };
+
+  return (
+    <>
+      <div className="table-container participant-stats-table-container participant-upsolve-desktop">
+        <table className="participant-stats-table participant-upsolve-table">
+          <thead>
+            <tr>
+              <SortableHeader label="Ronda" sortKey="contest" activeSort={activeSort} onSort={handleSort} />
+              <SortableHeader label="Problema" sortKey="problem" activeSort={activeSort} onSort={handleSort} />
+              <SortableHeader
+                label="Puntos ATC"
+                title="Puntos de AtCoder asignados al problema."
+                sortKey="difficulty"
+                activeSort={activeSort}
+                onSort={handleSort}
+              />
+              <SortableHeader
+                label="Δ ranking"
+                title="Puntos de ranking adicionales al resolver el problema por upsolving."
+                sortKey="rankPoints"
+                activeSort={activeSort}
+                onSort={handleSort}
+              />
+              <SortableHeader
+                label="Impacto al resolver"
+                sortKey="impact"
+                activeSort={activeSort}
+                onSort={handleSort}
+              />
+            </tr>
+          </thead>
+          <tbody>
+            {sortedOpportunities.map(opportunity => {
+              const problemLabel = `${opportunity.problem.index} · ${opportunity.problem.name ?? ''}`;
+              const shortProblemLabel = truncateProblemName(problemLabel);
+              return (
+                <tr key={`${opportunity.stageIndex}-${opportunity.problem.id}`}>
+                  <td>
+                    <AtCoderContestLink stage={opportunity.stage}>
+                      {getContestLabel(opportunity.stage, opportunity.stageIndex)}
+                    </AtCoderContestLink>
+                  </td>
+                  <td>
+                    <ProblemLink
+                      opportunity={opportunity}
+                      problemLabel={problemLabel}
+                      shortProblemLabel={shortProblemLabel}
+                    />
+                  </td>
+                  <td>{formatNumber(opportunity.problem.officialScore)}</td>
+                  <td className="participant-impact-rank-points">
+                    +{formatNumber(opportunity.bonusPoints)} pts
+                  </td>
+                  <td>
+                    <ImpactCell opportunity={opportunity} currentRank={currentRank} />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="participant-upsolve-mobile">
+        <MobileSortControls activeSort={activeSort} onSort={handleSort} />
+        <ul className="participant-mobile-card-list">
+          {sortedOpportunities.map(opportunity => {
+            const problemLabel = `${opportunity.problem.index} · ${opportunity.problem.name ?? ''}`;
+            const shortProblemLabel = truncateProblemName(problemLabel);
+            return (
+              <li key={`${opportunity.stageIndex}-${opportunity.problem.id}`}>
+                <article className="participant-mobile-card participant-upsolve-mobile-card">
+                  <div className="participant-upsolve-mobile-title">
+                    <AtCoderContestLink stage={opportunity.stage}>
+                      {getContestLabel(opportunity.stage, opportunity.stageIndex)}
+                    </AtCoderContestLink>
+                    <ProblemLink
+                      opportunity={opportunity}
+                      problemLabel={problemLabel}
+                      shortProblemLabel={shortProblemLabel}
+                    />
+                  </div>
+                  <div className="participant-upsolve-mobile-metrics">
+                    <p><span>Puntos ATC</span><strong>{formatNumber(opportunity.problem.officialScore)}</strong></p>
+                    <p><span>Δ ranking</span><strong>+{formatNumber(opportunity.bonusPoints)} pts</strong></p>
+                  </div>
+                  <ImpactCell opportunity={opportunity} currentRank={currentRank} />
+                </article>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </>
+  );
+}

@@ -38,6 +38,31 @@
   color: var(--neon-cyan);
   font-size: 0.8em;
 }
+
+.participant-stats-link {
+  color: var(--neon-cyan);
+  text-decoration: none;
+  transition: all 0.3s;
+}
+
+.participant-stats-link:hover {
+  color: var(--neon-pink);
+  text-decoration: underline;
+  text-shadow: 0 0 8px var(--neon-cyan);
+}
+
+.standings-atcoder-profile-link {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.standings-atcoder-profile-link:hover {
+  color: var(--neon-green);
+}
+
 @media (max-width: 760px) {
 
   .standings-table {

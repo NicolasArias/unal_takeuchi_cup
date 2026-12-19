@@ -104,7 +104,10 @@ export default function Home() {
             <h3>Cargando resultados...</h3>
           </div>
         ) : topCompetitors.length > 0 ? (
-          <StandingsTable rows={topCompetitors} />
+          <StandingsTable
+            rows={topCompetitors}
+            seasonSlug={activeSeason?.replaceAll(' ', '_')}
+          />
         ) : (
           <div className="home-empty-state" role="status">
             <h3>Aún no hay resultados</h3>

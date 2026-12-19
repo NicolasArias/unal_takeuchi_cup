@@ -220,7 +220,12 @@ class GenerateStandingsTests(unittest.TestCase):
         )
 
         stage = detailed["stages"][0]
+        self.assertEqual(detailed["cupPointsByRank"], [25, 20, 17])
         self.assertEqual(detailed["generatedAt"], "2026-12-06T00:00:00+00:00")
+        self.assertEqual(
+            detailed["upsolvingCutoff"],
+            "2026-12-08T11:00:00+00:00",
+        )
         self.assertEqual(stage["status"], "official")
         self.assertEqual(
             stage["problems"],
@@ -442,6 +447,7 @@ class GenerateStandingsTests(unittest.TestCase):
         )
 
         self.assertEqual(detailed["stages"][0]["status"], "unannounced")
+        self.assertIsNone(detailed["upsolvingCutoff"])
         self.assertIsNone(detailed["stages"][0]["startDate"])
         self.assertEqual(summary[0]["stages"], [])
         self.assertFalse(

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import useSeasonStandings from '../hooks/useSeasonStandings';
 import useDetailedSeason from '../hooks/useDetailedSeason';
 import DivisionTabs from '../components/DivisionTabs';
@@ -10,12 +10,15 @@ import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Standings() {
   const location = useLocation();
+  const [searchParams] = useSearchParams();
   const tournamentStatus = useTournamentCountdown();
   const { standingsData, seasons, isLoading, error } = useSeasonStandings();
   const [selectedSeason, setSelectedSeason] = useState(location.state?.season ?? null);
   const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
   const seasonData = standingsData[activeSeason];
-  const [selectedCategoryId, setSelectedCategoryId] = useState(location.state?.division ?? null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState(
+    searchParams.get('category') ?? location.state?.division ?? null
+  );
   const categories = getDivisionCategories(seasonData);
   const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
   const visibleData = getDivisionRows(seasonData, activeCategory);

@@ -1,0 +1,267 @@
+@media (max-width: 760px) {
+  .participant-upsolve-desktop,
+  .participant-solves-desktop {
+    display: none;
+  }
+
+  .participant-upsolve-mobile {
+    display: block;
+  }
+
+  .participant-solves-mobile {
+    display: grid;
+  }
+
+  .participant-mobile-card-list {
+    display: grid;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .participant-mobile-card-list > li {
+    min-width: 0;
+  }
+
+  .participant-mobile-card {
+    box-sizing: border-box;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.9rem;
+    border: 1px solid rgba(160, 32, 240, 0.78);
+    border-left: 3px solid var(--neon-cyan);
+    background: linear-gradient(145deg, rgba(20, 5, 30, 0.96), rgba(5, 5, 8, 0.98) 62%);
+    box-shadow: 0 0 12px rgba(160, 32, 240, 0.16), inset 0 0 16px rgba(0, 255, 255, 0.035);
+  }
+
+  .participant-mobile-card a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+  }
+
+  .participant-mobile-card a:hover,
+  .participant-mobile-card a:focus-visible {
+    color: var(--neon-pink);
+    text-decoration: underline;
+  }
+
+  .participant-upsolve-mobile-title,
+  .participant-solve-mobile-header {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid rgba(160, 32, 240, 0.45);
+  }
+
+  .participant-upsolve-mobile-title > a:first-child,
+  .participant-solve-mobile-header > a {
+    flex-shrink: 0;
+    font-family: var(--font-header);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+  }
+
+  .participant-upsolve-mobile-title .participant-problem-link {
+    max-width: 65%;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .participant-upsolve-mobile-metrics,
+  .participant-solve-mobile-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .participant-upsolve-mobile-metrics p,
+  .participant-solve-mobile-metrics p {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(0, 255, 255, 0.18);
+    background: rgba(0, 255, 255, 0.035);
+  }
+
+  .participant-upsolve-mobile-metrics span,
+  .participant-solve-mobile-metrics p > span {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .participant-upsolve-mobile-metrics strong,
+  .participant-solve-mobile-metrics strong,
+  .participant-solve-mobile-metrics time {
+    color: var(--neon-green);
+    font-size: 0.85rem;
+  }
+
+  .participant-upsolve-mobile .participant-upsolve-impact {
+    min-width: 0;
+    gap: 0.7rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-cup {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(255, 0, 255, 0.35);
+    background: rgba(255, 0, 255, 0.055);
+    font-size: 0.68rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-cup strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-cup > span {
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .participant-upsolve-mobile .participant-impact-cup > small {
+    color: var(--text-muted);
+    font-size: 0.68rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-rank {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    background: rgba(0, 255, 0, 0.035);
+  }
+
+  .participant-upsolve-mobile .participant-impact-rank > span {
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .participant-upsolve-mobile .participant-impact-rank > strong {
+    font-size: 0.9rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-rank > small {
+    grid-column: auto;
+    font-size: 0.68rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors > p {
+    margin-bottom: 0.4rem;
+    color: var(--text-main);
+    font-family: var(--font-header);
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.55rem;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid rgba(160, 32, 240, 0.28);
+    background: rgba(160, 32, 240, 0.045);
+    font-size: 0.67rem;
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors li > strong {
+    grid-column: 1 / -1;
+    color: var(--neon-cyan);
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors li > span {
+    gap: 0.18rem;
+    overflow-wrap: anywhere;
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors li small {
+    font-size: 0.62rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .participant-mobile-sort-controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  .participant-mobile-sort-controls select,
+  .participant-mobile-sort-controls button {
+    min-height: 2.4rem;
+    border: 1px solid var(--neon-purple);
+    border-radius: 0;
+    background: var(--bg-card);
+    color: var(--text-main);
+    font: inherit;
+  }
+
+  .participant-mobile-sort-controls select {
+    min-width: 0;
+    padding: 0.4rem;
+  }
+
+  .participant-mobile-sort-controls button {
+    width: 2.4rem;
+    color: var(--neon-cyan);
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  .participant-mobile-sort-controls select:focus-visible,
+  .participant-mobile-sort-controls button:focus-visible {
+    outline: 2px solid var(--neon-cyan);
+    outline-offset: 2px;
+  }
+
+  .participant-solve-mobile-header > span {
+    flex-shrink: 0;
+  }
+
+  .participant-solve-mobile-card .participant-solve-problem-link {
+    min-width: 0;
+    gap: 0.25rem;
+  }
+
+  .participant-solve-mobile-card .participant-solve-problem-link > strong {
+    color: var(--text-main);
+    font-family: var(--font-header);
+    font-size: 1.05rem;
+  }
+
+  .participant-solve-mobile-card .participant-solve-problem-link > span {
+    max-width: 100%;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+  }
+
+  .participant-solve-mobile-metrics {
+    gap: 0.55rem;
+  }
+}
