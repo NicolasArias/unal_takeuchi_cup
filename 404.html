@@ -7,14 +7,20 @@
   </head>
   <body>
     <script>
-      const basePath = new URL('./', window.location.href).pathname;
-      const requestedRoute =
-        window.location.pathname.slice(basePath.length) +
-        window.location.search +
-        window.location.hash;
-      window.location.replace(
-        `${basePath}?__spa=${encodeURIComponent(requestedRoute)}`
-      );
+      const locationSearch = new URLSearchParams(window.location.search);
+      if (!locationSearch.has('__spa')) {
+        const pathSegments = window.location.pathname.split('/').filter(Boolean);
+        const basePath = pathSegments.length > 0
+          ? `/${pathSegments[0]}/`
+          : '/';
+        const requestedRoute =
+          window.location.pathname.slice(basePath.length) +
+          window.location.search +
+          window.location.hash;
+        window.location.replace(
+          `${basePath}?__spa=${encodeURIComponent(requestedRoute)}`
+        );
+      }
     </script>
   </body>
 </html>
