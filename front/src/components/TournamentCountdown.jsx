@@ -18,6 +18,23 @@ function getTimeValues(remainingMs) {
   });
 }
 
+export function CountdownUnits({ remainingMs, ariaLabel }) {
+  return (
+    <div
+      className="tournament-countdown-units"
+      role="timer"
+      aria-label={ariaLabel}
+    >
+      {getTimeValues(remainingMs).map(({ key, label, value }) => (
+        <div className="tournament-countdown-unit" key={key}>
+          <span className="tournament-countdown-value">{String(value).padStart(2, '0')}</span>
+          <span className="tournament-countdown-label">{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function TournamentCountdown({ phase, remainingMs, compact = false }) {
   const isUpcoming = phase === 'upcoming';
   const isEnded = phase === 'ended';
@@ -43,18 +60,10 @@ export default function TournamentCountdown({ phase, remainingMs, compact = fals
         </p>
       ) : (
         <>
-          <div
-            className="tournament-countdown-units"
-            role="timer"
-            aria-label={isUpcoming ? 'Tiempo para el inicio del contest' : 'Tiempo restante del contest'}
-          >
-            {getTimeValues(remainingMs).map(({ key, label, value }) => (
-              <div className="tournament-countdown-unit" key={key}>
-                <span className="tournament-countdown-value">{String(value).padStart(2, '0')}</span>
-                <span className="tournament-countdown-label">{label}</span>
-              </div>
-            ))}
-          </div>
+          <CountdownUnits
+            remainingMs={remainingMs}
+            ariaLabel={isUpcoming ? 'Tiempo para el inicio del contest' : 'Tiempo restante del contest'}
+          />
           <p className="tournament-countdown-status" role="status">
             {isUpcoming
               ? 'Las inscripciones estarán abiertas hasta que comience la primera ronda.'

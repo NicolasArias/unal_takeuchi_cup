@@ -45,54 +45,77 @@
   font-size: 0.85rem;
 }
 
-.round-detail-countdown-panel {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  margin: 0 0 1.5rem;
-  padding: 1rem;
-  border: 1px solid var(--neon-cyan);
-  background: var(--bg-card);
-}
-
-.round-detail-countdown {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 0.4rem 0.75rem;
-  margin: 0;
-  color: var(--text-main);
-}
-
-.round-detail-countdown strong {
-  color: var(--neon-green);
-  font-family: var(--font-retro);
-  font-size: 1.15rem;
-}
-
-.round-detail-countdown-compact {
-  justify-content: flex-end;
-  margin: -1rem 0 1rem;
-  color: var(--text-muted);
-  font-size: 0.8rem;
-}
-
-.round-detail-countdown-compact strong {
-  font-size: 0.85rem;
+.tournament-countdown.round-detail-countdown-card {
+  margin-bottom: 1.5rem;
 }
 
 .round-detail-register-button {
   display: inline-block;
-  padding: 0.55rem 0.85rem;
-  border: 1px solid var(--neon-green);
-  color: var(--neon-green);
+  margin-top: 0.25rem;
   text-decoration: none;
 }
 
-.round-detail-register-button:hover {
-  background: rgba(57, 255, 20, 0.1);
+.tournament-countdown.round-detail-countdown-card--compact {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-eyebrow,
+.tournament-countdown.round-detail-countdown-card--compact h2 {
+  margin: 0;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-eyebrow {
+  font-size: 0.65rem;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact h2 {
+  font-size: 0.85rem;
+  line-height: 1.2;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-units {
+  max-width: none;
+  grid-template-columns: repeat(4, minmax(0, auto));
+  gap: 0.3rem;
+  margin: 0;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-unit {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  padding: 0.25rem 0.4rem;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-value {
+  font-size: 0.8rem;
+}
+
+.tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-label {
+  font-size: 0.6rem;
+}
+
+@media (max-width: 600px) {
+  .tournament-countdown.round-detail-countdown-card--compact {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-units {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .tournament-countdown.round-detail-countdown-card--compact .tournament-countdown-units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .round-detail-no-problems {

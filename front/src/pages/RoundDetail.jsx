@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import DivisionTabs from '../components/DivisionTabs';
 import RoundDetailTable from '../components/RoundDetailTable';
+import { CountdownUnits } from '../components/TournamentCountdown';
 import useDetailedSeason from '../hooks/useDetailedSeason';
 
 function getStageProblems(stage) {
@@ -36,28 +37,6 @@ function getDivisionTabOrder(id) {
   return match
     ? Number(match[1]) * 2 + (match[2] ? 1 : 0)
     : Number.MAX_SAFE_INTEGER;
-}
-
-function formatCountdown(targetDate, currentTime) {
-  const targetTime = Date.parse(targetDate);
-  if (!Number.isFinite(targetTime)) return null;
-
-  const remainingSeconds = Math.max(
-    0,
-    Math.ceil((targetTime - currentTime) / 1000)
-  );
-  const days = Math.floor(remainingSeconds / 86_400);
-  const hours = Math.floor((remainingSeconds % 86_400) / 3_600);
-  const minutes = Math.floor((remainingSeconds % 3_600) / 60);
-  const seconds = remainingSeconds % 60;
-  const parts = [];
-
-  if (days > 0) parts.push(`${days}d`);
-  if (hours > 0) parts.push(`${hours}h`);
-  if (minutes > 0) parts.push(`${minutes}m`);
-  if (seconds > 0 || parts.length === 0) parts.push(`${seconds}s`);
-
-  return parts.join(' ');
 }
 
 function formatGeneratedAt(generatedAt) {
@@ -165,14 +144,19 @@ function RoundDetailContent({
         )}
       </header>
       {!hasStarted && Number.isFinite(startTime) && (
-        <div className="round-detail-countdown-panel">
-          <div className="round-detail-countdown" role="timer">
-            <span>El contest comienza en</span>
-            <strong>{formatCountdown(stage.startDate, currentTime)}</strong>
-          </div>
+        <section
+          className="tournament-countdown tournament-countdown--upcoming card round-detail-countdown-card"
+          aria-labelledby="round-detail-countdown-title"
+        >
+          <p className="tournament-countdown-eyebrow">Próxima ronda</p>
+          <h2 id="round-detail-countdown-title">El contest comienza en</h2>
+          <CountdownUnits
+            remainingMs={Math.max(0, startTime - currentTime)}
+            ariaLabel={`Tiempo para el inicio de ${getContestTitle(stage)}`}
+          />
           {stage.url && (
             <a
-              className="round-detail-register-button"
+              className="btn btn-primary round-detail-register-button"
               href={`${stage.url.replace(/\/$/, '')}/register`}
               target="_blank"
               rel="noopener noreferrer"
@@ -180,13 +164,20 @@ function RoundDetailContent({
               Inscribirse en AtCoder ↗
             </a>
           )}
-        </div>
+        </section>
       )}
       {hasStarted && !hasEnded && Number.isFinite(endTime) && (
-        <p className="round-detail-countdown round-detail-countdown-compact" role="timer">
-          <span>El contest termina en</span>
-          <strong>{formatCountdown(stage.endDate, currentTime)}</strong>
-        </p>
+        <section
+          className="tournament-countdown tournament-countdown--running tournament-countdown--compact card round-detail-countdown-card round-detail-countdown-card--compact"
+          aria-labelledby="round-detail-countdown-title"
+        >
+          <p className="tournament-countdown-eyebrow">Contest en curso</p>
+          <h2 id="round-detail-countdown-title">Termina en</h2>
+          <CountdownUnits
+            remainingMs={Math.max(0, endTime - currentTime)}
+            ariaLabel={`Tiempo restante de ${getContestTitle(stage)}`}
+          />
+        </section>
       )}
       <DivisionTabs
         categories={categories}
