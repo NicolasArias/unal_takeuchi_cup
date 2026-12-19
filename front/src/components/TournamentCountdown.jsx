@@ -112,7 +112,9 @@ export default function TournamentCountdown({
           />
           <p className="tournament-countdown-status" role="status">
             {isUpcoming
-              ? `${stage?.name ?? 'La ronda'} ${isFirstRound ? 'marca el inicio de la Copa.' : 'es la siguiente del calendario.'}`
+              ? isFirstRound
+                ? 'Las inscripciones estarán abiertas hasta el inicio de la primera ronda.'
+                : `${stage?.name ?? 'La ronda'} es la siguiente del calendario.`
               : isRunning
                 ? `${stage?.name ?? 'El contest'} está en curso. Consulta la tabla provisional en vivo.`
                 : 'Las rondas terminaron. Puedes seguir haciendo upsolving hasta la fecha límite.'}
