@@ -1,0 +1,304 @@
+import './RoundDetail.css';
+import { useEffect, useState } from 'react';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
+import DivisionTabs from '../components/DivisionTabs';
+import RoundDetailTable from '../components/RoundDetailTable';
+import useDetailedSeason from '../hooks/useDetailedSeason';
+
+function getStageProblems(stage) {
+  if (Array.isArray(stage.problems) && stage.problems.length > 0) {
+    return stage.problems;
+  }
+
+  const problemsById = new Map();
+  for (const division of stage.divisions ?? []) {
+    for (const participant of division.participants ?? []) {
+      for (const problem of participant.solvedProblems ?? []) {
+        if (!problemsById.has(problem.problemId)) {
+          problemsById.set(problem.problemId, {
+            id: problem.problemId,
+            index: problem.problemId.split('_').at(-1)?.toUpperCase() ?? '',
+            name: problem.name,
+            officialScore: problem.officialScore,
+          });
+        }
+      }
+    }
+  }
+
+  return [...problemsById.values()].sort((left, right) => (
+    left.index.localeCompare(right.index, undefined, { numeric: true })
+  ));
+}
+
+function getDivisionTabOrder(id) {
+  const match = id.match(/^division-(\d+)(-women)?$/);
+  return match
+    ? Number(match[1]) * 2 + (match[2] ? 1 : 0)
+    : Number.MAX_SAFE_INTEGER;
+}
+
+function formatCountdown(targetDate, currentTime) {
+  const targetTime = Date.parse(targetDate);
+  if (!Number.isFinite(targetTime)) return null;
+
+  const remainingSeconds = Math.max(
+    0,
+    Math.ceil((targetTime - currentTime) / 1000)
+  );
+  const days = Math.floor(remainingSeconds / 86_400);
+  const hours = Math.floor((remainingSeconds % 86_400) / 3_600);
+  const minutes = Math.floor((remainingSeconds % 3_600) / 60);
+  const seconds = remainingSeconds % 60;
+  const parts = [];
+
+  if (days > 0) parts.push(`${days}d`);
+  if (hours > 0) parts.push(`${hours}h`);
+  if (minutes > 0) parts.push(`${minutes}m`);
+  if (seconds > 0 || parts.length === 0) parts.push(`${seconds}s`);
+
+  return parts.join(' ');
+}
+
+function formatGeneratedAt(generatedAt) {
+  if (!generatedAt || !Number.isFinite(Date.parse(generatedAt))) return null;
+
+  return new Intl.DateTimeFormat('es-CO', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  }).format(new Date(generatedAt));
+}
+
+function getContestTitle(stage) {
+  const match = stage.id?.match(/^abc(\d+)$/i);
+  return match ? `ABC ${match[1]}` : stage.name;
+}
+
+function RoundDetailContent({
+  stage,
+  roundNumber,
+  initialCategoryId,
+  selectedUsername,
+  generatedAt,
+}) {
+  const categories = (stage.divisions ?? [])
+    .map(division => ({
+      id: division.id,
+      label: division.id
+        .replace(/^division-/, 'División ')
+        .replace(/-women$/, ' mujeres'),
+    }))
+    .sort((left, right) => (
+      getDivisionTabOrder(left.id) - getDivisionTabOrder(right.id)
+    ));
+  const [selectedCategoryId, setSelectedCategoryId] = useState(() => (
+    categories.some(category => category.id === initialCategoryId)
+      ? initialCategoryId
+      : categories[0]?.id
+  ));
+  const [currentTime, setCurrentTime] = useState(Date.now);
+  useEffect(() => {
+    const startTime = Date.parse(stage.startDate);
+    const endTime = Date.parse(stage.endDate);
+    if (!Number.isFinite(startTime) && !Number.isFinite(endTime)) return undefined;
+
+    let timeoutId;
+    const updateTime = () => {
+      const now = Date.now();
+      setCurrentTime(now);
+      const beforeStart = Number.isFinite(startTime) && now < startTime;
+      const beforeEnd = Number.isFinite(endTime) && now < endTime;
+      if (beforeStart || beforeEnd) {
+        timeoutId = window.setTimeout(updateTime, 1000);
+      }
+    };
+
+    timeoutId = window.setTimeout(updateTime, 1000);
+    return () => window.clearTimeout(timeoutId);
+  }, [stage.startDate, stage.endDate]);
+  const activeCategory = categories.find(
+    category => category.id === selectedCategoryId
+  ) ?? categories[0];
+
+  if (!activeCategory) {
+    return (
+      <Navigate
+        to="/standings"
+        replace
+        state={{ notice: 'No hay divisiones disponibles para esta ronda.' }}
+      />
+    );
+  }
+
+  const selectedDivision = stage.divisions.find(
+    division => division.id === activeCategory.id
+  );
+  const problems = getStageProblems(stage);
+  const startTime = Date.parse(stage.startDate);
+  const endTime = Date.parse(stage.endDate);
+  const hasStarted = Number.isFinite(startTime) && currentTime >= startTime;
+  const hasEnded = Number.isFinite(endTime) && currentTime >= endTime;
+  const generatedAtLabel = formatGeneratedAt(generatedAt);
+
+  return (
+    <section className="round-detail-page">
+      <Link to="/standings" className="round-detail-back">
+        ← Volver a la clasificación
+      </Link>
+      <header className="round-detail-header">
+        <p className="round-detail-kicker">
+          Ronda {roundNumber} · {activeCategory.label}
+        </p>
+        <h1 className="page-title">{getContestTitle(stage)}</h1>
+        <p className="page-subtitle">
+          Puntajes de la ronda, resultados oficiales y problemas resueltos mediante upsolving.
+        </p>
+        {generatedAtLabel && (
+          <p className="round-detail-generated-at">
+            Última actualización de datos: {generatedAtLabel}
+          </p>
+        )}
+        {stage.url && (
+          <a href={stage.url} target="_blank" rel="noopener noreferrer">
+            Ver contest en AtCoder ↗
+          </a>
+        )}
+      </header>
+      {!hasStarted && Number.isFinite(startTime) && (
+        <div className="round-detail-countdown-panel">
+          <div className="round-detail-countdown" role="timer">
+            <span>El contest comienza en</span>
+            <strong>{formatCountdown(stage.startDate, currentTime)}</strong>
+          </div>
+          {stage.url && (
+            <a
+              className="round-detail-register-button"
+              href={`${stage.url.replace(/\/$/, '')}/register`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Inscribirse en AtCoder ↗
+            </a>
+          )}
+        </div>
+      )}
+      {hasStarted && !hasEnded && Number.isFinite(endTime) && (
+        <p className="round-detail-countdown round-detail-countdown-compact" role="timer">
+          <span>El contest termina en</span>
+          <strong>{formatCountdown(stage.endDate, currentTime)}</strong>
+        </p>
+      )}
+      <DivisionTabs
+        categories={categories}
+        activeCategoryId={activeCategory.id}
+        onSelect={setSelectedCategoryId}
+      />
+      <RoundDetailTable
+        participants={selectedDivision.participants ?? []}
+        problems={problems}
+        contestUrl={stage.url}
+        contestStartDate={stage.startDate}
+        selectedUsername={selectedUsername}
+      />
+      {problems.length === 0 && (
+        <p className="round-detail-no-problems" role="status">
+          Los problemas aparecerán cuando estén disponibles en AtCoder.
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default function RoundDetail() {
+  const { season: seasonSlug, roundNumber } = useParams();
+  const [searchParams] = useSearchParams();
+  const { detailedData, isLoading, exists, error } = useDetailedSeason(seasonSlug);
+  const standingsPath = '/standings';
+  const parsedRoundNumber = Number(roundNumber);
+  const redirectState = (notice) => ({
+    notice,
+    season: seasonSlug?.replaceAll('_', ' '),
+    division: searchParams.get('category'),
+  });
+
+  if (isLoading) {
+    return <p role="status">Cargando el detalle de la ronda...</p>;
+  }
+
+  if (error) {
+    return (
+      <section className="round-detail-message" role="alert">
+        <h1>No se pudo cargar el detalle</h1>
+        <p>{error}</p>
+        <Link to={standingsPath}>Volver a la clasificación</Link>
+      </section>
+    );
+  }
+
+  if (!exists || !Number.isInteger(parsedRoundNumber) || parsedRoundNumber < 1) {
+    return (
+      <Navigate
+        to={standingsPath}
+        replace
+        state={redirectState('El detalle de esa ronda no está disponible.')}
+      />
+    );
+  }
+
+  const stage = detailedData.stages[parsedRoundNumber - 1];
+  if (!stage) {
+    return (
+      <Navigate
+        to={standingsPath}
+        replace
+        state={redirectState('El detalle de esa ronda no está disponible.')}
+      />
+    );
+  }
+
+  const now = Date.now();
+  const stageStartTime = Date.parse(stage.startDate);
+  const startsInFuture = Number.isFinite(stageStartTime) && stageStartTime > now;
+  const firstFutureStageIndex = detailedData.stages.findIndex(candidate => {
+    const candidateStartTime = Date.parse(candidate.startDate);
+    return Number.isFinite(candidateStartTime) && candidateStartTime > now;
+  });
+  const previousStage = detailedData.stages[parsedRoundNumber - 2];
+  const previousEndTime = previousStage
+    ? Date.parse(previousStage.endDate)
+    : Number.NaN;
+  const previousStageFinished = parsedRoundNumber === 1
+    || (Number.isFinite(previousEndTime) && previousEndTime <= now);
+  const isNextRound = startsInFuture
+    && parsedRoundNumber - 1 === firstFutureStageIndex
+    && previousStageFinished
+    && stage.status !== 'unannounced';
+  const hasUnknownUpcomingStart = stage.status === 'upcoming'
+    && !Number.isFinite(stageStartTime);
+  if (
+    stage.status === 'unannounced'
+    || hasUnknownUpcomingStart
+    || (startsInFuture && !isNextRound)
+  ) {
+    return (
+      <Navigate
+        to={standingsPath}
+        replace
+        state={redirectState('Esta ronda todavía no está disponible. Solo se puede acceder a la siguiente ronda cuando haya terminado la anterior.')}
+      />
+    );
+  }
+
+  const initialCategoryId = searchParams.get('category');
+  const selectedUsername = searchParams.get('username');
+  return (
+    <RoundDetailContent
+      key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}`}
+      stage={stage}
+      roundNumber={parsedRoundNumber}
+      initialCategoryId={initialCategoryId}
+      selectedUsername={selectedUsername}
+      generatedAt={detailedData.generatedAt}
+    />
+  );
+}

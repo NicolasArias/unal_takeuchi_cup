@@ -1,4 +1,12 @@
 /* --- TABLES --- */
+.round-detail-redirect-notice {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--neon-pink);
+  color: var(--neon-pink);
+  background: rgba(13, 1, 18, 0.85);
+}
+
 .division-tabs {
   display: flex;
   gap: 0.5rem;

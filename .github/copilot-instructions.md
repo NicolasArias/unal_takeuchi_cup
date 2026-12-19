@@ -36,6 +36,7 @@ After changing frontend code, run lint and build. After changing standings gener
 
 - Write code, identifiers, and code comments in English. Write user-visible interface text in Spanish.
 - Follow existing React function-component and hooks patterns. Keep shared calculations in `front/src/utils/` and reusable interface elements in `front/src/components/`.
+- Keep each frontend source file at or below 400 lines. If a file exceeds this limit, refactor it into smaller, reusable components or modules.
 - Keep data-fetching and UI error/loading states explicit. Preserve the standings refresh behavior and use the existing `import.meta.env.BASE_URL` convention for public assets so GitHub Pages subpath hosting continues to work.
 - Keep accessible names and semantic HTML for interactive controls; preserve responsive styling and the existing CSS organization.
 - Preserve the summary standings data contract: the season index lists summary JSON filenames, and each summary file contains participant rows with fields such as `username`, `division`, `totalPoints`, and `stages`. Women's standings use `woman` and `woman_stages` when present.

@@ -20,6 +20,24 @@
   color: var(--neon-green);
   text-shadow: 0 0 5px var(--neon-green);
 }
+
+.round-detail-link,
+.round-detail-score-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.round-detail-link:hover,
+.round-detail-score-link:hover {
+  color: var(--neon-pink);
+  text-decoration: underline;
+  text-shadow: 0 0 8px currentColor;
+}
+
+.round-detail-score-link span {
+  color: var(--neon-cyan);
+  font-size: 0.8em;
+}
 @media (max-width: 760px) {
 
   .standings-table {

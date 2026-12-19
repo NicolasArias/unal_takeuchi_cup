@@ -1,0 +1,217 @@
+import './RoundDetailTable.css';
+import { useEffect, useRef } from 'react';
+
+function getProblemCell(participant, problem) {
+  return participant.solvedProblems?.find(solved => (
+    solved.problemId === problem.id
+  ));
+}
+
+function formatElapsedTime(startDate, submissionDate) {
+  if (!startDate || !submissionDate) return null;
+
+  const elapsedSeconds = Math.floor(
+    (Date.parse(submissionDate) - Date.parse(startDate)) / 1000
+  );
+  if (!Number.isFinite(elapsedSeconds) || elapsedSeconds < 0) return null;
+
+  const days = Math.floor(elapsedSeconds / 86_400);
+  const hours = Math.floor((elapsedSeconds % 86_400) / 3_600);
+  const minutes = Math.floor((elapsedSeconds % 3_600) / 60);
+  const seconds = elapsedSeconds % 60;
+  const parts = [];
+
+  if (days > 0) parts.push(`${days}d`);
+  if (hours > 0) parts.push(`${hours}h`);
+  if (minutes > 0) parts.push(`${minutes}m`);
+  if (parts.length === 0) parts.push(`${seconds}s`);
+
+  return parts.join(' ');
+}
+
+export default function RoundDetailTable({
+  participants,
+  problems,
+  contestUrl,
+  contestStartDate,
+  selectedUsername,
+}) {
+  const selectedRowRef = useRef(null);
+
+  useEffect(() => {
+    if (!selectedRowRef.current) return;
+
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ?? false;
+    selectedRowRef.current.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+  }, [selectedUsername, participants]);
+
+  return (
+    <div className="table-container round-detail-table-container">
+      <table className="round-detail-table">
+        <thead>
+          <tr>
+            <th
+              className="rank-column"
+              title="Posición final del participante en esta división."
+              tabIndex={0}
+            >
+              #
+            </th>
+            <th
+              title="Puesto obtenido en el ranking oficial de AtCoder. Haz clic para abrir el ranking del contest."
+              tabIndex={0}
+            >
+              ATC #
+            </th>
+            <th
+              title="Nombre de usuario de AtCoder del participante."
+              tabIndex={0}
+            >
+              Participant
+            </th>
+            <th
+              title="Puntos de la Copa asignados según la posición final en esta división."
+              tabIndex={0}
+            >
+              Cup points
+            </th>
+            <th
+              title="Puntaje de desempeño de la ronda: puntos de AtCoder más puntos de upsolving."
+              tabIndex={0}
+            >
+              Rank points
+            </th>
+            <th
+              title="Suma de los puntos obtenidos por problemas aceptados durante el contest oficial."
+              tabIndex={0}
+            >
+              ATC points
+            </th>
+            <th
+              title="Suma de las bonificaciones obtenidas por resolver problemas después del contest."
+              tabIndex={0}
+            >
+              UPS points
+            </th>
+            {problems.map(problem => (
+              <th
+                key={problem.id}
+                className="round-detail-problem-heading"
+                title={`${problem.name}. Puntaje original de AtCoder: ${problem.officialScore} puntos. La celda indica si se resolvió durante el contest o mediante upsolving, los puntos obtenidos y el tiempo hasta el primer Accepted.`}
+                tabIndex={0}
+              >
+                <span>{problem.index}</span>
+                <small>{problem.officialScore} pts</small>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {participants.map((participant, index) => {
+            const hasAtCoderRank = Number.isFinite(participant.atcoderRank);
+            const isSelected = Boolean(
+              selectedUsername
+              && participant.username.toLowerCase() === selectedUsername.toLowerCase()
+            );
+            const officialPoints = (participant.solvedProblems ?? [])
+              .filter(problem => !problem.upsolved)
+              .reduce((total, problem) => total + problem.obtainedScore, 0);
+            const upsolvingPoints = (participant.solvedProblems ?? [])
+              .filter(problem => problem.upsolved)
+              .reduce((total, problem) => total + problem.obtainedScore, 0);
+
+            return (
+              <tr
+                key={participant.username}
+                ref={isSelected ? selectedRowRef : null}
+                className={isSelected ? 'round-detail-selected-row' : undefined}
+              >
+                <td className="round-detail-position">{index + 1}</td>
+                <td>
+                  {!hasAtCoderRank ? (
+                    '—'
+                  ) : !contestUrl ? (
+                    participant.atcoderRank
+                  ) : (
+                    <a
+                      href={`${contestUrl.replace(/\/$/, '')}/standings?watching=${encodeURIComponent(participant.username)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${participant.username}'s AtCoder standings rank`}
+                      title="Ver puesto en el ranking oficial de AtCoder"
+                    >
+                      {participant.atcoderRank}
+                    </a>
+                  )}
+                </td>
+                <td className="round-detail-participant">
+                  <a
+                    href={`https://atcoder.jp/users/${encodeURIComponent(participant.username)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Ver perfil del participante en AtCoder"
+                  >
+                    {participant.username}
+                  </a>
+                </td>
+                <td className="round-detail-cup-points">{participant.cupPoints}</td>
+                <td>{participant.totalPoints}</td>
+                <td>{officialPoints}</td>
+                <td>{upsolvingPoints}</td>
+                {problems.map(problem => {
+                  const solved = getProblemCell(participant, problem);
+                  if (!solved) {
+                    return <td key={problem.id} className="round-detail-unsolved">—</td>;
+                  }
+                  const elapsedTime = formatElapsedTime(
+                    contestStartDate,
+                    solved.submissionDate
+                  );
+
+                  return (
+                    <td key={problem.id} className="round-detail-solved">
+                      <span
+                        className={solved.upsolved ? 'is-upsolved' : 'is-official'}
+                        title={solved.upsolved ? 'Resuelto mediante upsolving' : 'Resuelto durante el contest'}
+                      >
+                        {solved.upsolved ? 'UP' : 'AC'}
+                      </span>
+                      <strong>{solved.obtainedScore}</strong>
+                      {elapsedTime && (
+                        <small
+                          className="round-detail-solve-time"
+                          aria-label={`Time from contest start to first accepted submission: ${elapsedTime}`}
+                          title="Tiempo transcurrido desde el inicio del contest hasta el primer Accepted"
+                        >
+                          {elapsedTime}
+                        </small>
+                      )}
+                      {solved.submissionLink && (
+                        <a
+                          className="round-detail-submission-link"
+                          href={solved.submissionLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Open ${participant.username}'s first accepted submission for problem ${problem.index}`}
+                          title="Ver la primera submission Accepted"
+                        >
+                          ↗
+                        </a>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}

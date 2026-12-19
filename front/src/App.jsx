@@ -6,6 +6,7 @@ import Standings from './pages/Standings';
 import Rules from './pages/Rules';
 import About from './pages/About';
 import Registration from './pages/Registration';
+import RoundDetail from './pages/RoundDetail';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -71,6 +72,7 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/standings" element={<Standings />} />
+          <Route path="/:season/rounds/:roundNumber" element={<RoundDetail />} />
           <Route path="/rules" element={<Rules />} />
           <Route path="/about" element={<About />} />
           <Route path="/registration" element={<Registration />} />

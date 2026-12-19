@@ -467,6 +467,20 @@ def _build_stage(
         points,
         has_woman_field,
     )
+    problems = []
+    if status in ("provisional", "official"):
+        problems = [
+            {
+                "id": problem.problem_id,
+                "index": problem.index,
+                "name": problem.name,
+                "officialScore": problem.score,
+            }
+            for problem in (
+                client.get_problem(contest, problem)
+                for problem in client.get_problems(contest)
+            )
+        ]
     stage = {
         "id": contest.contest_id,
         "name": contest.name,
@@ -474,6 +488,7 @@ def _build_stage(
         "endDate": contest.end.isoformat() if contest.end else None,
         "url": contest.url,
         "status": status,
+        "problems": problems,
         "divisions": divisions,
     }
     return (
@@ -573,7 +588,14 @@ def build_standings(
             participant["username"].casefold(),
         )
     )
-    return summary, {"stages": detailed_stages}, label
+    return (
+        summary,
+        {
+            "generatedAt": now.isoformat(),
+            "stages": detailed_stages,
+        },
+        label,
+    )
 
 
 def write_standings_outputs(

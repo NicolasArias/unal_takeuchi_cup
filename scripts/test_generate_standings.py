@@ -220,14 +220,38 @@ class GenerateStandingsTests(unittest.TestCase):
         )
 
         stage = detailed["stages"][0]
+        self.assertEqual(detailed["generatedAt"], "2026-12-06T00:00:00+00:00")
         self.assertEqual(stage["status"], "official")
+        self.assertEqual(
+            stage["problems"],
+            [
+                {
+                    "id": "abc999_a",
+                    "index": "A",
+                    "name": "Alpha",
+                    "officialScore": 100,
+                },
+                {
+                    "id": "abc999_b",
+                    "index": "B",
+                    "name": "Beta",
+                    "officialScore": 200,
+                },
+                {
+                    "id": "abc999_c",
+                    "index": "C",
+                    "name": "Gamma",
+                    "officialScore": 53,
+                },
+            ],
+        )
         self.assertEqual(
             [division["id"] for division in stage["divisions"]],
             [
                 "division-1",
                 "division-2",
-                "division-1-woman",
-                "division-2-woman",
+                "division-1-women",
+                "division-2-women",
             ],
         )
         division_one = stage["divisions"][0]["participants"]

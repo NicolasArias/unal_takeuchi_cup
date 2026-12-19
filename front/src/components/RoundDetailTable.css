@@ -1,0 +1,119 @@
+.round-detail-table-container {
+  max-width: 100%;
+}
+
+.round-detail-table {
+  width: max-content;
+  min-width: 0;
+  table-layout: auto;
+}
+
+.round-detail-table th,
+.round-detail-table td {
+  padding: 0.65rem 0.8rem;
+  text-align: center;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.round-detail-table th {
+  cursor: pointer;
+}
+
+.round-detail-table th:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: -2px;
+}
+
+.round-detail-table a {
+  color: var(--neon-cyan);
+}
+
+.round-detail-participant {
+  text-align: left;
+}
+
+.round-detail-problem-heading small {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--neon-green);
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  text-shadow: none;
+}
+
+.round-detail-position,
+.round-detail-cup-points {
+  color: var(--neon-green);
+  font-family: var(--font-retro);
+}
+
+.round-detail-solved {
+  white-space: nowrap;
+}
+
+.round-detail-solved span {
+  display: inline-block;
+  margin-right: 0.35rem;
+  font-size: 0.65rem;
+}
+
+.round-detail-solved .is-official {
+  color: var(--neon-cyan);
+}
+
+.round-detail-solved .is-upsolved {
+  color: var(--neon-pink);
+}
+
+.round-detail-solved strong {
+  color: var(--text-main);
+  font-size: 0.75rem;
+}
+
+.round-detail-solve-time {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+}
+
+.round-detail-solved .round-detail-submission-link {
+  margin-left: 0.3rem;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.round-detail-solved .round-detail-submission-link:hover {
+  color: var(--neon-pink);
+}
+
+.round-detail-unsolved {
+  color: var(--text-muted);
+}
+
+.round-detail-table .round-detail-selected-row td {
+  background: rgba(57, 255, 20, 0.1);
+  animation: round-detail-row-highlight 1.5s ease-out 2;
+}
+
+.round-detail-table .round-detail-selected-row .round-detail-participant {
+  box-shadow: inset 3px 0 var(--neon-green);
+}
+
+@keyframes round-detail-row-highlight {
+  0%,
+  100% {
+    background: rgba(57, 255, 20, 0.1);
+  }
+
+  50% {
+    background: rgba(57, 255, 20, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .round-detail-table .round-detail-selected-row td {
+    animation: none;
+  }
+}

@@ -1,0 +1,124 @@
+.round-detail-page {
+  min-width: 0;
+}
+
+.round-detail-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--neon-cyan);
+  text-decoration: none;
+}
+
+.round-detail-back:hover,
+.round-detail-page a:hover {
+  text-decoration: underline;
+}
+
+.round-detail-header {
+  margin-bottom: 2rem;
+}
+
+.round-detail-header .page-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.round-detail-header .page-subtitle {
+  margin: 0.75rem 0;
+  text-align: left;
+}
+
+.round-detail-kicker {
+  color: var(--neon-green);
+  font-family: var(--font-header);
+  text-transform: uppercase;
+}
+
+.round-detail-generated-at {
+  margin: 0.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.round-detail-countdown-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--neon-cyan);
+  background: var(--bg-card);
+}
+
+.round-detail-countdown {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.round-detail-countdown strong {
+  color: var(--neon-green);
+  font-family: var(--font-retro);
+  font-size: 1.15rem;
+}
+
+.round-detail-countdown-compact {
+  justify-content: flex-end;
+  margin: -1rem 0 1rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.round-detail-countdown-compact strong {
+  font-size: 0.85rem;
+}
+
+.round-detail-register-button {
+  display: inline-block;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--neon-green);
+  color: var(--neon-green);
+  text-decoration: none;
+}
+
+.round-detail-register-button:hover {
+  background: rgba(57, 255, 20, 0.1);
+}
+
+.round-detail-no-problems {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.round-detail-header > a,
+.round-detail-back {
+  color: var(--neon-cyan);
+}
+
+.round-detail-message {
+  padding: 2rem;
+  border: 1px solid var(--neon-purple);
+  background: var(--bg-card);
+}
+
+.round-detail-message h1 {
+  margin-bottom: 0.75rem;
+  color: var(--neon-cyan);
+}
+
+.round-detail-message a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: var(--neon-cyan);
+}

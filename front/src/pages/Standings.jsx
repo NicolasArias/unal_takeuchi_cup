@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import useSeasonStandings from '../hooks/useSeasonStandings';
+import useDetailedSeason from '../hooks/useDetailedSeason';
 import DivisionTabs from '../components/DivisionTabs';
 import StandingsTable from '../components/StandingsTable';
 import TournamentCountdown from '../components/TournamentCountdown';
@@ -7,20 +9,34 @@ import useTournamentCountdown from '../hooks/useTournamentCountdown';
 import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Standings() {
+  const location = useLocation();
   const tournamentStatus = useTournamentCountdown();
   const { standingsData, seasons, isLoading, error } = useSeasonStandings();
-  const [selectedSeason, setSelectedSeason] = useState(null);
+  const [selectedSeason, setSelectedSeason] = useState(location.state?.season ?? null);
   const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
   const seasonData = standingsData[activeSeason];
-  const [selectedCategoryId, setSelectedCategoryId] = useState(null);
+  const [selectedCategoryId, setSelectedCategoryId] = useState(location.state?.division ?? null);
   const categories = getDivisionCategories(seasonData);
   const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
   const visibleData = getDivisionRows(seasonData, activeCategory);
+  const seasonSlug = activeSeason?.replaceAll(' ', '_');
+  const { detailedData, error: detailedError } = useDetailedSeason(seasonSlug);
 
   return (
     <>
       {tournamentStatus.phase === 'upcoming' && (
         <TournamentCountdown {...tournamentStatus} />
+      )}
+
+      {location.state?.notice && (
+        <p className="round-detail-redirect-notice" role="status">
+          {location.state.notice}
+        </p>
+      )}
+      {detailedError && (
+        <p role="alert">
+          No se pudieron cargar los detalles de las rondas: {detailedError}
+        </p>
       )}
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem', marginBottom: '3rem' }}>
@@ -69,7 +85,15 @@ export default function Standings() {
             onSelect={setSelectedCategoryId}
           />
 
-          <StandingsTable rows={visibleData} showStages animateRows animateTable />
+          <StandingsTable
+            rows={visibleData}
+            showStages
+            animateRows
+            animateTable
+            seasonSlug={seasonSlug}
+            divisionId={activeCategory?.id}
+            detailedStages={detailedData?.stages}
+          />
         </>
       ) : (
         <div 
