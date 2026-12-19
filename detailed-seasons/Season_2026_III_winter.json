@@ -1,4 +1,5 @@
 {
+  "generatedAt": "2026-12-19T17:43:29.259581+00:00",
   "stages": [
     {
       "id": "abc489",
@@ -7,6 +8,7 @@
       "endDate": "2026-12-20T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc489",
       "status": "upcoming",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -268,6 +270,7 @@
       "endDate": "2026-12-26T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc490",
       "status": "upcoming",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -529,6 +532,7 @@
       "endDate": "2027-01-02T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc491",
       "status": "upcoming",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -790,6 +794,7 @@
       "endDate": "2027-01-09T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc492",
       "status": "upcoming",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -1051,6 +1056,7 @@
       "endDate": null,
       "url": "https://atcoder.jp/contests/abc493",
       "status": "unannounced",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -1312,6 +1318,7 @@
       "endDate": null,
       "url": "https://atcoder.jp/contests/abc494",
       "status": "unannounced",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -1573,6 +1580,7 @@
       "endDate": null,
       "url": "https://atcoder.jp/contests/abc495",
       "status": "unannounced",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
@@ -1834,6 +1842,7 @@
       "endDate": null,
       "url": "https://atcoder.jp/contests/abc496",
       "status": "unannounced",
+      "problems": [],
       "divisions": [
         {
           "id": "division-1",
