@@ -1,5 +1,6 @@
 import './RoundDetailTable.css';
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 function getProblemCell(participant, problem) {
   return participant.solvedProblems?.find(solved => (
@@ -32,6 +33,7 @@ function formatElapsedTime(startDate, submissionDate) {
 export default function RoundDetailTable({
   participants,
   problems,
+  seasonSlug,
   contestUrl,
   contestStartDate,
   selectedUsername,
@@ -164,13 +166,22 @@ export default function RoundDetailTable({
                   )}
                 </td>
                 <td className="round-detail-participant">
+                  <Link
+                    to={`/${encodeURIComponent(seasonSlug)}/participants/${encodeURIComponent(participant.username)}`}
+                    title="Ver estadísticas del participante en esta temporada"
+                    aria-label={`Ver detalle de ${participant.username}`}
+                  >
+                    {participant.username}
+                  </Link>
                   <a
+                    className="round-detail-atcoder-profile-link"
                     href={`https://atcoder.jp/users/${encodeURIComponent(participant.username)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    title="Ver perfil del participante en AtCoder"
+                    aria-label={`Ver perfil de AtCoder de ${participant.username}`}
+                    title="Ver perfil en AtCoder"
                   >
-                    {participant.username}
+                    ↗
                   </a>
                 </td>
                 <td className="round-detail-cup-points">{participant.cupPoints}</td>

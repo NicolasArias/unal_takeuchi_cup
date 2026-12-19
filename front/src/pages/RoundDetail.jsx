@@ -55,6 +55,7 @@ function getContestTitle(stage) {
 
 function RoundDetailContent({
   stage,
+  seasonSlug,
   roundNumber,
   initialCategoryId,
   selectedUsername,
@@ -187,6 +188,7 @@ function RoundDetailContent({
       <RoundDetailTable
         participants={selectedDivision.participants ?? []}
         problems={problems}
+        seasonSlug={seasonSlug}
         contestUrl={stage.url}
         contestStartDate={stage.startDate}
         selectedUsername={selectedUsername}
@@ -301,6 +303,7 @@ export default function RoundDetail() {
     <RoundDetailContent
       key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}`}
       stage={stage}
+      seasonSlug={seasonSlug}
       roundNumber={parsedRoundNumber}
       initialCategoryId={initialCategoryId}
       selectedUsername={selectedUsername}

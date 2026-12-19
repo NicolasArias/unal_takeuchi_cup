@@ -33,6 +33,18 @@
   text-align: left;
 }
 
+.round-detail-table .round-detail-atcoder-profile-link {
+  display: inline-block;
+  margin-left: 0.4rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+.round-detail-table .round-detail-atcoder-profile-link:hover {
+  color: var(--neon-green);
+}
+
 .round-detail-problem-heading small {
   display: block;
   margin-top: 0.2rem;
