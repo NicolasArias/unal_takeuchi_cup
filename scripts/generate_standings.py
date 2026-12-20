@@ -386,6 +386,8 @@ def _build_divisions(
             division_participants.append(
                 {
                     "username": participant["handle"],
+                    "fullName": participant.get("fullName"),
+                    "Institution": participant.get("Institution"),
                     "atcoderRank": result["atcoderRank"],
                     "totalPoints": result["totalPoints"],
                     "cupPoints": cup_points,
@@ -516,6 +518,8 @@ def build_standings(
             "handle": participant["handle"],
             "division": participant["division"],
             "woman": participant.get("woman", False),
+            "fullName": participant.get("fullName"),
+            "Institution": participant.get("Institution"),
         }
         for participant in participant_data
     ]

@@ -17,6 +17,7 @@ Copa Takeuchi is a website and standings tool for the UNAL Takeuchi Cup, a compe
 - `scripts/atcoder_upsolving.py` provides the shared AtCoder client, cookie loading, rate limiting, problem metadata, and accepted-submission utilities.
 - `scripts/requirements.txt` lists the Python dependencies used by the AtCoder utility.
 - Treat generated files as outputs; update the season source and run the generator rather than editing standings by hand.
+- Never manually edit, patch, restore, reformat, or revert files under `front/public/seasons/` or `front/public/detailed-seasons/`. These directories, including `front/public/seasons/index.json`, are generated artifacts. Agents must update `scripts/<season>/data.json` or generator source code and run `python scripts/generate_standings.py [season]` to produce changed output. Do not edit generated timestamps or other generated fields by hand.
 - `.github/workflows/` contains repository automation, including scheduled standings updates.
 
 ## Development and validation

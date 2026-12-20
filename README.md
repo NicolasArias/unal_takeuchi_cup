@@ -19,6 +19,26 @@ Website and standings tools for the UNAL Takeuchi Cup, a competitive programming
 - Python 3.10 or newer for the standings generator.
 - Python packages listed in `scripts/requirements.txt` for AtCoder requests and HTML parsing.
 
+## Set Up The Python Scripts
+
+From the repository root, create and activate an isolated virtual environment, then install the script dependencies:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install --upgrade pip
+python3 -m pip install -r scripts/requirements.txt
+```
+
+Run Python scripts while the virtual environment is active, for example:
+
+```sh
+python3 scripts/generate_standings.py
+python3 scripts/consume_participants.py
+```
+
+Reactivate the environment in later terminal sessions with `source .venv/bin/activate`.
+
 ## Run The Website
 
 ```powershell

@@ -10,164 +10,303 @@
         "abc495",
         "abc496"
     ],
-    "points": [25, 20, 17, 14, 12, 10, 9, 8, 7, 6, 4, 4, 4, 4, 4, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "points": [
+        25,
+        20,
+        17,
+        14,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6,
+        4,
+        4,
+        4,
+        4,
+        4,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+    ],
     "participants": [
         {
-            "handle": "MarDeHielo",
-            "division": 1,
-            "woman": true
-        },
-        {
-            "handle": "NoxBorealis",
-            "division": 1
-        },
-        {
-            "handle": "sankiago",
-            "division": 1
-        },
-        {
-            "handle": "Anfelesan",
-            "division": 1
-        },
-        {
-            "handle": "rafaelendo",
-            "division": 1
-        },
-        {
-            "handle": "Jaiderbr",
-            "division": 1
-        },
-        {
-            "handle": "Jinxd",
-            "division": 1
-        },
-        {
-            "handle": "jostos",
-            "division": 1
-        },
-        {
-            "handle": "osvarp",
-            "division": 1
-        },
-        {
-            "handle": "danidiaztech",
-            "division": 1
-        },
-        {
-            "handle": "Jeank__",
-            "division": 1
-        },
-        {
-            "handle": "DanC",
-            "division": 1
-        },
-        {
-            "handle": "dani_iel",
-            "division": 1
-        },
-        {
-            "handle": "adar",
-            "division": 1
-        },
-        {
-            "handle": "CASALA",
-            "division": 1
-        },
-        {
-            "handle": "EliudGarcia2004",
-            "division": 1
-        },
-        {
-            "handle": "JuanDav111__",
-            "division": 1
-        },
-        {
             "handle": "tklmkn",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Jhonatan Torres Forero",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "Santycr123",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Santiago Cárdenas Rodríguez",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "MarDeHielo",
+            "division": 1,
+            "woman": true,
+            "fullName": "Mariana Ramírez Velásquez",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "ivant",
-            "division": 2
-        },
-        {
-            "handle": "DABBinho",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Nelson Ivan Castellanos Betancourt",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "javvargasme",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Javier Miguel Vargas Mendez",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
-            "handle": "Asternold",
-            "division": 2
+            "handle": "DABBinho",
+            "division": 2,
+            "woman": false,
+            "fullName": "Daniel Arturo Barrera Berrio",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "julropi25",
             "division": 2,
-            "woman": true
+            "woman": true,
+            "fullName": "Juliana Rodríguez Pizano",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "Dasli",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Heyder Andres Carlosama Hernandez",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "Asternold",
+            "division": 2,
+            "woman": false,
+            "fullName": "Andrés Stevent Tellez Guzmán",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "NoxBorealis",
+            "division": 1,
+            "woman": false,
+            "fullName": "Alan David Acero Cortés",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "sankiago",
+            "division": 1,
+            "woman": false,
+            "fullName": "Daniel Santiago Lopez Daza",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "Anfelesan",
+            "division": 1,
+            "woman": false,
+            "fullName": "Andrés Felipe León Sánchez",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "Minlu",
             "division": 2,
-            "woman": true
+            "woman": true,
+            "fullName": "Luisa María Rosero Espinosa",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "rafaelendo",
+            "division": 1,
+            "woman": false,
+            "fullName": "Rafael Castrillón Endo",
+            "Institution": "Universidad de la Amazonia"
+        },
+        {
+            "handle": "Jaiderbr",
+            "division": 1,
+            "woman": false,
+            "fullName": "Jaider Bautista Rodríguez",
+            "Institution": "Universidad de la Amazonia"
+        },
+        {
+            "handle": "Jinxd",
+            "division": 1,
+            "woman": false,
+            "fullName": "Sergio Moncada Muñoz",
+            "Institution": "Universidad Tecnológica de Pereira"
+        },
+        {
+            "handle": "jostos",
+            "division": 1,
+            "woman": false,
+            "fullName": "Eduard Joel Ostos Castro",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "osvarp",
+            "division": 1,
+            "woman": false,
+            "fullName": "Oscar Vargas Pabon",
+            "Institution": "Pontificia Universidad Javeriana - Cali"
+        },
+        {
+            "handle": "danidiaztech",
+            "division": 1,
+            "woman": false,
+            "fullName": "Daniel Diaz",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "Jeank__",
+            "division": 1,
+            "woman": false,
+            "fullName": "Jean Carlos Jimenez Ortega",
+            "Institution": "Universidad de la Amazonia"
+        },
+        {
+            "handle": "DanC",
+            "division": 1,
+            "woman": false,
+            "fullName": "Luis Daniel Carreño Pitalua",
+            "Institution": "Universidad Francisco de Paula Santander"
         },
         {
             "handle": "LofiBeat",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Rafael Alejandro Rodríguez Acevedo",
+            "Institution": "Fundación Universitaria Konrad Lorenz"
         },
         {
             "handle": "rcoon084",
             "division": 2,
-            "woman": true
+            "woman": true,
+            "fullName": "Laura Daniela Agudelo Cruz",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "paula_249",
             "division": 2,
-            "woman": true
+            "woman": true,
+            "fullName": "Maria Paula Valderrama",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "jugilor",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Juan David Gil Ortiz",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "dani_iel",
+            "division": 1,
+            "woman": false,
+            "fullName": "Daniel Correa",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "adar",
+            "division": 1,
+            "woman": false,
+            "fullName": "Alejandro Rojas",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "Ynnoil",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Lionny Lin",
+            "Institution": "Universidad de Cartagena"
         },
         {
             "handle": "juniorpat4",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Junior Alexander Paternina Zapata",
+            "Institution": "Universidad de Cartagena"
         },
         {
             "handle": "Doritow",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "David Santiago Arias",
+            "Institution": "Universidad de Cartagena"
+        },
+        {
+            "handle": "CASALA",
+            "division": 1,
+            "woman": false,
+            "fullName": "Diego Felipe Cabrera Salamanca",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "AndresRami",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Andrés Felipe Ramírez Fajardo",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "miau54321",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Alejandro Alfonso Ruiz López",
+            "Institution": "Universidad de Cartagena"
+        },
+        {
+            "handle": "EliudGarcia2004",
+            "division": 1,
+            "woman": false,
+            "fullName": "Jhonnier Eliud Garcia Capera",
+            "Institution": "Universidad de la Amazonia"
         },
         {
             "handle": "nevertoto",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Hebert Otoniel Gamarra Puerta",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "Dutano",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Lucas Guarin",
+            "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "JuanDav111__",
+            "division": 1,
+            "woman": false,
+            "fullName": "Juan David Martinez Herrera",
+            "Institution": "Universidad Nacional de Colombia"
         },
         {
             "handle": "crisleoc",
-            "division": 2
+            "division": 2,
+            "woman": false,
+            "fullName": "Cristian Leonardo Castañeda Olarte",
+            "Institution": "Universidad Nacional de Colombia"
         }
     ]
 }
