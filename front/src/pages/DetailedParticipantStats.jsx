@@ -223,8 +223,10 @@ export default function DetailedParticipantStats({
             <h2 id="participant-chart-title">Evolución de puntos</h2>
           </div>
           <p>
-            El ranking aumenta al finalizar cada ronda y al obtener puntos por upsolving.
-            La Copa puede cambiar cuando una ronda se resuelve o cambia su orden.
+            Los puntos de ranking aumentan al finalizar cada ronda y al obtener puntos por
+            upsolving. La posición puede cambiar continuamente a medida que varían los puntos
+            de ranking de los participantes. Los Puntos de la Copa también pueden cambiar si
+            se modifica el orden de una ronda.
           </p>
         </div>
         <ParticipantPointsChart points={timeline} />
