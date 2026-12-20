@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T21:28:14.715935+00:00",
+  "generatedAt": "2026-12-20T21:40:34.379360+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -673,7 +673,7 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 6105,
-              "totalPoints": 75,
+              "totalPoints": 150,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -693,6 +693,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:11:42+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598937"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 75,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T21:39:23+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599153"
                 }
               ]
             },
