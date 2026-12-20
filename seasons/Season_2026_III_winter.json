@@ -223,11 +223,22 @@
     "woman": false
   },
   {
-    "username": "tklmkn",
+    "username": "Ynnoil",
     "division": 2,
     "totalPoints": 20,
     "stages": [
       20
+    ],
+    "fullName": "Lionny Lin",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
+    "username": "tklmkn",
+    "division": 2,
+    "totalPoints": 17,
+    "stages": [
+      17
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -236,9 +247,9 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 17,
+    "totalPoints": 14,
     "stages": [
-      17
+      14
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
@@ -247,9 +258,9 @@
   {
     "username": "ivant",
     "division": 2,
-    "totalPoints": 14,
+    "totalPoints": 12,
     "stages": [
-      14
+      12
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
@@ -258,9 +269,9 @@
   {
     "username": "Dutano",
     "division": 2,
-    "totalPoints": 12,
+    "totalPoints": 10,
     "stages": [
-      12
+      10
     ],
     "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
@@ -269,23 +280,12 @@
   {
     "username": "javvargasme",
     "division": 2,
-    "totalPoints": 10,
-    "stages": [
-      10
-    ],
-    "fullName": "Javier Miguel Vargas Mendez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Ynnoil",
-    "division": 2,
     "totalPoints": 9,
     "stages": [
       9
     ],
-    "fullName": "Lionny Lin",
-    "Institution": "Universidad de Cartagena",
+    "fullName": "Javier Miguel Vargas Mendez",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
