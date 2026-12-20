@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
 import DivisionTabs from '../components/DivisionTabs';
@@ -68,6 +68,13 @@ export default function DetailedParticipantStats({
   username,
   seasonSlug,
 }) {
+  useEffect(() => {
+    const sectionId = window.location.hash.slice(1);
+    if (!sectionId) return;
+
+    document.getElementById(sectionId)?.scrollIntoView({ block: 'start' });
+  }, []);
+
   const divisionIds = getParticipantDivisions(detailedData.stages, username);
   const [selectedDivisionId, setSelectedDivisionId] = useState(divisionIds[0]);
   const activeDivisionId = divisionIds.includes(selectedDivisionId)
