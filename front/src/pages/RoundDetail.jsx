@@ -6,6 +6,7 @@ import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import RoundDetailTable from '../components/RoundDetailTable';
 import { CountdownUnits } from '../components/TournamentCountdown';
 import useDetailedSeason from '../hooks/useDetailedSeason';
+import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 
 const EMPTY_PARTICIPANTS = [];
 
@@ -305,20 +306,8 @@ export default function RoundDetail() {
   const now = Date.now();
   const stageStartTime = Date.parse(stage.startDate);
   const startsInFuture = Number.isFinite(stageStartTime) && stageStartTime > now;
-  const firstFutureStageIndex = detailedData.stages.findIndex(candidate => {
-    const candidateStartTime = Date.parse(candidate.startDate);
-    return Number.isFinite(candidateStartTime) && candidateStartTime > now;
-  });
-  const previousStage = detailedData.stages[parsedRoundNumber - 2];
-  const previousEndTime = previousStage
-    ? Date.parse(previousStage.endDate)
-    : Number.NaN;
-  const previousStageFinished = parsedRoundNumber === 1
-    || (Number.isFinite(previousEndTime) && previousEndTime <= now);
   const isNextRound = startsInFuture
-    && parsedRoundNumber - 1 === firstFutureStageIndex
-    && previousStageFinished
-    && stage.status !== 'unannounced';
+    && parsedRoundNumber - 1 === getAvailableNextRoundIndex(detailedData.stages, now);
   const hasUnknownUpcomingStart = stage.status === 'upcoming'
     && !Number.isFinite(stageStartTime);
   if (

@@ -1,5 +1,7 @@
 import './StandingsTable.css';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 
 export default function StandingsTable({
   rows,
@@ -8,9 +10,27 @@ export default function StandingsTable({
   animateTable = false,
   seasonSlug,
   divisionId,
+  selectedUsername,
   detailedStages,
 }) {
+  const selectedRowRef = useRef(null);
   const stageCount = showStages ? rows[0]?.stages?.length ?? 0 : 0;
+  const nextRoundIndex = getAvailableNextRoundIndex(detailedStages);
+  const rowUsernames = rows.map(row => row.username).join('\0');
+
+  useEffect(() => {
+    if (!selectedRowRef.current) return;
+
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ?? false;
+    selectedRowRef.current.scrollIntoView({
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+      inline: 'nearest',
+    });
+  }, [rowUsernames, selectedUsername]);
+
   const getRoundLink = (stageIndex, username) => {
     const stage = detailedStages?.[stageIndex];
     if (!seasonSlug || !divisionId || !stage?.divisions?.some(item => item.id === divisionId)) {
@@ -22,6 +42,9 @@ export default function StandingsTable({
     }`;
     return `/${encodeURIComponent(seasonSlug)}/rounds/${stageIndex + 1}?${query}`;
   };
+  const nextRoundLink = showStages && nextRoundIndex >= stageCount
+    ? getRoundLink(nextRoundIndex)
+    : null;
 
   return (
     <div className={`table-container${animateTable ? ' animate-fade-up delay-300' : ''}`}>
@@ -37,15 +60,26 @@ export default function StandingsTable({
                   <Link
                     className="round-detail-link"
                     to={getRoundLink(index)}
-                    aria-label={`Ver detalle de la etapa ${index + 1}`}
+                    aria-label={`Ver detalle de la ronda ${index + 1}`}
                   >
-                    Etapa {index + 1} <span aria-hidden="true">↗</span>
+                    Ronda {index + 1} <span aria-hidden="true">↗</span>
                   </Link>
                 ) : (
-                  `Etapa ${index + 1}`
+                  `Ronda ${index + 1}`
                 )}
               </th>
             ))}
+            {nextRoundLink && (
+              <th>
+                <Link
+                  className="round-detail-link"
+                  to={nextRoundLink}
+                  aria-label={`Ver detalle de la próxima ronda, ronda ${nextRoundIndex + 1}`}
+                >
+                  Próxima ronda <span aria-hidden="true">↗</span>
+                </Link>
+              </th>
+            )}
           </tr>
         </thead>
         <tbody>
@@ -54,11 +88,20 @@ export default function StandingsTable({
             if (index === 0) rankClass = 'rank-1';
             else if (index === 1) rankClass = 'rank-2';
             else if (index === 2) rankClass = 'rank-3';
+            const isSelected = Boolean(
+              selectedUsername
+              && row.username.toLowerCase() === selectedUsername.toLowerCase()
+            );
+            const rowClassName = [
+              animateRows ? 'animate-fade-up' : '',
+              isSelected ? 'standings-selected-row' : '',
+            ].filter(Boolean).join(' ');
 
             return (
               <tr
                 key={row.username}
-                className={animateRows ? 'animate-fade-up' : undefined}
+                ref={isSelected ? selectedRowRef : null}
+                className={rowClassName || undefined}
                 style={animateRows ? { animationDelay: `${index * 100}ms` } : undefined}
               >
                 <td className="rank-cell"><div className={`rank-badge ${rankClass}`}>{index + 1}</div></td>
@@ -93,7 +136,7 @@ export default function StandingsTable({
                       <Link
                         className="round-detail-score-link"
                         to={getRoundLink(stageIndex, row.username)}
-                        aria-label={`Ver detalle de la etapa ${stageIndex + 1} para ${row.username}`}
+                        aria-label={`Ver detalle de la ronda ${stageIndex + 1} para ${row.username}`}
                         title="Ver detalle de esta ronda"
                       >
                         {stageScore} <span aria-hidden="true">ⓘ</span>
@@ -103,6 +146,18 @@ export default function StandingsTable({
                     )}
                   </td>
                 ))}
+                {nextRoundLink && (
+                  <td>
+                    <Link
+                      className="round-detail-score-link"
+                      to={getRoundLink(nextRoundIndex, row.username)}
+                      aria-label={`Ver detalle de la ronda ${nextRoundIndex + 1} para ${row.username}`}
+                      title="Ver detalle de la próxima ronda"
+                    >
+                      Ver <span aria-hidden="true">ⓘ</span>
+                    </Link>
+                  </td>
+                )}
               </tr>
             );
           })}

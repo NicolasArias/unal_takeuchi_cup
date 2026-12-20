@@ -84,7 +84,7 @@ export default function TournamentCountdown({
     timerLabel = 'Tiempo restante del contest';
   } else if (isUpsolving) {
     title = 'El upsolving termina en';
-    eyebrow = 'Etapa de upsolving';
+    eyebrow = 'Ronda de upsolving';
   } else if (isUnannounced) {
     title = 'La próxima ronda aún no tiene fecha';
     eyebrow = 'Calendario por actualizar';

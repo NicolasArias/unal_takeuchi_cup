@@ -18,8 +18,12 @@ export default function Standings() {
   const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
   const seasonData = standingsData[activeSeason];
   const [selectedCategoryId, setSelectedCategoryId] = useState(
-    searchParams.get('category') ?? location.state?.division ?? null
+    searchParams.get('division')
+      ?? searchParams.get('category')
+      ?? location.state?.division
+      ?? null
   );
+  const selectedUsername = searchParams.get('username');
   const categories = getDivisionCategories(seasonData);
   const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
   const visibleData = getDivisionRows(seasonData, activeCategory);
@@ -47,7 +51,7 @@ export default function Standings() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '2rem', marginBottom: '3rem' }}>
         <div>
           <h1 className="page-title animate-flicker" style={{ margin: 0, textAlign: 'left' }}>Clasificación Global</h1>
-          <p className="page-subtitle" style={{ margin: 0, marginTop: '0.5rem', textAlign: 'left' }}>Tabla de posiciones actual en todas las etapas de AtCoder.</p>
+          <p className="page-subtitle" style={{ margin: 0, marginTop: '0.5rem', textAlign: 'left' }}>Tabla de posiciones actual en todas las rondas de AtCoder.</p>
           <LiveUpdateStatus />
         </div>
         <select
@@ -81,7 +85,7 @@ export default function Standings() {
         <>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.8rem' }}>
             <span style={{ color: 'var(--neon-green)', fontSize: '0.9rem', letterSpacing: '1px', textShadow: '0 0 5px var(--neon-green)' }}>
-              ➡️ Desliza a la derecha para ver más etapas
+              ➡️ Desliza a la derecha para ver más rondas
             </span>
           </div>
 
@@ -98,6 +102,7 @@ export default function Standings() {
             animateTable
             seasonSlug={seasonSlug}
             divisionId={activeCategory?.id}
+            selectedUsername={selectedUsername}
             detailedStages={detailedData?.stages}
           />
         </>

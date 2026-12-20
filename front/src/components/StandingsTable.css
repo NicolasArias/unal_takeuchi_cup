@@ -21,6 +21,10 @@
   text-shadow: 0 0 5px var(--neon-green);
 }
 
+.standings-table tr > :nth-child(n + 3) {
+  text-align: center;
+}
+
 .round-detail-link,
 .round-detail-score-link {
   color: inherit;
@@ -61,6 +65,28 @@
 
 .standings-atcoder-profile-link:hover {
   color: var(--neon-green);
+}
+
+.standings-table .standings-selected-row td {
+  background: rgba(57, 255, 20, 0.1);
+  animation: standings-row-highlight 1.5s ease-out 2;
+}
+
+@keyframes standings-row-highlight {
+  0%,
+  100% {
+    background: rgba(57, 255, 20, 0.1);
+  }
+
+  50% {
+    background: rgba(57, 255, 20, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .standings-table .standings-selected-row td {
+    animation: none;
+  }
 }
 
 @media (max-width: 760px) {

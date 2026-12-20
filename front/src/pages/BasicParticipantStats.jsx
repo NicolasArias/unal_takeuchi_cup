@@ -47,7 +47,7 @@ export default function BasicParticipantStats({
   const seasonName = seasonSlug.replaceAll('_', ' ');
   const standingsTo = {
     pathname: '/standings',
-    search: `?category=${encodeURIComponent(activeDivisionId)}`,
+    search: `?division=${encodeURIComponent(activeDivisionId)}&username=${encodeURIComponent(username)}`,
   };
   const standingsState = { season: seasonName, division: activeDivisionId };
 
