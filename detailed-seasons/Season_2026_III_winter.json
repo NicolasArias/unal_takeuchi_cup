@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T17:40:23.880656+00:00",
+  "generatedAt": "2026-12-20T20:04:13.777310+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -846,12 +846,67 @@
               ]
             },
             {
+              "username": "Minlu",
+              "fullName": "Luisa María Rosero Espinosa",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 2578,
+              "totalPoints": 1090,
+              "cupPoints": 17,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:01:01+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81571194"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:07:53+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81577815"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:57:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81589795"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T13:36:00+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594731"
+                },
+                {
+                  "problemId": "abc489_e",
+                  "name": "Two Santas",
+                  "officialScore": 450,
+                  "obtainedScore": 90,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T20:01:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598917"
+                }
+              ]
+            },
+            {
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 2330,
               "totalPoints": 1000,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -897,7 +952,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2477,
               "totalPoints": 1000,
-              "cupPoints": 14,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -943,7 +998,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2520,
               "totalPoints": 1000,
-              "cupPoints": 12,
+              "cupPoints": 10,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -989,7 +1044,7 @@
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 2532,
               "totalPoints": 1000,
-              "cupPoints": 10,
+              "cupPoints": 9,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1026,52 +1081,6 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T13:33:16+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594357"
-                }
-              ]
-            },
-            {
-              "username": "Minlu",
-              "fullName": "Luisa María Rosero Espinosa",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2578,
-              "totalPoints": 1000,
-              "cupPoints": 9,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:01:01+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81571194"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:07:53+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81577815"
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:57:51+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81589795"
-                },
-                {
-                  "problemId": "abc489_d",
-                  "name": "Christmas Wish Exchange",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T13:36:00+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594731"
                 }
               ]
             },
@@ -1571,7 +1580,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2578,
-              "totalPoints": 1000,
+              "totalPoints": 1090,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -1609,6 +1618,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T13:36:00+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594731"
+                },
+                {
+                  "problemId": "abc489_e",
+                  "name": "Two Santas",
+                  "officialScore": 450,
+                  "obtainedScore": 90,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T20:01:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598917"
                 }
               ]
             },
