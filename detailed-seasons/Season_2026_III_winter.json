@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T13:52:16.122753+00:00",
+  "generatedAt": "2026-12-20T14:00:17.919050+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -1197,6 +1197,43 @@
               ]
             },
             {
+              "username": "Merchan",
+              "fullName": "Angel Daniel Merchan Villamizar",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": 5100,
+              "totalPoints": 360,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:05:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576683"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:30:32+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81584566"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 60,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T13:58:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81596244"
+                }
+              ]
+            },
+            {
               "username": "AndresRami",
               "fullName": "Andrés Felipe Ramírez Fajardo",
               "Institution": "Universidad Nacional de Colombia",
@@ -1249,34 +1286,6 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T12:26:17+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81583564"
-                }
-              ]
-            },
-            {
-              "username": "Merchan",
-              "fullName": "Angel Daniel Merchan Villamizar",
-              "Institution": "Universidad de Cartagena",
-              "atcoderRank": 5100,
-              "totalPoints": 300,
-              "cupPoints": 4,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:05:43+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576683"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:30:32+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81584566"
                 }
               ]
             },
