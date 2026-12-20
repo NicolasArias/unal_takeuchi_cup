@@ -321,6 +321,27 @@
             "woman": false,
             "fullName": "Omar David Jaimes Molina",
             "Institution": "Universidad Francisco de Paula Santander"
+        },
+        {
+            "handle": "sebasp_01",
+            "division": 1,
+            "woman": false,
+            "fullName": "Sebastián Peñaranda Nieto",
+            "Institution": "Universidad Francisco de Paula Santander"
+        },
+        {
+            "handle": "medina100k",
+            "division": 2,
+            "woman": false,
+            "fullName": "Juan David Medina",
+            "Institution": "Universidad Católica de Pereira"
+        },
+        {
+            "handle": "Merchan",
+            "division": 2,
+            "woman": false,
+            "fullName": "Angel Daniel Merchan Villamizar",
+            "Institution": "Universidad de Cartagena"
         }
     ]
 }
