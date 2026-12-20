@@ -55,25 +55,25 @@
     "woman": false
   },
   {
-    "username": "JuanDav111__",
+    "username": "Jeank__",
     "division": 1,
     "totalPoints": 10,
     "stages": [
       10
     ],
-    "fullName": "Juan David Martinez Herrera",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
-    "username": "Jeank__",
+    "username": "JuanDav111__",
     "division": 1,
     "totalPoints": 9,
     "stages": [
       9
     ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
+    "fullName": "Juan David Martinez Herrera",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
@@ -267,11 +267,22 @@
     "woman": false
   },
   {
-    "username": "Santycr123",
+    "username": "javvargasme",
     "division": 2,
     "totalPoints": 10,
     "stages": [
       10
+    ],
+    "fullName": "Javier Miguel Vargas Mendez",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Santycr123",
+    "division": 2,
+    "totalPoints": 9,
+    "stages": [
+      9
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -280,9 +291,9 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 9,
+    "totalPoints": 8,
     "stages": [
-      9
+      8
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -294,22 +305,11 @@
   {
     "username": "AndresRami",
     "division": 2,
-    "totalPoints": 8,
-    "stages": [
-      8
-    ],
-    "fullName": "Andrés Felipe Ramírez Fajardo",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "javvargasme",
-    "division": 2,
     "totalPoints": 7,
     "stages": [
       7
     ],
-    "fullName": "Javier Miguel Vargas Mendez",
+    "fullName": "Andrés Felipe Ramírez Fajardo",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
