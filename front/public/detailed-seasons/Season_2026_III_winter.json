@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T20:08:15.633664+00:00",
+  "generatedAt": "2026-12-20T20:16:26.014502+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -672,7 +672,7 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 6105,
-              "totalPoints": 20,
+              "totalPoints": 60,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -683,6 +683,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:06:31+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598929"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 40,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T20:11:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598937"
                 }
               ]
             },
