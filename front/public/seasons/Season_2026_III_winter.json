@@ -163,6 +163,15 @@
     "woman": false
   },
   {
+    "username": "sebasp_01",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [],
+    "fullName": "Sebastián Peñaranda Nieto",
+    "Institution": "Universidad Francisco de Paula Santander",
+    "woman": false
+  },
+  {
     "username": "AndresRami",
     "division": 2,
     "totalPoints": 0,
@@ -278,6 +287,24 @@
     "stages": [],
     "fullName": "Rafael Alejandro Rodríguez Acevedo",
     "Institution": "Fundación Universitaria Konrad Lorenz",
+    "woman": false
+  },
+  {
+    "username": "medina100k",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "fullName": "Juan David Medina",
+    "Institution": "Universidad Católica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "Merchan",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
