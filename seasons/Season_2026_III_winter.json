@@ -245,13 +245,13 @@
     "woman": false
   },
   {
-    "username": "tklmkn",
+    "username": "ivant",
     "division": 2,
     "totalPoints": 14,
     "stages": [
       14
     ],
-    "fullName": "Jhonatan Torres Forero",
+    "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -267,26 +267,29 @@
     "woman": false
   },
   {
-    "username": "ivant",
+    "username": "tklmkn",
     "division": 2,
     "totalPoints": 10,
     "stages": [
       10
     ],
-    "fullName": "Nelson Ivan Castellanos Betancourt",
+    "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "Minlu",
     "division": 2,
     "totalPoints": 9,
     "stages": [
       9
     ],
-    "fullName": "Lucas Guarin",
+    "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
+    "woman": true,
+    "woman_stages": [
+      25
+    ]
   },
   {
     "username": "javvargasme",
@@ -300,18 +303,15 @@
     "woman": false
   },
   {
-    "username": "Minlu",
+    "username": "Dutano",
     "division": 2,
     "totalPoints": 7,
     "stages": [
       7
     ],
-    "fullName": "Luisa María Rosero Espinosa",
+    "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      25
-    ]
+    "woman": false
   },
   {
     "username": "Asternold",
