@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T20:04:13.777310+00:00",
+  "generatedAt": "2026-12-20T20:08:15.633664+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -672,9 +672,19 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 6105,
-              "totalPoints": 0,
+              "totalPoints": 20,
               "cupPoints": 4,
-              "solvedProblems": []
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 20,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T20:06:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598929"
+                }
+              ]
             },
             {
               "username": "Mersault09",
