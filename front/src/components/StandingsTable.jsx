@@ -3,6 +3,19 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 
+function getStageCupPoints(row, stageIndex, detailedStages, divisionId) {
+  const summaryScore = row.stages?.[stageIndex];
+  if (summaryScore !== undefined) return summaryScore;
+
+  const detailedParticipant = detailedStages?.[stageIndex]?.divisions
+    ?.find(division => division.id === divisionId)
+    ?.participants?.find(participant => (
+      participant.username.toLowerCase() === row.username.toLowerCase()
+    ));
+
+  return detailedParticipant?.cupPoints ?? 0;
+}
+
 export default function StandingsTable({
   rows,
   showStages = false,
@@ -12,10 +25,14 @@ export default function StandingsTable({
   divisionId,
   selectedUsername,
   detailedStages,
+  activeRoundIndex = -1,
 }) {
   const selectedRowRef = useRef(null);
-  const stageCount = showStages ? rows[0]?.stages?.length ?? 0 : 0;
+  const stageCount = showStages
+    ? Math.max(rows[0]?.stages?.length ?? 0, activeRoundIndex + 1)
+    : 0;
   const nextRoundIndex = getAvailableNextRoundIndex(detailedStages);
+  const isRoundInProgress = showStages && activeRoundIndex >= 0;
   const rowUsernames = rows.map(row => row.username).join('\0');
 
   useEffect(() => {
@@ -42,7 +59,9 @@ export default function StandingsTable({
     }`;
     return `/${encodeURIComponent(seasonSlug)}/rounds/${stageIndex + 1}?${query}`;
   };
-  const nextRoundLink = showStages && nextRoundIndex >= stageCount
+  const nextRoundLink = showStages
+    && !isRoundInProgress
+    && nextRoundIndex >= stageCount
     ? getRoundLink(nextRoundIndex)
     : null;
 
@@ -55,7 +74,10 @@ export default function StandingsTable({
             <th className="username-column">Usuario</th>
             <th>Puntaje</th>
             {Array.from({ length: stageCount }, (_, index) => (
-              <th key={index}>
+              <th
+                key={index}
+                className={index === activeRoundIndex ? 'standings-current-round-column' : undefined}
+              >
                 {getRoundLink(index) ? (
                   <Link
                     className="round-detail-link"
@@ -66,6 +88,12 @@ export default function StandingsTable({
                   </Link>
                 ) : (
                   `Ronda ${index + 1}`
+                )}
+                {index === activeRoundIndex && (
+                  <span className="standings-current-round-status">
+                    <span aria-hidden="true" />
+                    EN CURSO
+                  </span>
                 )}
               </th>
             ))}
@@ -130,22 +158,36 @@ export default function StandingsTable({
                   </div>
                 </td>
                 <td className="score">{row.totalPoints}</td>
-                {showStages && row.stages?.map((stageScore, stageIndex) => (
-                  <td key={stageIndex}>
-                    {getRoundLink(stageIndex, row.username) ? (
-                      <Link
-                        className="round-detail-score-link"
-                        to={getRoundLink(stageIndex, row.username)}
-                        aria-label={`Ver detalle de la ronda ${stageIndex + 1} para ${row.username}`}
-                        title="Ver detalle de esta ronda"
-                      >
-                        {stageScore} <span aria-hidden="true">ⓘ</span>
-                      </Link>
-                    ) : (
-                      stageScore
-                    )}
-                  </td>
-                ))}
+                {showStages && Array.from({ length: stageCount }, (_, stageIndex) => {
+                  const stageScore = getStageCupPoints(
+                    row,
+                    stageIndex,
+                    detailedStages,
+                    divisionId
+                  );
+                  const roundLink = getRoundLink(stageIndex, row.username);
+                  return (
+                    <td
+                      key={stageIndex}
+                      className={stageIndex === activeRoundIndex ? 'standings-current-round-column' : undefined}
+                    >
+                      {roundLink ? (
+                        <Link
+                          className="round-detail-score-link"
+                          to={roundLink}
+                          aria-label={`Ver detalle de la ronda ${stageIndex + 1} para ${row.username}`}
+                          title={stageIndex === activeRoundIndex
+                            ? 'Ver detalle de la ronda en curso'
+                            : 'Ver detalle de esta ronda'}
+                        >
+                          {stageScore} <span aria-hidden="true">ⓘ</span>
+                        </Link>
+                      ) : (
+                        stageScore
+                      )}
+                    </td>
+                  );
+                })}
                 {nextRoundLink && (
                   <td>
                     <Link

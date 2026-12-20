@@ -104,6 +104,12 @@ export default function Standings() {
             divisionId={activeCategory?.id}
             selectedUsername={selectedUsername}
             detailedStages={detailedData?.stages}
+            activeRoundIndex={(
+              tournamentStatus.phase === 'running'
+              && tournamentStatus.seasonSlug === seasonSlug
+            )
+              ? tournamentStatus.stage.index
+              : -1}
           />
         </>
       ) : (

@@ -25,6 +25,47 @@
   text-align: center;
 }
 
+.standings-table th.standings-current-round-column {
+  background: rgba(6, 22, 8, 0.99);
+  box-shadow: inset 1px 0 rgba(57, 255, 20, 0.5), inset -1px 0 rgba(57, 255, 20, 0.5);
+}
+
+.standings-table td.standings-current-round-column {
+  background: rgba(57, 255, 20, 0.08);
+  box-shadow: inset 1px 0 rgba(57, 255, 20, 0.22), inset -1px 0 rgba(57, 255, 20, 0.22);
+  color: var(--neon-green);
+  font-weight: 700;
+}
+
+.standings-current-round-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+  color: var(--neon-green);
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  line-height: 1.2;
+  text-shadow: none;
+}
+
+.standings-current-round-status > span {
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 7px currentColor;
+  animation: standings-live-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes standings-live-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
 .round-detail-link,
 .round-detail-score-link {
   color: inherit;
@@ -84,6 +125,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .standings-current-round-status > span {
+    animation: none;
+  }
+
   .standings-table .standings-selected-row td {
     animation: none;
   }

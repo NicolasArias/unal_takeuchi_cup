@@ -182,6 +182,7 @@ export default function useTournamentCountdown() {
 
   return {
     ...getScheduleStatus(season, currentTime),
+    seasonSlug: season.seasonSlug,
     error,
     isLoading: false,
   };
