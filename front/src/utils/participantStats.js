@@ -1,4 +1,5 @@
 const EXCLUDED_STAGES = new Set(['upcoming', 'unannounced']);
+const UPSOLVE_ELIGIBLE_STAGE_STATUSES = new Set(['official', 'provisional']);
 
 export function isCountedStage(stage) {
   return !EXCLUDED_STAGES.has(stage.status);
@@ -19,6 +20,13 @@ function getDivisionRows(stages, divisionId) {
     stageIndex: index,
     division: getStageDivision(stage, divisionId),
   }));
+}
+
+function isUpsolveEligibleStage(stage, currentTime) {
+  const endTime = Date.parse(stage.endDate);
+  return UPSOLVE_ELIGIBLE_STAGE_STATUSES.has(stage.status)
+    && Number.isFinite(endTime)
+    && endTime <= currentTime;
 }
 
 function sortLeaderboard(rows) {
@@ -243,12 +251,9 @@ export function getUpsolveOpportunities(
 
   return getDivisionRows(detailedData.stages, divisionId)
     .flatMap(({ stage, stageIndex, division }) => {
-      const endTime = Date.parse(stage.endDate);
       if (
-        stage.status !== 'official'
+        !isUpsolveEligibleStage(stage, currentTime)
         || !division
-        || !Number.isFinite(endTime)
-        || endTime > currentTime
       ) {
         return [];
       }
@@ -325,12 +330,9 @@ export function getPendingUpsolveCount(
 ) {
   return getDivisionRows(detailedData.stages, divisionId).reduce(
     (total, { stage, division }) => {
-      const endTime = Date.parse(stage.endDate);
       if (
-        stage.status !== 'official'
+        !isUpsolveEligibleStage(stage, currentTime)
         || !division
-        || !Number.isFinite(endTime)
-        || endTime > currentTime
       ) {
         return total;
       }
