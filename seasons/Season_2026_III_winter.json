@@ -1,6 +1,6 @@
 [
   {
-    "username": "alejandromr05",
+    "username": "adar",
     "division": 1,
     "totalPoints": 0,
     "stages": [],
@@ -8,6 +8,13 @@
   },
   {
     "username": "Anfelesan",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "CASALA",
     "division": 1,
     "totalPoints": 0,
     "stages": [],
@@ -29,6 +36,13 @@
   },
   {
     "username": "danidiaztech",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "EliudGarcia2004",
     "division": 1,
     "totalPoints": 0,
     "stages": [],
@@ -57,6 +71,13 @@
   },
   {
     "username": "jostos",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "JuanDav111__",
     "division": 1,
     "totalPoints": 0,
     "stages": [],
@@ -99,7 +120,21 @@
     "woman": false
   },
   {
+    "username": "AndresRami",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
     "username": "Asternold",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "crisleoc",
     "division": 2,
     "totalPoints": 0,
     "stages": [],
@@ -114,6 +149,20 @@
   },
   {
     "username": "Dasli",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "Doritow",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "Dutano",
     "division": 2,
     "totalPoints": 0,
     "stages": [],
@@ -149,7 +198,21 @@
     "woman_stages": []
   },
   {
+    "username": "juniorpat4",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
     "username": "LofiBeat",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
+  },
+  {
+    "username": "miau54321",
     "division": 2,
     "totalPoints": 0,
     "stages": [],
@@ -162,6 +225,13 @@
     "stages": [],
     "woman": true,
     "woman_stages": []
+  },
+  {
+    "username": "nevertoto",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [],
+    "woman": false
   },
   {
     "username": "paula_249",
