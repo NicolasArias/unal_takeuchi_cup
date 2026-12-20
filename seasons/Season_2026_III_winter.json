@@ -212,11 +212,25 @@
     "woman": false
   },
   {
-    "username": "DABBinho",
+    "username": "Minlu",
     "division": 2,
     "totalPoints": 25,
     "stages": [
       25
+    ],
+    "fullName": "Luisa María Rosero Espinosa",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      25
+    ]
+  },
+  {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 20,
+    "stages": [
+      20
     ],
     "fullName": "Daniel Arturo Barrera Berrio",
     "Institution": "Universidad Nacional de Colombia",
@@ -225,27 +239,13 @@
   {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 20,
-    "stages": [
-      20
-    ],
-    "fullName": "Jhonatan Torres Forero",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Minlu",
-    "division": 2,
     "totalPoints": 17,
     "stages": [
       17
     ],
-    "fullName": "Luisa María Rosero Espinosa",
+    "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      25
-    ]
+    "woman": false
   },
   {
     "username": "Ynnoil",
