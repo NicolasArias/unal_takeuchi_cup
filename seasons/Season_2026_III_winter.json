@@ -11,24 +11,24 @@
     "woman": false
   },
   {
-    "username": "adar",
+    "username": "dani_iel",
     "division": 1,
     "totalPoints": 20,
     "stages": [
       20
     ],
-    "fullName": "Alejandro Rojas",
+    "fullName": "Daniel Correa",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "dani_iel",
+    "username": "adar",
     "division": 1,
     "totalPoints": 17,
     "stages": [
       17
     ],
-    "fullName": "Daniel Correa",
+    "fullName": "Alejandro Rojas",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -281,11 +281,33 @@
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "javvargasme",
     "division": 2,
     "totalPoints": 9,
     "stages": [
       9
+    ],
+    "fullName": "Javier Miguel Vargas Mendez",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 8,
+    "stages": [
+      8
+    ],
+    "fullName": "Daniel Arturo Barrera Berrio",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Dutano",
+    "division": 2,
+    "totalPoints": 7,
+    "stages": [
+      7
     ],
     "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
@@ -294,9 +316,9 @@
   {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 8,
+    "totalPoints": 6,
     "stages": [
-      8
+      6
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -304,28 +326,6 @@
     "woman_stages": [
       20
     ]
-  },
-  {
-    "username": "DABBinho",
-    "division": 2,
-    "totalPoints": 7,
-    "stages": [
-      7
-    ],
-    "fullName": "Daniel Arturo Barrera Berrio",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Merchan",
-    "division": 2,
-    "totalPoints": 6,
-    "stages": [
-      6
-    ],
-    "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
   },
   {
     "username": "Asternold",
@@ -350,17 +350,6 @@
     "woman": false
   },
   {
-    "username": "javvargasme",
-    "division": 2,
-    "totalPoints": 4,
-    "stages": [
-      4
-    ],
-    "fullName": "Javier Miguel Vargas Mendez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "medina100k",
     "division": 2,
     "totalPoints": 4,
@@ -369,6 +358,17 @@
     ],
     "fullName": "Juan David Medina",
     "Institution": "Universidad Católica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "Merchan",
+    "division": 2,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
