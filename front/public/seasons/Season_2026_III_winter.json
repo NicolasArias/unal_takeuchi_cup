@@ -350,17 +350,6 @@
     ]
   },
   {
-    "username": "medina100k",
-    "division": 2,
-    "totalPoints": 4,
-    "stages": [
-      4
-    ],
-    "fullName": "Juan David Medina",
-    "Institution": "Universidad Católica de Pereira",
-    "woman": false
-  },
-  {
     "username": "Merchan",
     "division": 2,
     "totalPoints": 4,
@@ -370,6 +359,20 @@
     "fullName": "Angel Daniel Merchan Villamizar",
     "Institution": "Universidad de Cartagena",
     "woman": false
+  },
+  {
+    "username": "paula_249",
+    "division": 2,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Maria Paula Valderrama",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      17
+    ]
   },
   {
     "username": "Santycr123",
@@ -416,6 +419,17 @@
     "woman": false
   },
   {
+    "username": "medina100k",
+    "division": 2,
+    "totalPoints": 2,
+    "stages": [
+      2
+    ],
+    "fullName": "Juan David Medina",
+    "Institution": "Universidad Católica de Pereira",
+    "woman": false
+  },
+  {
     "username": "nevertoto",
     "division": 2,
     "totalPoints": 2,
@@ -425,20 +439,6 @@
     "fullName": "Hebert Otoniel Gamarra Puerta",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
-  },
-  {
-    "username": "paula_249",
-    "division": 2,
-    "totalPoints": 2,
-    "stages": [
-      2
-    ],
-    "fullName": "Maria Paula Valderrama",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      17
-    ]
   },
   {
     "username": "miau54321",
