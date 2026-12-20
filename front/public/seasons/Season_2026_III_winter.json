@@ -245,11 +245,22 @@
     "woman": false
   },
   {
-    "username": "Santycr123",
+    "username": "Dutano",
     "division": 2,
     "totalPoints": 14,
     "stages": [
       14
+    ],
+    "fullName": "Lucas Guarin",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Santycr123",
+    "division": 2,
+    "totalPoints": 12,
+    "stages": [
+      12
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -258,9 +269,9 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 12,
+    "totalPoints": 10,
     "stages": [
-      12
+      10
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -272,9 +283,9 @@
   {
     "username": "AndresRami",
     "division": 2,
-    "totalPoints": 10,
+    "totalPoints": 9,
     "stages": [
-      10
+      9
     ],
     "fullName": "Andrés Felipe Ramírez Fajardo",
     "Institution": "Universidad Nacional de Colombia",
@@ -283,9 +294,9 @@
   {
     "username": "ivant",
     "division": 2,
-    "totalPoints": 9,
+    "totalPoints": 8,
     "stages": [
-      9
+      8
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
@@ -294,9 +305,9 @@
   {
     "username": "javvargasme",
     "division": 2,
-    "totalPoints": 8,
+    "totalPoints": 7,
     "stages": [
-      8
+      7
     ],
     "fullName": "Javier Miguel Vargas Mendez",
     "Institution": "Universidad Nacional de Colombia",
@@ -305,27 +316,13 @@
   {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 7,
-    "stages": [
-      7
-    ],
-    "fullName": "Lionny Lin",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "julropi25",
-    "division": 2,
     "totalPoints": 6,
     "stages": [
       6
     ],
-    "fullName": "Juliana Rodríguez Pizano",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      20
-    ]
+    "fullName": "Lionny Lin",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
   },
   {
     "username": "Asternold",
@@ -350,15 +347,18 @@
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "julropi25",
     "division": 2,
     "totalPoints": 4,
     "stages": [
       4
     ],
-    "fullName": "Lucas Guarin",
+    "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
+    "woman": true,
+    "woman_stages": [
+      20
+    ]
   },
   {
     "username": "medina100k",
