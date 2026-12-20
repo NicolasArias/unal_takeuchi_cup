@@ -66,25 +66,25 @@
     "woman": false
   },
   {
-    "username": "JuanDav111__",
+    "username": "DanC",
     "division": 1,
     "totalPoints": 9,
     "stages": [
       9
     ],
-    "fullName": "Juan David Martinez Herrera",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Luis Daniel Carreño Pitalua",
+    "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
-    "username": "DanC",
+    "username": "JuanDav111__",
     "division": 1,
     "totalPoints": 8,
     "stages": [
       8
     ],
-    "fullName": "Luis Daniel Carreño Pitalua",
-    "Institution": "Universidad Francisco de Paula Santander",
+    "fullName": "Juan David Martinez Herrera",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
@@ -300,22 +300,11 @@
     "woman": false
   },
   {
-    "username": "Santycr123",
+    "username": "Minlu",
     "division": 2,
     "totalPoints": 7,
     "stages": [
       7
-    ],
-    "fullName": "Santiago Cárdenas Rodríguez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Minlu",
-    "division": 2,
-    "totalPoints": 6,
-    "stages": [
-      6
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -323,6 +312,17 @@
     "woman_stages": [
       25
     ]
+  },
+  {
+    "username": "Santycr123",
+    "division": 2,
+    "totalPoints": 6,
+    "stages": [
+      6
+    ],
+    "fullName": "Santiago Cárdenas Rodríguez",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
   },
   {
     "username": "AndresRami",
