@@ -307,6 +307,13 @@
             "woman": false,
             "fullName": "Cristian Leonardo Castañeda Olarte",
             "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "nizuga",
+            "division": 2,
+            "woman": false,
+            "fullName": "Nicolás Zuluaga Galindo",
+            "Institution": "Universidad Nacional de Colombia"
         }
     ]
 }
