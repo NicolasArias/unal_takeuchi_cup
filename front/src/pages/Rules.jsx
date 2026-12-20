@@ -1,15 +1,17 @@
 import './Rules.css';
 import { useEffect } from 'react';
 import ScoringSimulation from '../components/ScoringSimulation';
+import useCurrentUpsolvingBonus from '../hooks/useCurrentUpsolvingBonus';
+import { calculateUpsolvingBonus } from '../utils/upsolving';
 
 const upsolvingExample = [
-  ["A", "100", "20"],
-  ["B", "200", "40"],
-  ["C", "300", "60"],
-  ["D", "400", "80"],
-  ["E", "450", "90"],
-  ["F", "525", "105"],
-  ["G", "600", "120"],
+  ["A", 100],
+  ["B", 200],
+  ["C", 300],
+  ["D", 400],
+  ["E", 450],
+  ["F", 525],
+  ["G", 600],
 ];
 
 const positionPoints = [
@@ -29,6 +31,13 @@ const positionPoints = [
 ];
 
 export default function Rules() {
+  const {
+    upsolvingBonus,
+    isLoading: bonusLoading,
+    error: bonusError,
+  } = useCurrentUpsolvingBonus();
+  const hasUpsolvingBonus = Number.isInteger(upsolvingBonus);
+
   useEffect(() => {
     const scrollToSection = () => {
       const sectionId = decodeURIComponent(window.location.hash.slice(1));
@@ -57,6 +66,7 @@ export default function Rules() {
       </header>
 
       <div className="rules-layout">
+        {!hasUpsolvingBonus && <p role={bonusError ? 'alert' : 'status'}>{bonusError ? `No se pudo cargar la bonificación vigente: ${bonusError}` : bonusLoading ? 'Cargando la bonificación vigente...' : 'No hay una bonificación configurada para la temporada actual.'}</p>}
         <aside className="rules-highlights card animate-fade-up" aria-label="Datos destacados del reglamento">
           <h2>Datos destacados</h2>
           <div className="highlight-grid">
@@ -70,7 +80,7 @@ export default function Rules() {
             </div>
             <div>
               <strong>Upsolving</strong>
-              <span>Bonificación 20%</span>
+              <span>{hasUpsolvingBonus ? `Bonificación ${upsolvingBonus}%` : 'Bonificación vigente'}</span>
             </div>
             <div>
               <strong>Premiación</strong>
@@ -198,7 +208,13 @@ export default function Rules() {
           <h3 id="bonificacion-upsolving">B. Bonificación por upsolving</h3>
           <p>Es una bonificación para los problemas que no se resolvieron durante el contest oficial y que se resuelven posteriormente.</p>
           <ul className="rules-list">
-            <li>Cada problema resuelto mediante upsolving aporta el 20 % de su puntaje original de AtCoder.</li>
+            <li>
+              Cada problema resuelto mediante upsolving aporta{' '}
+              {hasUpsolvingBonus
+                ? `${upsolvingBonus} %`
+                : 'la bonificación configurada para la temporada'}
+              {' '}de su puntaje original de AtCoder.
+            </li>
             <li>Se necesita obtener Accepted (AC) para recibir la bonificación.</li>
             <li>No hay penalización por intentos incorrectos ni límite de intentos durante el upsolving.</li>
             <li>Un problema resuelto durante el contest oficial no genera una bonificación adicional por upsolving.</li>
@@ -227,7 +243,9 @@ export default function Rules() {
             <li>Determinar los ganadores de cada categoría.</li>
           </ol>
 
-          <ScoringSimulation />
+          {hasUpsolvingBonus
+            ? <ScoringSimulation upsolvingBonus={upsolvingBonus} />
+            : <p role={bonusError ? 'alert' : 'status'}>No se puede cargar la simulación sin la bonificación de la temporada.</p>}
         </section>
 
         <section id="puntaje-desempeno" className="rules-section card animate-fade-up" aria-labelledby="performance-heading">
@@ -247,11 +265,11 @@ export default function Rules() {
                 </tr>
               </thead>
               <tbody>
-                {upsolvingExample.map(([problem, original, bonus]) => (
+                {upsolvingExample.map(([problem, original]) => (
                   <tr key={problem}>
                     <td>{problem}</td>
                     <td>{original}</td>
-                    <td>{bonus}</td>
+                    <td>{hasUpsolvingBonus ? calculateUpsolvingBonus(original, upsolvingBonus) : '—'}</td>
                   </tr>
                 ))}
               </tbody>

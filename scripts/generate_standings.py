@@ -49,7 +49,9 @@ class AtCoderDataSource(Protocol):
     ) -> list[AcceptedSubmission]: ...
 
 
-def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict[str, Any]], str | None]:
+def load_data(
+    data_path: Path,
+) -> tuple[list[str], list[int], list[dict[str, Any]], str | None, int]:
     with data_path.open(encoding="utf-8") as data_file:
         data = json.load(data_file)
 
@@ -60,6 +62,7 @@ def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict[str, Any
     points = data.get("points")
     participants = data.get("participants")
     label = data.get("label")
+    upsolving_bonus = data.get("upsolvingBonus")
 
     if not isinstance(contests, list) or not all(
         isinstance(item, str) and item for item in contests
@@ -73,6 +76,8 @@ def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict[str, Any
         type(item) is int and item >= 0 for item in points
     ):
         raise ValueError("data.json must contain a list of non-negative integer points")
+    if type(upsolving_bonus) is not int or not 0 <= upsolving_bonus <= 100:
+        raise ValueError("data.json upsolvingBonus must be an integer from 0 to 100")
     if not isinstance(participants, list) or not all(
         isinstance(item, dict) for item in participants
     ):
@@ -96,7 +101,7 @@ def load_data(data_path: Path) -> tuple[list[str], list[int], list[dict[str, Any
             raise ValueError(f"Duplicate participant handle: {handle}")
         seen_handles.add(normalized_handle)
 
-    return contests, points, participants, label
+    return contests, points, participants, label, upsolving_bonus
 
 
 def find_latest_stage() -> str:
@@ -162,10 +167,15 @@ def _problem_result(
     }
 
 
+def _calculate_upsolving_bonus(problem_score: int, bonus_percent: int) -> int:
+    return (problem_score * bonus_percent + 50) // 100
+
+
 def _build_provisional_results(
     client: AtCoderDataSource,
     contest: ContestInfo,
     participants: list[dict[str, Any]],
+    upsolving_bonus: int,
     upsolving_cutoff: datetime | None,
     now: datetime,
 ) -> dict[str, dict[str, Any]]:
@@ -243,7 +253,7 @@ def _build_provisional_results(
                 problem = problems_by_id.get(problem_id)
                 if problem is None:
                     continue
-                bonus = (problem.score * 20 + 50) // 100
+                bonus = _calculate_upsolving_bonus(problem.score, upsolving_bonus)
                 result["solvedProblems"].append(
                     _problem_result(
                         problem,
@@ -265,6 +275,7 @@ def _build_official_results(
     contest: ContestInfo,
     participants: list[dict[str, Any]],
     official_rows: list[dict[str, Any]],
+    upsolving_bonus: int,
     upsolving_cutoff: datetime | None,
     now: datetime,
 ) -> dict[str, dict[str, Any]]:
@@ -325,7 +336,10 @@ def _build_official_results(
                 is_upsolve = False
                 result["active"] = True
             elif contest_end < submission.epoch_second <= valid_upsolve_until:
-                obtained_score = (problem.score * 20 + 50) // 100
+                obtained_score = _calculate_upsolving_bonus(
+                    problem.score,
+                    upsolving_bonus,
+                )
                 is_upsolve = True
                 result["active"] = True
             else:
@@ -459,6 +473,7 @@ def _build_stage(
     participants: list[dict[str, Any]],
     points: list[int],
     has_woman_field: bool,
+    upsolving_bonus: int,
     upsolving_cutoff: datetime | None,
     now: datetime,
 ) -> tuple[dict[str, Any], dict[str, int], dict[str, int], bool]:
@@ -490,6 +505,7 @@ def _build_stage(
             client,
             contest,
             participants,
+            upsolving_bonus,
             upsolving_cutoff,
             now,
         )
@@ -502,6 +518,7 @@ def _build_stage(
                 contest,
                 participants,
                 official_rows,
+                upsolving_bonus,
                 upsolving_cutoff,
                 now,
             )
@@ -511,6 +528,7 @@ def _build_stage(
                 client,
                 contest,
                 participants,
+                upsolving_bonus,
                 upsolving_cutoff,
                 now,
             )
@@ -558,7 +576,7 @@ def build_standings(
     client: AtCoderDataSource | None = None,
     now: datetime | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], str | None]:
-    contest_ids, points, participant_data, label = load_data(data_path)
+    contest_ids, points, participant_data, label, upsolving_bonus = load_data(data_path)
     if now is None:
         now = datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -623,6 +641,7 @@ def build_standings(
             participants,
             points,
             has_woman_field,
+            upsolving_bonus,
             upsolving_cutoff,
             now,
         )
@@ -653,6 +672,7 @@ def build_standings(
         {
             "cupPointsByRank": points,
             "generatedAt": now.isoformat(),
+            "upsolvingBonus": upsolving_bonus,
             "upsolvingCutoff": (
                 upsolving_cutoff.isoformat() if upsolving_cutoff is not None else None
             ),

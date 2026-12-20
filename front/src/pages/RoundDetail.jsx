@@ -76,6 +76,7 @@ function createAnimationPreview(participants) {
 
 function RoundDetailContent({
   stage,
+  upsolvingBonus,
   seasonSlug,
   roundNumber,
   initialCategoryId,
@@ -170,6 +171,12 @@ function RoundDetailContent({
         <p className="page-subtitle">
           Puntajes de la ronda, resultados oficiales y problemas resueltos mediante upsolving.
         </p>
+        {Number.isInteger(upsolvingBonus) && (
+          <p className="page-subtitle">
+            Bonificación de upsolving: {upsolvingBonus}% del puntaje ATC por problema,
+            redondeada al entero más cercano.
+          </p>
+        )}
         {showAnimationPreview ? (
           <p className="round-detail-animation-preview" role="status">
             Vista previa de animación
@@ -331,6 +338,7 @@ export default function RoundDetail() {
     <RoundDetailContent
       key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}-${animationDemo}`}
       stage={stage}
+      upsolvingBonus={detailedData.upsolvingBonus}
       seasonSlug={seasonSlug}
       roundNumber={parsedRoundNumber}
       initialCategoryId={initialCategoryId}

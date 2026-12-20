@@ -30,7 +30,8 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T20:16:26.014502+00:00",
+  "generatedAt": "2026-12-20T20:38:25.797331+00:00",
+  "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -377,7 +378,7 @@
               "fullName": "Luis Daniel Carreño Pitalua",
               "Institution": "Universidad Francisco de Paula Santander",
               "atcoderRank": 1910,
-              "totalPoints": 1090,
+              "totalPoints": 1113,
               "cupPoints": 10,
               "solvedProblems": [
                 {
@@ -420,7 +421,7 @@
                   "problemId": "abc489_e",
                   "name": "Two Santas",
                   "officialScore": 450,
-                  "obtainedScore": 90,
+                  "obtainedScore": 113,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:27:28+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598106"
@@ -561,7 +562,7 @@
               "fullName": "Alejandro Rojas",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4060,
-              "totalPoints": 360,
+              "totalPoints": 375,
               "cupPoints": 6,
               "solvedProblems": [
                 {
@@ -586,7 +587,7 @@
                   "problemId": "abc489_c",
                   "name": "Meeting Room Reservation",
                   "officialScore": 300,
-                  "obtainedScore": 60,
+                  "obtainedScore": 75,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:35:34+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598150"
@@ -626,14 +627,14 @@
               "fullName": "Rafael Castrillón Endo",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
-              "totalPoints": 200,
+              "totalPoints": 250,
               "cupPoints": 4,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
                   "name": "Advent Calendar",
                   "officialScore": 100,
-                  "obtainedScore": 20,
+                  "obtainedScore": 25,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T14:53:13+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597259"
@@ -642,7 +643,7 @@
                   "problemId": "abc489_b",
                   "name": "Matchups",
                   "officialScore": 200,
-                  "obtainedScore": 40,
+                  "obtainedScore": 50,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T14:59:50+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597334"
@@ -651,7 +652,7 @@
                   "problemId": "abc489_c",
                   "name": "Meeting Room Reservation",
                   "officialScore": 300,
-                  "obtainedScore": 60,
+                  "obtainedScore": 75,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T15:13:52+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597532"
@@ -660,7 +661,7 @@
                   "problemId": "abc489_d",
                   "name": "Christmas Wish Exchange",
                   "officialScore": 400,
-                  "obtainedScore": 80,
+                  "obtainedScore": 100,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:15:26+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598046"
@@ -672,14 +673,14 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 6105,
-              "totalPoints": 60,
+              "totalPoints": 75,
               "cupPoints": 4,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
                   "name": "Advent Calendar",
                   "officialScore": 100,
-                  "obtainedScore": 20,
+                  "obtainedScore": 25,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:06:31+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598929"
@@ -688,7 +689,7 @@
                   "problemId": "abc489_b",
                   "name": "Matchups",
                   "officialScore": 200,
-                  "obtainedScore": 40,
+                  "obtainedScore": 50,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:11:42+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598937"
@@ -759,7 +760,7 @@
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 1845,
-              "totalPoints": 1090,
+              "totalPoints": 1113,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -802,7 +803,7 @@
                   "problemId": "abc489_e",
                   "name": "Two Santas",
                   "officialScore": 450,
-                  "obtainedScore": 90,
+                  "obtainedScore": 113,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:37:52+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598171"
@@ -814,7 +815,7 @@
               "fullName": "Jhonatan Torres Forero",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2540,
-              "totalPoints": 1090,
+              "totalPoints": 1113,
               "cupPoints": 20,
               "solvedProblems": [
                 {
@@ -857,7 +858,7 @@
                   "problemId": "abc489_e",
                   "name": "Two Santas",
                   "officialScore": 450,
-                  "obtainedScore": 90,
+                  "obtainedScore": 113,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:01:20+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597936"
@@ -869,7 +870,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2578,
-              "totalPoints": 1090,
+              "totalPoints": 1113,
               "cupPoints": 17,
               "solvedProblems": [
                 {
@@ -912,7 +913,7 @@
                   "problemId": "abc489_e",
                   "name": "Two Santas",
                   "officialScore": 450,
-                  "obtainedScore": 90,
+                  "obtainedScore": 113,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:01:55+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598917"
@@ -1302,7 +1303,7 @@
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 5219,
-              "totalPoints": 380,
+              "totalPoints": 400,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -1327,7 +1328,7 @@
                   "problemId": "abc489_d",
                   "name": "Christmas Wish Exchange",
                   "officialScore": 400,
-                  "obtainedScore": 80,
+                  "obtainedScore": 100,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T17:37:37+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598455"
@@ -1339,7 +1340,7 @@
               "fullName": "Angel Daniel Merchan Villamizar",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 5100,
-              "totalPoints": 360,
+              "totalPoints": 375,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -1364,7 +1365,7 @@
                   "problemId": "abc489_c",
                   "name": "Meeting Room Reservation",
                   "officialScore": 300,
-                  "obtainedScore": 60,
+                  "obtainedScore": 75,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T13:58:16+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81596244"
@@ -1599,7 +1600,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2578,
-              "totalPoints": 1090,
+              "totalPoints": 1113,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -1642,7 +1643,7 @@
                   "problemId": "abc489_e",
                   "name": "Two Santas",
                   "officialScore": 450,
-                  "obtainedScore": 90,
+                  "obtainedScore": 113,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T20:01:55+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598917"
@@ -1691,7 +1692,7 @@
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 5219,
-              "totalPoints": 380,
+              "totalPoints": 400,
               "cupPoints": 17,
               "solvedProblems": [
                 {
@@ -1716,7 +1717,7 @@
                   "problemId": "abc489_d",
                   "name": "Christmas Wish Exchange",
                   "officialScore": 400,
-                  "obtainedScore": 80,
+                  "obtainedScore": 100,
                   "upsolved": true,
                   "submissionDate": "2026-12-20T17:37:37+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598455"

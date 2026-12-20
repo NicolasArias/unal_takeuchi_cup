@@ -23,7 +23,8 @@ from atcoder_upsolving import (
     parse_submission_row,
     parse_timestamp,
 )
-from generate_standings import build_standings
+from generate_standings import _calculate_upsolving_bonus, build_standings
+from generate_standings import load_data
 from generate_standings import write_standings_outputs
 
 
@@ -111,6 +112,7 @@ class GenerateStandingsTests(unittest.TestCase):
             json.dumps(
                 {
                     "contests": ["abc999"],
+                    "upsolvingBonus": 20,
                     "points": [25, 20, 17],
                     "participants": PARTICIPANTS,
                 }
@@ -120,6 +122,24 @@ class GenerateStandingsTests(unittest.TestCase):
 
     def tearDown(self):
         self.temp_dir.cleanup()
+
+    def test_upsolving_bonus_rounds_half_up(self):
+        self.assertEqual(_calculate_upsolving_bonus(450, 25), 113)
+
+    def test_season_configuration_and_detailed_output_include_bonus_rate(self):
+        data = json.loads(self.data_path.read_text(encoding="utf-8"))
+        data["upsolvingBonus"] = 25
+        self.data_path.write_text(json.dumps(data), encoding="utf-8")
+        _, _, _, _, upsolving_bonus = load_data(self.data_path)
+
+        _, detailed, _ = build_standings(
+            self.data_path,
+            client=FakeAtCoderClient(),
+            now=CONTEST_START - timedelta(minutes=1),
+        )
+
+        self.assertEqual(upsolving_bonus, 25)
+        self.assertEqual(detailed["upsolvingBonus"], 25)
 
     def test_cookie_loader_prefers_environment_then_reads_env_file(self):
         env_path = Path(self.temp_dir.name) / ".env"

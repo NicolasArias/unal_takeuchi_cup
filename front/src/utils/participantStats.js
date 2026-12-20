@@ -1,3 +1,5 @@
+import { calculateUpsolvingBonus } from './upsolving.js';
+
 const EXCLUDED_STAGES = new Set(['upcoming', 'unannounced']);
 const UPSOLVE_ELIGIBLE_STAGE_STATUSES = new Set(['official', 'provisional']);
 
@@ -240,6 +242,10 @@ export function getUpsolveOpportunities(
   username,
   currentTime = Date.now(),
 ) {
+  if (!Number.isInteger(detailedData.upsolvingBonus) || detailedData.upsolvingBonus <= 0) {
+    return [];
+  }
+
   const cutoffTime = Date.parse(detailedData.upsolvingCutoff);
   if (Number.isFinite(cutoffTime) && currentTime > cutoffTime) return [];
 
@@ -271,7 +277,10 @@ export function getUpsolveOpportunities(
           && problem.officialScore > 0
         ))
         .map(problem => {
-          const bonusPoints = Math.floor((problem.officialScore * 20 + 50) / 100);
+          const bonusPoints = calculateUpsolvingBonus(
+            problem.officialScore,
+            detailedData.upsolvingBonus
+          );
           const projectedAwards = getProjectedStageAwards(
             detailedData,
             division,
@@ -328,6 +337,10 @@ export function getPendingUpsolveCount(
   username,
   currentTime = Date.now(),
 ) {
+  if (!Number.isInteger(detailedData.upsolvingBonus) || detailedData.upsolvingBonus <= 0) {
+    return 0;
+  }
+
   return getDivisionRows(detailedData.stages, divisionId).reduce(
     (total, { stage, division }) => {
       if (

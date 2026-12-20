@@ -9,6 +9,7 @@ const currentTime = Date.parse('2026-12-20T14:40:00Z');
 
 function createSeason(status) {
   return {
+    upsolvingBonus: 25,
     upsolvingCutoff: null,
     cupPointsByRank: [25],
     stages: [{
@@ -43,6 +44,7 @@ test('provisional completed rounds show unsolved problems for upsolving', () => 
   );
 
   assert.deepEqual(opportunities.map(item => item.problem.id), ['abc489_b']);
+  assert.equal(opportunities[0].bonusPoints, 50);
   assert.equal(getPendingUpsolveCount(season, 'division-1', 'Alice', currentTime), 1);
 });
 
@@ -55,4 +57,25 @@ test('provisional rounds do not show upsolving before their end time', () => {
     [],
   );
   assert.equal(getPendingUpsolveCount(season, 'division-1', 'Alice', beforeEnd), 0);
+});
+
+test('seasons without an upsolving bonus do not show opportunities', () => {
+  const season = createSeason('official');
+  delete season.upsolvingBonus;
+
+  assert.deepEqual(
+    getUpsolveOpportunities(season, 'division-1', 'Alice', currentTime),
+    [],
+  );
+  assert.equal(getPendingUpsolveCount(season, 'division-1', 'Alice', currentTime), 0);
+});
+
+test('zero-percent seasons do not show upsolving opportunities', () => {
+  const season = createSeason('official');
+  season.upsolvingBonus = 0;
+
+  assert.deepEqual(
+    getUpsolveOpportunities(season, 'division-1', 'Alice', currentTime),
+    [],
+  );
 });

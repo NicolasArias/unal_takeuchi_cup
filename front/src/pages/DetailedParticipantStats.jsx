@@ -67,6 +67,7 @@ export default function DetailedParticipantStats({
   detailedData,
   username,
   seasonSlug,
+  upsolvingBonus,
 }) {
   useEffect(() => {
     const sectionId = window.location.hash.slice(1);
@@ -85,6 +86,7 @@ export default function DetailedParticipantStats({
   const opportunities = useMemo(() => (
     getUpsolveOpportunities(detailedData, activeDivisionId, username)
   ), [detailedData, activeDivisionId, username]);
+  const hasUpsolvingBonus = Number.isInteger(upsolvingBonus) && upsolvingBonus > 0;
 
   if (!stats) {
     return (
@@ -252,12 +254,18 @@ export default function DetailedParticipantStats({
             <h2 id="participant-upsolve-title">Problemas pendientes de upsolving</h2>
           </div>
         </div>
-        <p className="participant-upsolve-explainer">
-          Cada problema puede sumar el 20% de sus puntos ATC. En cada oportunidad verás
-          cuántos puntos de ranking ganarías, cómo cambiarían tus puntos de Copa y tu puesto,
-          y cómo variaría la distancia con participantes cercanos.
-        </p>
-        {upsolvingClosed ? (
+        {hasUpsolvingBonus && (
+          <p className="participant-upsolve-explainer">
+            Cada problema puede sumar el {upsolvingBonus}% de sus puntos ATC. En cada oportunidad verás
+            cuántos puntos de ranking ganarías, cómo cambiarían tus puntos de Copa y tu puesto,
+            y cómo variaría la distancia con participantes cercanos.
+          </p>
+        )}
+        {!hasUpsolvingBonus ? (
+          <p className="participant-stats-empty">
+            Esta temporada no contempla bonificación por upsolving.
+          </p>
+        ) : upsolvingClosed ? (
           <p className="participant-stats-empty">
             El plazo para obtener puntos por upsolving ya terminó.
           </p>

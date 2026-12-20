@@ -100,6 +100,7 @@ export default function ParticipantStats() {
         detailedData={detailedData}
         username={username}
         seasonSlug={seasonSlug}
+        upsolvingBonus={detailedData.upsolvingBonus}
       />
     );
   }
