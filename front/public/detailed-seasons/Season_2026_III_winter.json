@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T21:48:28.011498+00:00",
+  "generatedAt": "2026-12-20T22:00:30.725775+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -595,39 +595,11 @@
               ]
             },
             {
-              "username": "sankiago",
-              "fullName": "Daniel Santiago Lopez Daza",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4243,
-              "totalPoints": 300,
-              "cupPoints": 4,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:02:00+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81573119"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:05:54+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576800"
-                }
-              ]
-            },
-            {
               "username": "rafaelendo",
               "fullName": "Rafael Castrillón Endo",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
-              "totalPoints": 250,
+              "totalPoints": 363,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -665,6 +637,43 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:15:26+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598046"
+                },
+                {
+                  "problemId": "abc489_e",
+                  "name": "Two Santas",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T21:56:29+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599196"
+                }
+              ]
+            },
+            {
+              "username": "sankiago",
+              "fullName": "Daniel Santiago Lopez Daza",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 4243,
+              "totalPoints": 300,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:02:00+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81573119"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:05:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576800"
                 }
               ]
             },
