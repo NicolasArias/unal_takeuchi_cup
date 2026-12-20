@@ -88,24 +88,24 @@
     "woman": false
   },
   {
-    "username": "adar",
+    "username": "jostos",
     "division": 1,
     "totalPoints": 7,
     "stages": [
       7
     ],
-    "fullName": "Alejandro Rojas",
+    "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "jostos",
+    "username": "adar",
     "division": 1,
     "totalPoints": 6,
     "stages": [
       6
     ],
-    "fullName": "Eduard Joel Ostos Castro",
+    "fullName": "Alejandro Rojas",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
