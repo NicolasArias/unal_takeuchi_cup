@@ -314,6 +314,13 @@
             "woman": false,
             "fullName": "Nicolás Zuluaga Galindo",
             "Institution": "Universidad Nacional de Colombia"
+        },
+        {
+            "handle": "Mersault09",
+            "division": 1,
+            "woman": false,
+            "fullName": "Omar David Jaimes Molina",
+            "Institution": "Universidad Francisco de Paula Santander"
         }
     ]
 }
