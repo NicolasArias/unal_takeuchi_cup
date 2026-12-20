@@ -166,6 +166,8 @@ def _build_provisional_results(
     client: AtCoderDataSource,
     contest: ContestInfo,
     participants: list[dict[str, Any]],
+    upsolving_cutoff: datetime | None,
+    now: datetime,
 ) -> dict[str, dict[str, Any]]:
     standings = client.fetch_provisional_standings(contest.contest_id)
     problems = [
@@ -208,6 +210,52 @@ def _build_provisional_results(
                 _problem_result(problem, obtained_score, upsolved=False)
             )
             participant_result["totalPoints"] += obtained_score
+
+    if now >= contest.end:
+        contest_end = int(contest.end.timestamp())
+        valid_upsolve_until = (
+            min(int(upsolving_cutoff.timestamp()), int(now.timestamp()))
+            if upsolving_cutoff is not None
+            else int(now.timestamp())
+        )
+        problems_by_id = {problem.problem_id: problem for problem in problems}
+
+        for participant in participants:
+            handle = participant["handle"]
+            result = results[handle.casefold()]
+            solved_ids = {
+                solved["problemId"] for solved in result["solvedProblems"]
+            }
+            first_upsolve_by_problem = {}
+            for submission in client.fetch_accepted_submissions(
+                handle,
+                contest.contest_id,
+            ):
+                if not contest_end < submission.epoch_second <= valid_upsolve_until:
+                    continue
+                if submission.problem_id in solved_ids:
+                    continue
+                existing = first_upsolve_by_problem.get(submission.problem_id)
+                if existing is None or submission.epoch_second < existing.epoch_second:
+                    first_upsolve_by_problem[submission.problem_id] = submission
+
+            for problem_id, submission in first_upsolve_by_problem.items():
+                problem = problems_by_id.get(problem_id)
+                if problem is None:
+                    continue
+                bonus = (problem.score * 20 + 50) // 100
+                result["solvedProblems"].append(
+                    _problem_result(
+                        problem,
+                        bonus,
+                        upsolved=True,
+                        epoch_second=submission.epoch_second,
+                        submission_id=submission.submission_id,
+                        contest_id=contest.contest_id,
+                    )
+                )
+                result["totalPoints"] += bonus
+                result["active"] = True
 
     return results
 
@@ -442,6 +490,8 @@ def _build_stage(
             client,
             contest,
             participants,
+            upsolving_cutoff,
+            now,
         )
     else:
         official_rows = client.fetch_contest_results(contest.contest_id)
@@ -461,6 +511,8 @@ def _build_stage(
                 client,
                 contest,
                 participants,
+                upsolving_cutoff,
+                now,
             )
 
     divisions, general_points, woman_points = _build_divisions(

@@ -390,14 +390,27 @@ class GenerateStandingsTests(unittest.TestCase):
         self.assertFalse(any(call[0] == "submissions" for call in client.calls))
 
     def test_finished_contest_falls_back_to_provisional_when_official_missing(self):
+        end_timestamp = int(CONTEST_END.timestamp())
         client = FakeAtCoderClient(
             provisional_rows=[
                 {
                     "UserScreenName": "Alice",
                     "Rank": 2,
-                    "TaskResults": {},
+                    "TaskResults": {
+                        "abc999_a": {"Score": 10000},
+                    },
                 },
             ],
+            submissions={
+                "alice": [
+                    AcceptedSubmission(
+                        102,
+                        "Alice",
+                        "abc999_b",
+                        end_timestamp + 600,
+                    ),
+                ],
+            },
         )
 
         _, detailed, _ = build_standings(
@@ -406,10 +419,31 @@ class GenerateStandingsTests(unittest.TestCase):
             now=CONTEST_END + timedelta(hours=1),
         )
 
-        self.assertEqual(detailed["stages"][0]["status"], "provisional")
+        stage = detailed["stages"][0]
+        self.assertEqual(stage["status"], "provisional")
         self.assertIn(("official", "abc999"), client.calls)
         self.assertIn(("provisional", "abc999"), client.calls)
-        self.assertFalse(any(call[0] == "submissions" for call in client.calls))
+        alice = stage["divisions"][0]["participants"][0]
+        self.assertEqual(alice["username"], "Alice")
+        self.assertEqual(alice["totalPoints"], 140)
+        self.assertEqual(
+            alice["solvedProblems"][1],
+            {
+                "problemId": "abc999_b",
+                "name": "Beta",
+                "officialScore": 200,
+                "obtainedScore": 40,
+                "upsolved": True,
+                "submissionDate": datetime.fromtimestamp(
+                    end_timestamp + 600,
+                    UTC,
+                ).isoformat(),
+                "submissionLink": (
+                    "https://atcoder.jp/contests/abc999/submissions/102"
+                ),
+            },
+        )
+        self.assertIn(("submissions", "Alice", "abc999"), client.calls)
 
     def test_future_contest_is_listed_without_fetching_standings_or_submissions(self):
         client = FakeAtCoderClient()

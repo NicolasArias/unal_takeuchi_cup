@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T14:12:26.854773+00:00",
+  "generatedAt": "2026-12-20T16:11:40.517627+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -604,6 +604,43 @@
               ]
             },
             {
+              "username": "rafaelendo",
+              "fullName": "Rafael Castrillón Endo",
+              "Institution": "Universidad de la Amazonia",
+              "atcoderRank": null,
+              "totalPoints": 120,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 60,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T15:13:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597532"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 40,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T14:59:50+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597334"
+                },
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 20,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T14:53:13+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597259"
+                }
+              ]
+            },
+            {
               "username": "EliudGarcia2004",
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
@@ -658,15 +695,6 @@
               "solvedProblems": []
             },
             {
-              "username": "rafaelendo",
-              "fullName": "Rafael Castrillón Endo",
-              "Institution": "Universidad de la Amazonia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
               "username": "sebasp_01",
               "fullName": "Sebastián Peñaranda Nieto",
               "Institution": "Universidad Francisco de Paula Santander",
@@ -681,12 +709,67 @@
           "id": "division-2",
           "participants": [
             {
+              "username": "tklmkn",
+              "fullName": "Jhonatan Torres Forero",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 2540,
+              "totalPoints": 1090,
+              "cupPoints": 25,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_e",
+                  "name": "Two Santas",
+                  "officialScore": 450,
+                  "obtainedScore": 90,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T16:01:20+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597936"
+                }
+              ]
+            },
+            {
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 1845,
               "totalPoints": 1000,
-              "cupPoints": 25,
+              "cupPoints": 20,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -732,7 +815,7 @@
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 2330,
               "totalPoints": 1000,
-              "cupPoints": 20,
+              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -778,7 +861,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2477,
               "totalPoints": 1000,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -824,7 +907,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2520,
               "totalPoints": 1000,
-              "cupPoints": 14,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -869,52 +952,6 @@
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 2532,
-              "totalPoints": 1000,
-              "cupPoints": 12,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc489_d",
-                  "name": "Christmas Wish Exchange",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                }
-              ]
-            },
-            {
-              "username": "tklmkn",
-              "fullName": "Jhonatan Torres Forero",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2540,
               "totalPoints": 1000,
               "cupPoints": 10,
               "solvedProblems": [
@@ -1197,6 +1234,43 @@
               ]
             },
             {
+              "username": "Merchan",
+              "fullName": "Angel Daniel Merchan Villamizar",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": 5100,
+              "totalPoints": 360,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 60,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T13:58:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81596244"
+                }
+              ]
+            },
+            {
               "username": "AndresRami",
               "fullName": "Andrés Felipe Ramírez Fajardo",
               "Institution": "Universidad Nacional de Colombia",
@@ -1229,34 +1303,6 @@
               "fullName": "Juan David Medina",
               "Institution": "Universidad Católica de Pereira",
               "atcoderRank": 5000,
-              "totalPoints": 300,
-              "cupPoints": 4,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                }
-              ]
-            },
-            {
-              "username": "Merchan",
-              "fullName": "Angel Daniel Merchan Villamizar",
-              "Institution": "Universidad de Cartagena",
-              "atcoderRank": 5100,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
