@@ -179,6 +179,12 @@
   cursor: pointer;
 }
 
+.participant-sortable-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
 .participant-sort-button:hover,
 .participant-sort-button:focus-visible {
   color: var(--neon-green);

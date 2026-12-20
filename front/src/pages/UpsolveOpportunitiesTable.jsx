@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import AtCoderContestLink from '../components/AtCoderContestLink';
+import TableHeaderHelp from '../components/TableHeaderHelp';
 import { getContestLabel, truncateProblemName } from '../utils/participantDisplay';
 
 function formatNumber(value) {
@@ -21,16 +22,18 @@ function SortableHeader({ label, title, sortKey, activeSort, onSort }) {
   const direction = active ? activeSort.direction : null;
   return (
     <th aria-sort={direction ? (direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
-      <button
-        type="button"
-        className="participant-sort-button"
-        title={title}
-        aria-label={title ? `${label}: ${title}` : `Ordenar por ${label}`}
-        onClick={() => onSort(sortKey)}
-      >
-        {label}
-        <span aria-hidden="true">{direction === 'asc' ? ' ↑' : direction === 'desc' ? ' ↓' : ' ↕'}</span>
-      </button>
+      <span className="participant-sortable-header">
+        <button
+          type="button"
+          className="participant-sort-button"
+          aria-label={`Ordenar por ${label}`}
+          onClick={() => onSort(sortKey)}
+        >
+          {label}
+          <span aria-hidden="true">{direction === 'asc' ? ' ↑' : direction === 'desc' ? ' ↓' : ' ↕'}</span>
+        </button>
+        {title && <TableHeaderHelp label={label} description={title} />}
+      </span>
     </th>
   );
 }

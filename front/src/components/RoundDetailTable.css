@@ -16,8 +16,11 @@
   white-space: nowrap;
 }
 
-.round-detail-table th {
-  cursor: pointer;
+.round-detail-header-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
 }
 
 .round-detail-table th:focus-visible {

@@ -63,7 +63,7 @@ export default function BasicParticipantStats({
         <div className="participant-stats-header-labels">
           <p className="participant-stats-kicker">{getDivisionLabel(activeDivisionId)}</p>
           <p className="participant-stats-season">
-            Temporada: {seasonSlug.replaceAll('_', ' ')}
+            {seasonSlug.replaceAll('_', ' ')}
           </p>
         </div>
         <h1 className="page-title">{username}</h1>

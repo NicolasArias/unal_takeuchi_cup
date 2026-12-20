@@ -1,0 +1,108 @@
+.table-header-help {
+  display: inline-flex;
+  flex: 0 0 auto;
+  vertical-align: middle;
+}
+
+.table-header-help-button {
+  display: inline-grid;
+  width: 1.15rem;
+  height: 1.15rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--neon-cyan);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.table-header-help-button:hover,
+.table-header-help-button:focus-visible,
+.table-header-help-button[aria-expanded='true'] {
+  border-color: var(--neon-green);
+  color: var(--neon-green);
+}
+
+.table-header-help-button:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 2px;
+}
+
+.table-header-help-panel {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: min(18rem, calc(100vw - 1rem));
+  max-height: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--neon-cyan);
+  background: var(--bg-dark, #08080d);
+  color: var(--text-main);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 12px rgba(0, 255, 255, 0.22);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  animation: table-header-help-appear 140ms ease-out;
+}
+
+.table-header-help-panel p {
+  flex: 1;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-shadow: none;
+  white-space: normal;
+}
+
+.table-header-help-close {
+  display: inline-grid;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.table-header-help-close:hover,
+.table-header-help-close:focus-visible {
+  color: var(--neon-pink);
+}
+
+.table-header-help-close:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 1px;
+}
+
+@keyframes table-header-help-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table-header-help-panel {
+    animation: none;
+  }
+}

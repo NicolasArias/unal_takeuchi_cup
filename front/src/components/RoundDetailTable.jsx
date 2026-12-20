@@ -1,6 +1,7 @@
 import './RoundDetailTable.css';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import TableHeaderHelp from './TableHeaderHelp';
 
 function getProblemCell(participant, problem) {
   return participant.solvedProblems?.find(solved => (
@@ -71,57 +72,83 @@ export default function RoundDetailTable({
           <tr>
             <th
               className="rank-column"
-              title="Posición final del participante en esta división."
-              tabIndex={0}
             >
-              #
+              <span className="round-detail-header-label">
+                #
+                <TableHeaderHelp
+                  label="Posición"
+                  description="Posición final del participante en esta división."
+                />
+              </span>
             </th>
-            <th
-              title="Puesto obtenido en el ranking oficial de AtCoder. Haz clic para abrir el ranking del contest."
-              tabIndex={0}
-            >
-              ATC #
+            <th>
+              <span className="round-detail-header-label">
+                ATC #
+                <TableHeaderHelp
+                  label="Puesto AtCoder"
+                  description="Puesto obtenido en el ranking oficial de AtCoder. Haz clic para abrir el ranking del contest."
+                />
+              </span>
             </th>
-            <th
-              title="Nombre de usuario de AtCoder del participante."
-              tabIndex={0}
-            >
-              Participant
+            <th>
+              <span className="round-detail-header-label">
+                Participant
+                <TableHeaderHelp
+                  label="Participante"
+                  description="Nombre de usuario de AtCoder del participante."
+                />
+              </span>
             </th>
-            <th
-              title="Puntos de la Copa asignados según la posición final en esta división."
-              tabIndex={0}
-            >
-              Cup points
+            <th>
+              <span className="round-detail-header-label">
+                Cup points
+                <TableHeaderHelp
+                  label="Puntos de Copa"
+                  description="Puntos de la Copa asignados según la posición final en esta división."
+                />
+              </span>
             </th>
-            <th
-              title="Puntaje de desempeño de la ronda: puntos de AtCoder más puntos de upsolving."
-              tabIndex={0}
-            >
-              Rank points
+            <th>
+              <span className="round-detail-header-label">
+                Rank points
+                <TableHeaderHelp
+                  label="Puntos de ranking"
+                  description="Puntaje de desempeño de la ronda: puntos de AtCoder más puntos de upsolving."
+                />
+              </span>
             </th>
-            <th
-              title="Suma de los puntos obtenidos por problemas aceptados durante el contest oficial."
-              tabIndex={0}
-            >
-              ATC points
+            <th>
+              <span className="round-detail-header-label">
+                ATC points
+                <TableHeaderHelp
+                  label="Puntos ATC"
+                  description="Suma de los puntos obtenidos por problemas aceptados durante el contest oficial."
+                />
+              </span>
             </th>
-            <th
-              title="Suma de las bonificaciones obtenidas por resolver problemas después del contest."
-              tabIndex={0}
-            >
-              UPS points
+            <th>
+              <span className="round-detail-header-label">
+                UPS points
+                <TableHeaderHelp
+                  label="Puntos UPS"
+                  description="Suma de las bonificaciones obtenidas por resolver problemas después del contest."
+                />
+              </span>
             </th>
             {displayedProblems.map(problem => (
               <th
                 key={problem.id}
                 className="round-detail-problem-heading"
-                title={isUpcoming
-                  ? `${problem.name}. Puntaje aún no publicado.`
-                  : `${problem.name}. Puntaje original de AtCoder: ${problem.officialScore} puntos. La celda indica si se resolvió durante el contest o mediante upsolving, los puntos obtenidos y el tiempo hasta el primer Accepted.`}
-                tabIndex={0}
               >
-                <span>{problem.index}</span>
+                <span className="round-detail-header-label">
+                  <span>{problem.index}</span>
+                  <TableHeaderHelp
+                    label={`Problema ${problem.index}`}
+                    description={isUpcoming
+                      ? `${problem.name}. Puntaje aún no publicado.`
+                      : `${problem.name}. Puntaje original de AtCoder: ${problem.officialScore} puntos. La celda indica si se resolvió durante el contest o mediante upsolving, los puntos obtenidos y el tiempo hasta el primer Accepted.`}
+                  />
+                </span>
                 <small>{isUpcoming ? '? pts' : `${problem.officialScore} pts`}</small>
               </th>
             ))}
