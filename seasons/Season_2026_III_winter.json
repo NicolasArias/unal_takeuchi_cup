@@ -22,24 +22,24 @@
     "woman": false
   },
   {
-    "username": "adar",
+    "username": "NoxBorealis",
     "division": 1,
     "totalPoints": 17,
     "stages": [
       17
     ],
-    "fullName": "Alejandro Rojas",
+    "fullName": "Alan David Acero Cortés",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "NoxBorealis",
+    "username": "adar",
     "division": 1,
     "totalPoints": 14,
     "stages": [
       14
     ],
-    "fullName": "Alan David Acero Cortés",
+    "fullName": "Alejandro Rojas",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -303,14 +303,14 @@
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "Ynnoil",
     "division": 2,
     "totalPoints": 7,
     "stages": [
       7
     ],
-    "fullName": "Lucas Guarin",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Lionny Lin",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
@@ -350,6 +350,17 @@
     "woman": false
   },
   {
+    "username": "Dutano",
+    "division": 2,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Lucas Guarin",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
     "username": "medina100k",
     "division": 2,
     "totalPoints": 4,
@@ -372,17 +383,6 @@
     "woman": false
   },
   {
-    "username": "Ynnoil",
-    "division": 2,
-    "totalPoints": 4,
-    "stages": [
-      4
-    ],
-    "fullName": "Lionny Lin",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "crisleoc",
     "division": 2,
     "totalPoints": 2,
@@ -390,6 +390,17 @@
       2
     ],
     "fullName": "Cristian Leonardo Castañeda Olarte",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "jugilor",
+    "division": 2,
+    "totalPoints": 2,
+    "stages": [
+      2
+    ],
+    "fullName": "Juan David Gil Ortiz",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -402,17 +413,6 @@
     ],
     "fullName": "Rafael Alejandro Rodríguez Acevedo",
     "Institution": "Fundación Universitaria Konrad Lorenz",
-    "woman": false
-  },
-  {
-    "username": "miau54321",
-    "division": 2,
-    "totalPoints": 2,
-    "stages": [
-      2
-    ],
-    "fullName": "Alejandro Alfonso Ruiz López",
-    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
@@ -441,6 +441,17 @@
     ]
   },
   {
+    "username": "miau54321",
+    "division": 2,
+    "totalPoints": 1,
+    "stages": [
+      1
+    ],
+    "fullName": "Alejandro Alfonso Ruiz López",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "nizuga",
     "division": 2,
     "totalPoints": 1,
@@ -460,17 +471,6 @@
     ],
     "fullName": "David Santiago Arias",
     "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "jugilor",
-    "division": 2,
-    "totalPoints": 0,
-    "stages": [
-      0
-    ],
-    "fullName": "Juan David Gil Ortiz",
-    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
