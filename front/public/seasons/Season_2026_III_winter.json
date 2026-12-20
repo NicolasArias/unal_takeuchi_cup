@@ -33,13 +33,13 @@
     "woman": false
   },
   {
-    "username": "adar",
+    "username": "Anfelesan",
     "division": 1,
     "totalPoints": 14,
     "stages": [
       14
     ],
-    "fullName": "Alejandro Rojas",
+    "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -55,11 +55,33 @@
     "woman": false
   },
   {
-    "username": "jostos",
+    "username": "Jeank__",
     "division": 1,
     "totalPoints": 10,
     "stages": [
       10
+    ],
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
+    "username": "adar",
+    "division": 1,
+    "totalPoints": 9,
+    "stages": [
+      9
+    ],
+    "fullName": "Alejandro Rojas",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "jostos",
+    "division": 1,
+    "totalPoints": 8,
+    "stages": [
+      8
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
@@ -68,9 +90,9 @@
   {
     "username": "Jinxd",
     "division": 1,
-    "totalPoints": 9,
+    "totalPoints": 7,
     "stages": [
-      9
+      7
     ],
     "fullName": "Sergio Moncada Muñoz",
     "Institution": "Universidad Tecnológica de Pereira",
@@ -79,45 +101,12 @@
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 8,
-    "stages": [
-      8
-    ],
-    "fullName": "Luis Daniel Carreño Pitalua",
-    "Institution": "Universidad Francisco de Paula Santander",
-    "woman": false
-  },
-  {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 7,
-    "stages": [
-      7
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
-    "woman": false
-  },
-  {
-    "username": "sankiago",
-    "division": 1,
     "totalPoints": 6,
     "stages": [
       6
     ],
-    "fullName": "Daniel Santiago Lopez Daza",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Anfelesan",
-    "division": 1,
-    "totalPoints": 4,
-    "stages": [
-      4
-    ],
-    "fullName": "Andrés Felipe León Sánchez",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Luis Daniel Carreño Pitalua",
+    "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
@@ -140,6 +129,17 @@
     ],
     "fullName": "Omar David Jaimes Molina",
     "Institution": "Universidad Francisco de Paula Santander",
+    "woman": false
+  },
+  {
+    "username": "sankiago",
+    "division": 1,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Daniel Santiago Lopez Daza",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
