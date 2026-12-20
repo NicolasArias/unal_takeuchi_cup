@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T16:28:17.032202+00:00",
+  "generatedAt": "2026-12-20T16:36:14.986020+00:00",
   "upsolvingCutoff": null,
   "stages": [
     {
@@ -561,7 +561,7 @@
               "fullName": "Alejandro Rojas",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4060,
-              "totalPoints": 300,
+              "totalPoints": 360,
               "cupPoints": 6,
               "solvedProblems": [
                 {
@@ -581,6 +581,15 @@
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 60,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T16:35:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598150"
                 }
               ]
             },
