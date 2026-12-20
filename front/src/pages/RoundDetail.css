@@ -39,6 +39,14 @@
   text-transform: uppercase;
 }
 
+.round-detail-animation-preview {
+  margin: 0.5rem 0;
+  color: var(--neon-pink);
+  font-family: var(--font-header);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
 .tournament-countdown.round-detail-countdown-card {
   margin-bottom: 1.5rem;
 }

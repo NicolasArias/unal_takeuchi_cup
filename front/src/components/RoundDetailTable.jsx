@@ -1,7 +1,48 @@
 import './RoundDetailTable.css';
-import { useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TableHeaderHelp from './TableHeaderHelp';
+
+function AnimatedNumber({ value }) {
+  const [displayValue, setDisplayValue] = useState(value);
+  const displayValueRef = useRef(value);
+
+  useEffect(() => {
+    const startValue = displayValueRef.current;
+    if (startValue === value) return undefined;
+
+    let frameId;
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ?? false;
+    if (prefersReducedMotion) {
+      frameId = window.requestAnimationFrame(() => {
+        displayValueRef.current = value;
+        setDisplayValue(value);
+      });
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+    const startTime = performance.now();
+    const duration = 650;
+    const updateValue = currentTime => {
+      const progress = Math.min((currentTime - startTime) / duration, 1);
+      const easedProgress = 1 - ((1 - progress) ** 3);
+      const nextValue = Math.round(
+        startValue + ((value - startValue) * easedProgress)
+      );
+      displayValueRef.current = nextValue;
+      setDisplayValue(nextValue);
+
+      if (progress < 1) frameId = window.requestAnimationFrame(updateValue);
+    };
+
+    frameId = window.requestAnimationFrame(updateValue);
+    return () => window.cancelAnimationFrame(frameId);
+  }, [value]);
+
+  return <>{displayValue}</>;
+}
 
 function getProblemCell(participant, problem) {
   return participant.solvedProblems?.find(solved => (
@@ -41,6 +82,8 @@ export default function RoundDetailTable({
   isUpcoming = false,
 }) {
   const selectedRowRef = useRef(null);
+  const tableBodyRef = useRef(null);
+  const previousRowPositionsRef = useRef(new Map());
   const displayedProblems = isUpcoming
     ? 'ABCDEFG'.split('').map(index => (
       problems.find(problem => problem.index.toUpperCase() === index) ?? {
@@ -63,7 +106,40 @@ export default function RoundDetailTable({
       block: 'center',
       inline: 'nearest',
     });
-  }, [selectedUsername, participants]);
+  }, [selectedUsername]);
+
+  useLayoutEffect(() => {
+    const rows = [...(tableBodyRef.current?.rows ?? [])];
+    const previousPositions = previousRowPositionsRef.current;
+    const currentPositions = new Map(
+      rows.map(row => [row.dataset.username, row.getBoundingClientRect().top])
+    );
+    const prefersReducedMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)'
+    ).matches ?? false;
+
+    if (previousPositions.size > 0 && !prefersReducedMotion) {
+      rows.forEach(row => {
+        const previousTop = previousPositions.get(row.dataset.username);
+        const currentTop = currentPositions.get(row.dataset.username);
+        const offset = previousTop - currentTop;
+        if (previousTop === undefined || Math.abs(offset) < 1) return;
+
+        row.animate(
+          [
+            { transform: `translateY(${offset}px)` },
+            { transform: 'translateY(0)' },
+          ],
+          {
+            duration: 520,
+            easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+          }
+        );
+      });
+    }
+
+    previousRowPositionsRef.current = currentPositions;
+  }, [participants]);
 
   return (
     <div className="table-container round-detail-table-container">
@@ -154,7 +230,7 @@ export default function RoundDetailTable({
             ))}
           </tr>
         </thead>
-        <tbody>
+        <tbody ref={tableBodyRef}>
           {participants.map((participant, index) => {
             const hasAtCoderRank = Number.isFinite(participant.atcoderRank);
             const isSelected = Boolean(
@@ -172,14 +248,17 @@ export default function RoundDetailTable({
               <tr
                 key={participant.username}
                 ref={isSelected ? selectedRowRef : null}
+                data-username={participant.username}
                 className={isSelected ? 'round-detail-selected-row' : undefined}
               >
-                <td className="round-detail-position">{index + 1}</td>
+                <td className="round-detail-position">
+                  <AnimatedNumber value={index + 1} />
+                </td>
                 <td>
                   {!hasAtCoderRank ? (
                     '—'
                   ) : !contestUrl ? (
-                    participant.atcoderRank
+                    <AnimatedNumber value={participant.atcoderRank} />
                   ) : (
                     <a
                       href={`${contestUrl.replace(/\/$/, '')}/standings?watching=${encodeURIComponent(participant.username)}`}
@@ -188,7 +267,7 @@ export default function RoundDetailTable({
                       aria-label={`View ${participant.username}'s AtCoder standings rank`}
                       title="Ver puesto en el ranking oficial de AtCoder"
                     >
-                      {participant.atcoderRank}
+                      <AnimatedNumber value={participant.atcoderRank} />
                     </a>
                   )}
                 </td>
@@ -211,10 +290,12 @@ export default function RoundDetailTable({
                     ↗
                   </a>
                 </td>
-                <td className="round-detail-cup-points">{participant.cupPoints}</td>
-                <td>{participant.totalPoints}</td>
-                <td>{officialPoints}</td>
-                <td>{upsolvingPoints}</td>
+                <td className="round-detail-cup-points">
+                  <AnimatedNumber value={participant.cupPoints} />
+                </td>
+                <td><AnimatedNumber value={participant.totalPoints} /></td>
+                <td><AnimatedNumber value={officialPoints} /></td>
+                <td><AnimatedNumber value={upsolvingPoints} /></td>
                 {displayedProblems.map(problem => {
                   const solved = getProblemCell(participant, problem);
                   if (!solved) {
@@ -233,7 +314,7 @@ export default function RoundDetailTable({
                       >
                         {solved.upsolved ? 'UP' : 'AC'}
                       </span>
-                      <strong>{solved.obtainedScore}</strong>
+                      <strong><AnimatedNumber value={solved.obtainedScore} /></strong>
                       {elapsedTime && (
                         <small
                           className="round-detail-solve-time"

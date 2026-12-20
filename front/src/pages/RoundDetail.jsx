@@ -1,11 +1,13 @@
 import './RoundDetail.css';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import DivisionTabs from '../components/DivisionTabs';
 import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import RoundDetailTable from '../components/RoundDetailTable';
 import { CountdownUnits } from '../components/TournamentCountdown';
 import useDetailedSeason from '../hooks/useDetailedSeason';
+
+const EMPTY_PARTICIPANTS = [];
 
 function getStageProblems(stage) {
   if (Array.isArray(stage.problems) && stage.problems.length > 0) {
@@ -45,12 +47,39 @@ function getContestTitle(stage) {
   return match ? `ABC ${match[1]}` : stage.name;
 }
 
+function createAnimationPreview(participants) {
+  return [...participants].reverse().map(participant => {
+    const solvedProblems = (participant.solvedProblems ?? []).map(problem => ({
+      ...problem,
+      obtainedScore: problem.obtainedScore + 17,
+    }));
+
+    return {
+      ...participant,
+      atcoderRank: Number.isFinite(participant.atcoderRank)
+        ? participant.atcoderRank + 100
+        : null,
+      totalPoints: solvedProblems.reduce(
+        (total, problem) => total + problem.obtainedScore,
+        0
+      ),
+      cupPoints: participant.cupPoints === 0
+        ? 2
+        : participant.cupPoints === 25
+          ? 24
+          : participant.cupPoints + 1,
+      solvedProblems,
+    };
+  });
+}
+
 function RoundDetailContent({
   stage,
   seasonSlug,
   roundNumber,
   initialCategoryId,
   selectedUsername,
+  animationDemo,
 }) {
   const categories = (stage.divisions ?? [])
     .map(division => ({
@@ -67,7 +96,18 @@ function RoundDetailContent({
       ? initialCategoryId
       : categories[0]?.id
   ));
+  const [showAnimationPreview, setShowAnimationPreview] = useState(animationDemo);
   const [currentTime, setCurrentTime] = useState(Date.now);
+  useEffect(() => {
+    if (!animationDemo) return undefined;
+
+    const timeoutId = window.setTimeout(
+      () => setShowAnimationPreview(false),
+      1800
+    );
+    return () => window.clearTimeout(timeoutId);
+  }, [animationDemo]);
+
   useEffect(() => {
     const startTime = Date.parse(stage.startDate);
     const endTime = Date.parse(stage.endDate);
@@ -90,6 +130,15 @@ function RoundDetailContent({
   const activeCategory = categories.find(
     category => category.id === selectedCategoryId
   ) ?? categories[0];
+  const selectedDivision = activeCategory
+    ? stage.divisions.find(division => division.id === activeCategory.id)
+    : null;
+  const actualParticipants = selectedDivision?.participants ?? EMPTY_PARTICIPANTS;
+  const tableParticipants = useMemo(() => (
+    showAnimationPreview
+      ? createAnimationPreview(actualParticipants)
+      : actualParticipants
+  ), [actualParticipants, showAnimationPreview]);
 
   if (!activeCategory) {
     return (
@@ -101,9 +150,6 @@ function RoundDetailContent({
     );
   }
 
-  const selectedDivision = stage.divisions.find(
-    division => division.id === activeCategory.id
-  );
   const problems = getStageProblems(stage);
   const startTime = Date.parse(stage.startDate);
   const endTime = Date.parse(stage.endDate);
@@ -123,7 +169,13 @@ function RoundDetailContent({
         <p className="page-subtitle">
           Puntajes de la ronda, resultados oficiales y problemas resueltos mediante upsolving.
         </p>
-        <LiveUpdateStatus />
+        {showAnimationPreview ? (
+          <p className="round-detail-animation-preview" role="status">
+            Vista previa de animación
+          </p>
+        ) : (
+          <LiveUpdateStatus />
+        )}
         {stage.url && (
           <a href={stage.url} target="_blank" rel="noopener noreferrer">
             Ver contest en AtCoder ↗
@@ -172,7 +224,7 @@ function RoundDetailContent({
         onSelect={setSelectedCategoryId}
       />
       <RoundDetailTable
-        participants={selectedDivision.participants ?? []}
+        participants={tableParticipants}
         problems={problems}
         seasonSlug={seasonSlug}
         contestUrl={stage.url}
@@ -285,14 +337,16 @@ export default function RoundDetail() {
 
   const initialCategoryId = searchParams.get('category');
   const selectedUsername = searchParams.get('username');
+  const animationDemo = searchParams.get('animationDemo') === 'true';
   return (
     <RoundDetailContent
-      key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}`}
+      key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}-${animationDemo}`}
       stage={stage}
       seasonSlug={seasonSlug}
       roundNumber={parsedRoundNumber}
       initialCategoryId={initialCategoryId}
       selectedUsername={selectedUsername}
+      animationDemo={animationDemo}
     />
   );
 }
