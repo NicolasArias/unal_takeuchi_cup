@@ -619,6 +619,72 @@ class GenerateStandingsTests(unittest.TestCase):
                 ["Season_2026_II_winter.json"],
             )
 
+    def test_unchanged_outputs_are_not_rewritten_for_generated_at_changes(self):
+        summary = [{"username": "Alice", "totalPoints": 25}]
+        detailed = {
+            "generatedAt": "2026-12-01T00:00:00+00:00",
+            "upsolvingCutoff": None,
+            "stages": [],
+        }
+
+        with tempfile.TemporaryDirectory() as output_dir:
+            summary_path, detailed_path = write_standings_outputs(
+                summary,
+                detailed,
+                "2026_II",
+                "winter",
+                project_root=Path(output_dir),
+            )
+            index_path = summary_path.parent / "index.json"
+            output_paths = (summary_path, detailed_path, index_path)
+            fixed_mtime_ns = 1_600_000_000_000_000_000
+            for index, path in enumerate(output_paths):
+                mtime_ns = fixed_mtime_ns + index
+                os.utime(path, ns=(mtime_ns, mtime_ns))
+            original_mtimes = {
+                path: path.stat().st_mtime_ns for path in output_paths
+            }
+            updated_detailed = {
+                **detailed,
+                "generatedAt": "2026-12-01T00:05:00+00:00",
+            }
+
+            write_standings_outputs(
+                summary,
+                updated_detailed,
+                "2026_II",
+                "winter",
+                project_root=Path(output_dir),
+            )
+
+            self.assertEqual(
+                {path: path.stat().st_mtime_ns for path in output_paths},
+                original_mtimes,
+            )
+            self.assertEqual(
+                json.loads(detailed_path.read_text(encoding="utf-8"))["generatedAt"],
+                detailed["generatedAt"],
+            )
+
+            changed_detailed = {
+                **updated_detailed,
+                "stages": [{"id": "abc999"}],
+            }
+            write_standings_outputs(
+                summary,
+                changed_detailed,
+                "2026_II",
+                "winter",
+                project_root=Path(output_dir),
+            )
+
+            written_detailed = json.loads(detailed_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                written_detailed["generatedAt"],
+                updated_detailed["generatedAt"],
+            )
+            self.assertEqual(written_detailed["stages"], changed_detailed["stages"])
+
 
 if __name__ == "__main__":
     unittest.main()

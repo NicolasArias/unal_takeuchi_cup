@@ -610,6 +610,44 @@ def build_standings(
     )
 
 
+def _write_json_if_changed(
+    output_path: Path,
+    content: Any,
+    ignored_keys: frozenset[str] = frozenset(),
+) -> bool:
+    if output_path.is_file():
+        try:
+            with output_path.open(encoding="utf-8") as existing_file:
+                existing_content = json.load(existing_file)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            existing_content = None
+        else:
+            comparable_existing = existing_content
+            comparable_content = content
+            if (
+                ignored_keys
+                and isinstance(existing_content, dict)
+                and isinstance(content, dict)
+            ):
+                comparable_existing = {
+                    key: value
+                    for key, value in existing_content.items()
+                    if key not in ignored_keys
+                }
+                comparable_content = {
+                    key: value
+                    for key, value in content.items()
+                    if key not in ignored_keys
+                }
+            if comparable_existing == comparable_content:
+                return False
+
+    with output_path.open("w", encoding="utf-8") as output_file:
+        json.dump(content, output_file, ensure_ascii=False, indent=2)
+        output_file.write("\n")
+    return True
+
+
 def write_standings_outputs(
     summary: list[dict[str, Any]],
     detailed: dict[str, Any],
@@ -633,15 +671,16 @@ def write_standings_outputs(
         (summary_path, summary),
         (detailed_path, detailed),
     ):
-        with output_path.open("w", encoding="utf-8") as output_file:
-            json.dump(content, output_file, ensure_ascii=False, indent=2)
-            output_file.write("\n")
+        ignored_keys = (
+            frozenset({"generatedAt"})
+            if output_path == detailed_path
+            else frozenset()
+        )
+        _write_json_if_changed(output_path, content, ignored_keys)
 
     season_files = sorted(path.name for path in summary_dir.glob("Season_*.json"))
     index_path = summary_dir / "index.json"
-    with index_path.open("w", encoding="utf-8") as index_file:
-        json.dump(season_files, index_file, ensure_ascii=False, indent=2)
-        index_file.write("\n")
+    _write_json_if_changed(index_path, season_files)
 
     return summary_path, detailed_path
 
