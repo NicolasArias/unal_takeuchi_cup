@@ -245,11 +245,22 @@
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "ivant",
     "division": 2,
     "totalPoints": 14,
     "stages": [
       14
+    ],
+    "fullName": "Nelson Ivan Castellanos Betancourt",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Dutano",
+    "division": 2,
+    "totalPoints": 12,
+    "stages": [
+      12
     ],
     "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
@@ -258,9 +269,9 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 12,
+    "totalPoints": 10,
     "stages": [
-      12
+      10
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -269,9 +280,9 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 10,
+    "totalPoints": 9,
     "stages": [
-      10
+      9
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -283,22 +294,11 @@
   {
     "username": "AndresRami",
     "division": 2,
-    "totalPoints": 9,
-    "stages": [
-      9
-    ],
-    "fullName": "Andrés Felipe Ramírez Fajardo",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "ivant",
-    "division": 2,
     "totalPoints": 8,
     "stages": [
       8
     ],
-    "fullName": "Nelson Ivan Castellanos Betancourt",
+    "fullName": "Andrés Felipe Ramírez Fajardo",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
