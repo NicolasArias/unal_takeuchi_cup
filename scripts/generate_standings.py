@@ -541,15 +541,19 @@ def build_standings(
         if all(contest.end is not None for contest in contests)
         else None
     )
-    summary = [
-        {
+    summary = []
+    for participant in participants:
+        summary_row = {
             "username": participant["handle"],
             "division": participant["division"],
             "totalPoints": 0,
             "stages": [],
         }
-        for participant in participants
-    ]
+        if participant.get("fullName") is not None:
+            summary_row["fullName"] = participant["fullName"]
+        if participant.get("Institution") is not None:
+            summary_row["Institution"] = participant["Institution"]
+        summary.append(summary_row)
     summary_by_handle = {
         participant["username"].casefold(): participant for participant in summary
     }

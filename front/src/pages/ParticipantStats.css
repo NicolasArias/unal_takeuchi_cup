@@ -273,6 +273,18 @@
   vertical-align: bottom;
 }
 
+.participant-stats-institution {
+  margin: 0 0 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.participant-stats-full-name {
+  margin: 0 0 0.25rem;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
 @media (max-width: 760px) {
   .participant-stats-summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));

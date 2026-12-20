@@ -122,6 +122,12 @@ export default function DetailedParticipantStats({
           </p>
         </div>
         <h1 className="page-title">{username}</h1>
+        {stats.profile?.fullName && (
+          <p className="participant-stats-full-name">{stats.profile.fullName}</p>
+        )}
+        {stats.profile?.Institution && (
+          <p className="participant-stats-institution">{stats.profile.Institution}</p>
+        )}
         <a
           className="participant-stats-atcoder-link"
           href={`https://atcoder.jp/users/${encodeURIComponent(username)}`}

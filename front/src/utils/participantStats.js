@@ -206,6 +206,9 @@ export function getParticipantStats(detailedData, divisionId, username) {
       ? { rank: atcoderRank, stage }
       : bestResult;
   }, null);
+  const profile = stageRows
+    .map(({ division }) => getParticipant(division?.participants, username))
+    .find(participant => participant?.fullName || participant?.Institution);
   return {
     currentRank: rankIndex + 1,
     totalParticipants: ranking.length,
@@ -219,6 +222,7 @@ export function getParticipantStats(detailedData, divisionId, username) {
     solvedCount: solves.length,
     upsolvedCount: solves.filter(problem => problem.upsolved).length,
     solves,
+    profile,
   };
 }
 
