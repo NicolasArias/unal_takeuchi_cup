@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DivisionTabs from '../components/DivisionTabs';
+import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 function formatNumber(value) {
@@ -81,6 +82,7 @@ export default function BasicParticipantStats({
         >
           Ver perfil de AtCoder ↗
         </a>
+        <LiveUpdateStatus />
       </header>
 
       {tabs.length > 1 && (

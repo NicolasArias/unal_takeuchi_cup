@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import useSeasonStandings from '../hooks/useSeasonStandings';
 import useDetailedSeason from '../hooks/useDetailedSeason';
 import DivisionTabs from '../components/DivisionTabs';
+import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import StandingsTable from '../components/StandingsTable';
 import TournamentCountdown from '../components/TournamentCountdown';
 import useTournamentCountdown from '../hooks/useTournamentCountdown';
@@ -47,6 +48,7 @@ export default function Standings() {
         <div>
           <h1 className="page-title animate-flicker" style={{ margin: 0, textAlign: 'left' }}>Clasificación Global</h1>
           <p className="page-subtitle" style={{ margin: 0, marginTop: '0.5rem', textAlign: 'left' }}>Tabla de posiciones actual en todas las etapas de AtCoder.</p>
+          <LiveUpdateStatus />
         </div>
         <select
           value={activeSeason ?? ''}

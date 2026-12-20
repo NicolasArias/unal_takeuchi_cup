@@ -2,6 +2,7 @@ import './RoundDetail.css';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import DivisionTabs from '../components/DivisionTabs';
+import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import RoundDetailTable from '../components/RoundDetailTable';
 import { CountdownUnits } from '../components/TournamentCountdown';
 import useDetailedSeason from '../hooks/useDetailedSeason';
@@ -39,15 +40,6 @@ function getDivisionTabOrder(id) {
     : Number.MAX_SAFE_INTEGER;
 }
 
-function formatGeneratedAt(generatedAt) {
-  if (!generatedAt || !Number.isFinite(Date.parse(generatedAt))) return null;
-
-  return new Intl.DateTimeFormat('es-CO', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(generatedAt));
-}
-
 function getContestTitle(stage) {
   const match = stage.id?.match(/^abc(\d+)$/i);
   return match ? `ABC ${match[1]}` : stage.name;
@@ -59,7 +51,6 @@ function RoundDetailContent({
   roundNumber,
   initialCategoryId,
   selectedUsername,
-  generatedAt,
 }) {
   const categories = (stage.divisions ?? [])
     .map(division => ({
@@ -118,7 +109,6 @@ function RoundDetailContent({
   const endTime = Date.parse(stage.endDate);
   const hasStarted = Number.isFinite(startTime) && currentTime >= startTime;
   const hasEnded = Number.isFinite(endTime) && currentTime >= endTime;
-  const generatedAtLabel = formatGeneratedAt(generatedAt);
 
   return (
     <section className="round-detail-page">
@@ -133,11 +123,7 @@ function RoundDetailContent({
         <p className="page-subtitle">
           Puntajes de la ronda, resultados oficiales y problemas resueltos mediante upsolving.
         </p>
-        {generatedAtLabel && (
-          <p className="round-detail-generated-at">
-            Última actualización de datos: {generatedAtLabel}
-          </p>
-        )}
+        <LiveUpdateStatus />
         {stage.url && (
           <a href={stage.url} target="_blank" rel="noopener noreferrer">
             Ver contest en AtCoder ↗
@@ -307,7 +293,6 @@ export default function RoundDetail() {
       roundNumber={parsedRoundNumber}
       initialCategoryId={initialCategoryId}
       selectedUsername={selectedUsername}
-      generatedAt={detailedData.generatedAt}
     />
   );
 }

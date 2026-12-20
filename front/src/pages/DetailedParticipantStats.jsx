@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
 import DivisionTabs from '../components/DivisionTabs';
+import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import ParticipantPointsChart from '../components/ParticipantPointsChart';
 import {
   getPendingUpsolveCount,
@@ -136,6 +137,7 @@ export default function DetailedParticipantStats({
         >
           Ver perfil de AtCoder ↗
         </a>
+        <LiveUpdateStatus />
       </header>
 
       {tabs.length > 1 && (
