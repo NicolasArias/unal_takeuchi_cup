@@ -234,11 +234,22 @@
     "woman": false
   },
   {
-    "username": "tklmkn",
+    "username": "crisleoc",
     "division": 2,
     "totalPoints": 17,
     "stages": [
       17
+    ],
+    "fullName": "Cristian Leonardo Castañeda Olarte",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "tklmkn",
+    "division": 2,
+    "totalPoints": 14,
+    "stages": [
+      14
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -247,9 +258,9 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 14,
+    "totalPoints": 12,
     "stages": [
-      14
+      12
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
@@ -258,9 +269,9 @@
   {
     "username": "ivant",
     "division": 2,
-    "totalPoints": 12,
+    "totalPoints": 10,
     "stages": [
-      12
+      10
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
@@ -269,9 +280,9 @@
   {
     "username": "Dutano",
     "division": 2,
-    "totalPoints": 10,
+    "totalPoints": 9,
     "stages": [
-      10
+      9
     ],
     "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
@@ -280,22 +291,11 @@
   {
     "username": "javvargasme",
     "division": 2,
-    "totalPoints": 9,
-    "stages": [
-      9
-    ],
-    "fullName": "Javier Miguel Vargas Mendez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "crisleoc",
-    "division": 2,
     "totalPoints": 8,
     "stages": [
       8
     ],
-    "fullName": "Cristian Leonardo Castañeda Olarte",
+    "fullName": "Javier Miguel Vargas Mendez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -314,18 +314,15 @@
     ]
   },
   {
-    "username": "julropi25",
+    "username": "Asternold",
     "division": 2,
     "totalPoints": 6,
     "stages": [
       6
     ],
-    "fullName": "Juliana Rodríguez Pizano",
+    "fullName": "Andrés Stevent Tellez Guzmán",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      20
-    ]
+    "woman": false
   },
   {
     "username": "AndresRami",
@@ -339,15 +336,18 @@
     "woman": false
   },
   {
-    "username": "Asternold",
+    "username": "julropi25",
     "division": 2,
     "totalPoints": 4,
     "stages": [
       4
     ],
-    "fullName": "Andrés Stevent Tellez Guzmán",
+    "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
+    "woman": true,
+    "woman_stages": [
+      20
+    ]
   },
   {
     "username": "medina100k",
