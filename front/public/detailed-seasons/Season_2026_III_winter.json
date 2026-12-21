@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-21T14:20:15.304087+00:00",
+  "generatedAt": "2026-12-21T15:16:15.916275+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -691,7 +691,7 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 6105,
-              "totalPoints": 150,
+              "totalPoints": 250,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -720,6 +720,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T21:39:23+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599153"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-21T15:16:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81610475"
                 }
               ]
             },
