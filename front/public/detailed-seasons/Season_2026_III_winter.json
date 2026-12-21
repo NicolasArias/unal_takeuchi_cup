@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-21T00:12:16.705934+00:00",
+  "generatedAt": "2026-12-21T01:24:15.550559+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -158,7 +158,7 @@
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
               "atcoderRank": 319,
-              "totalPoints": 1450,
+              "totalPoints": 1606,
               "cupPoints": 20,
               "solvedProblems": [
                 {
@@ -205,6 +205,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T12:48:23+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81588195"
+                },
+                {
+                  "problemId": "abc489_g",
+                  "name": "LCA Hash",
+                  "officialScore": 625,
+                  "obtainedScore": 156,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-21T01:23:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81600071"
                 }
               ]
             },
