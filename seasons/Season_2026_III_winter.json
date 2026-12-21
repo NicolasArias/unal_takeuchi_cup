@@ -121,6 +121,20 @@
     "woman": false
   },
   {
+    "username": "MarDeHielo",
+    "division": 1,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Mariana Ramírez Velásquez",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      25
+    ]
+  },
+  {
     "username": "Mersault09",
     "division": 1,
     "totalPoints": 4,
@@ -185,20 +199,6 @@
     "fullName": "Jaider Bautista Rodríguez",
     "Institution": "Universidad de la Amazonia",
     "woman": false
-  },
-  {
-    "username": "MarDeHielo",
-    "division": 1,
-    "totalPoints": 0,
-    "stages": [
-      0
-    ],
-    "fullName": "Mariana Ramírez Velásquez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      0
-    ]
   },
   {
     "username": "sebasp_01",
