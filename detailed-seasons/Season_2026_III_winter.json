@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-21T15:16:15.916275+00:00",
+  "generatedAt": "2026-12-21T18:24:34.945324+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -571,7 +571,7 @@
               "fullName": "Alejandro Rojas",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4060,
-              "totalPoints": 375,
+              "totalPoints": 475,
               "cupPoints": 6,
               "solvedProblems": [
                 {
@@ -600,6 +600,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T16:35:34+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81598150"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-21T18:21:27+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81611479"
                 }
               ]
             },
