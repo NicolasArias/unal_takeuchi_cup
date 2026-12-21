@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-20T22:00:30.725775+00:00",
+  "generatedAt": "2026-12-21T00:12:16.705934+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -778,7 +778,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2578,
-              "totalPoints": 1244,
+              "totalPoints": 1400,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -834,6 +834,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T21:23:21+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599108"
+                },
+                {
+                  "problemId": "abc489_g",
+                  "name": "LCA Hash",
+                  "officialScore": 625,
+                  "obtainedScore": 156,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-21T00:10:06+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599624"
                 }
               ]
             },
@@ -1636,7 +1645,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2578,
-              "totalPoints": 1244,
+              "totalPoints": 1400,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -1692,6 +1701,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T21:23:21+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599108"
+                },
+                {
+                  "problemId": "abc489_g",
+                  "name": "LCA Hash",
+                  "officialScore": 625,
+                  "obtainedScore": 156,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-21T00:10:06+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599624"
                 }
               ]
             },
