@@ -343,6 +343,13 @@
             "woman": false,
             "fullName": "Angel Daniel Merchan Villamizar",
             "Institution": "Universidad de Cartagena"
+        },
+        {
+            "handle": "Sekofen",
+            "division": 1,
+            "woman": false,
+            "fullName": "Felipe Sánchez",
+            "Institution": "Universidad Tecnológica de Pereira"
         }
     ]
 }
