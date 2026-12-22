@@ -212,6 +212,17 @@
     "woman": false
   },
   {
+    "username": "Sekofen",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [
+      0
+    ],
+    "fullName": "Felipe Sánchez",
+    "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
     "username": "Minlu",
     "division": 2,
     "totalPoints": 25,
