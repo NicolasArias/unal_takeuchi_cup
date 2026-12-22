@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-22T04:40:16.542329+00:00",
+  "generatedAt": "2026-12-22T05:28:15.951772+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -760,6 +760,25 @@
               ]
             },
             {
+              "username": "Sekofen",
+              "fullName": "Felipe Sánchez",
+              "Institution": "Universidad Tecnológica de Pereira",
+              "atcoderRank": null,
+              "totalPoints": 100,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-22T05:28:14+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81615467"
+                }
+              ]
+            },
+            {
               "username": "MarDeHielo",
               "fullName": "Mariana Ramírez Velásquez",
               "Institution": "Universidad Nacional de Colombia",
@@ -793,7 +812,7 @@
               "Institution": "Universidad Francisco de Paula Santander",
               "atcoderRank": 6105,
               "totalPoints": 0,
-              "cupPoints": 4,
+              "cupPoints": 2,
               "solvedProblems": []
             },
             {
@@ -827,15 +846,6 @@
               "username": "sebasp_01",
               "fullName": "Sebastián Peñaranda Nieto",
               "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
-              "username": "Sekofen",
-              "fullName": "Felipe Sánchez",
-              "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,

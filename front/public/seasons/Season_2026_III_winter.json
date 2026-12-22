@@ -135,17 +135,6 @@
     ]
   },
   {
-    "username": "Mersault09",
-    "division": 1,
-    "totalPoints": 4,
-    "stages": [
-      4
-    ],
-    "fullName": "Omar David Jaimes Molina",
-    "Institution": "Universidad Francisco de Paula Santander",
-    "woman": false
-  },
-  {
     "username": "rafaelendo",
     "division": 1,
     "totalPoints": 4,
@@ -165,6 +154,28 @@
     ],
     "fullName": "Daniel Santiago Lopez Daza",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Sekofen",
+    "division": 1,
+    "totalPoints": 4,
+    "stages": [
+      4
+    ],
+    "fullName": "Felipe Sánchez",
+    "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "Mersault09",
+    "division": 1,
+    "totalPoints": 2,
+    "stages": [
+      2
+    ],
+    "fullName": "Omar David Jaimes Molina",
+    "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
@@ -209,17 +220,6 @@
     ],
     "fullName": "Sebastián Peñaranda Nieto",
     "Institution": "Universidad Francisco de Paula Santander",
-    "woman": false
-  },
-  {
-    "username": "Sekofen",
-    "division": 1,
-    "totalPoints": 0,
-    "stages": [
-      0
-    ],
-    "fullName": "Felipe Sánchez",
-    "Institution": "Universidad Tecnológica de Pereira",
     "woman": false
   },
   {
