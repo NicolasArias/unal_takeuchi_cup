@@ -1,0 +1,42 @@
+.standings-podium-1 {
+  --standings-podium-color: #ffd166;
+  --standings-podium-fill: rgba(255, 209, 102, 0.035);
+  --standings-podium-glow: rgba(255, 209, 102, 0.1);
+}
+
+.standings-podium-2 {
+  --standings-podium-color: #c7d2de;
+  --standings-podium-fill: rgba(199, 210, 222, 0.03);
+  --standings-podium-glow: rgba(199, 210, 222, 0.09);
+}
+
+.standings-podium-3 {
+  --standings-podium-color: #ff9f68;
+  --standings-podium-fill: rgba(255, 159, 104, 0.03);
+  --standings-podium-glow: rgba(255, 159, 104, 0.09);
+}
+
+.standings-table .standings-podium-1 td,
+.standings-table .standings-podium-2 td,
+.standings-table .standings-podium-3 td {
+  background: var(--standings-podium-fill);
+}
+
+.standings-table .standings-podium-1 td:first-child,
+.standings-table .standings-podium-2 td:first-child,
+.standings-table .standings-podium-3 td:first-child {
+  border-left: 3px solid var(--standings-podium-color);
+  box-shadow: inset 4px 0 8px var(--standings-podium-glow);
+}
+
+.standings-mobile-card.standings-podium-1,
+.standings-mobile-card.standings-podium-2,
+.standings-mobile-card.standings-podium-3 {
+  border-left-color: var(--standings-podium-color);
+  background: linear-gradient(
+    145deg,
+    var(--standings-podium-fill),
+    rgba(5, 5, 8, 0.98) 62%
+  );
+  box-shadow: inset 4px 0 8px var(--standings-podium-glow);
+}

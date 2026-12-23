@@ -232,6 +232,7 @@ function RoundDetailContent({
         onSelect={setSelectedCategoryId}
       />
       <RoundDetailTable
+        key={activeCategory.id}
         participants={tableParticipants}
         problems={problems}
         seasonSlug={seasonSlug}

@@ -1,21 +1,14 @@
+import './StandingsPodium.css';
 import './StandingsTable.css';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
+import StandingsMobileCards from './StandingsMobileCards';
 import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
-
-function getStageCupPoints(row, stageIndex, detailedStages, divisionId) {
-  const summaryScore = row.stages?.[stageIndex];
-  if (summaryScore !== undefined) return summaryScore;
-
-  const detailedParticipant = detailedStages?.[stageIndex]?.divisions
-    ?.find(division => division.id === divisionId)
-    ?.participants?.find(participant => (
-      participant.username.toLowerCase() === row.username.toLowerCase()
-    ));
-
-  return detailedParticipant?.cupPoints ?? 0;
-}
+import {
+  getRoundDetailPath,
+  getStageCupPoints,
+} from '../utils/standingsRounds';
 
 export default function StandingsTable({
   rows,
@@ -49,17 +42,13 @@ export default function StandingsTable({
     });
   }, [rowUsernames, selectedUsername]);
 
-  const getRoundLink = (stageIndex, username) => {
-    const stage = detailedStages?.[stageIndex];
-    if (!seasonSlug || !divisionId || !stage?.divisions?.some(item => item.id === divisionId)) {
-      return null;
-    }
-
-    const query = `category=${encodeURIComponent(divisionId)}${
-      username ? `&username=${encodeURIComponent(username)}` : ''
-    }`;
-    return `/${encodeURIComponent(seasonSlug)}/rounds/${stageIndex + 1}?${query}`;
-  };
+  const getRoundLink = (stageIndex, username) => getRoundDetailPath(
+    stageIndex,
+    username,
+    detailedStages,
+    seasonSlug,
+    divisionId
+  );
   const nextRoundLink = showStages
     && !isRoundInProgress
     && nextRoundIndex >= stageCount
@@ -67,8 +56,8 @@ export default function StandingsTable({
     : null;
 
   return (
-    <div className={`table-container${animateTable ? ' animate-fade-up delay-300' : ''}`}>
-      <table className="standings-table">
+    <div className={`table-container${animateTable ? ' animate-fade-up delay-300' : ''}${showStages ? ' standings-table-container' : ''}`}>
+      <table className={`standings-table${showStages ? ' standings-desktop-table' : ''}`}>
         <thead>
           <tr>
             <th className="rank-column">#</th>
@@ -123,6 +112,7 @@ export default function StandingsTable({
             );
             const rowClassName = [
               animateRows ? 'animate-fade-up' : '',
+              index < 3 ? `standings-podium-${index + 1}` : '',
               isSelected ? 'standings-selected-row' : '',
             ].filter(Boolean).join(' ');
 
@@ -210,6 +200,17 @@ export default function StandingsTable({
           })}
         </tbody>
       </table>
+      {showStages && (
+        <StandingsMobileCards
+          key={`${seasonSlug}-${divisionId}`}
+          rows={rows}
+          seasonSlug={seasonSlug}
+          divisionId={divisionId}
+          selectedUsername={selectedUsername}
+          detailedStages={detailedStages}
+          activeRoundIndex={activeRoundIndex}
+        />
+      )}
     </div>
   );
 }

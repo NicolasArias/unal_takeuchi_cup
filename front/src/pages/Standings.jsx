@@ -83,7 +83,7 @@ export default function Standings() {
         <p role="status">Cargando resultados...</p>
       ) : seasonData && seasonData.length > 0 ? (
         <>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.8rem' }}>
+          <div className="standings-swipe-hint" style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '0.8rem' }}>
             <span style={{ color: 'var(--neon-green)', fontSize: '0.9rem', letterSpacing: '1px', textShadow: '0 0 5px var(--neon-green)' }}>
               ➡️ Desliza a la derecha para ver más rondas
             </span>

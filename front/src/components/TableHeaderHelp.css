@@ -1,6 +1,7 @@
 .table-header-help {
   display: inline-flex;
   flex: 0 0 auto;
+  margin-left: 0.3rem;
   vertical-align: middle;
 }
 
