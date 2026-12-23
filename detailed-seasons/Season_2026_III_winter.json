@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T17:56:14.933035+00:00",
+  "generatedAt": "2026-12-23T18:35:26.340280+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -740,7 +740,7 @@
               "username": "EliudGarcia2004",
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
-              "atcoderRank": 6105,
+              "atcoderRank": null,
               "totalPoints": 250,
               "cupPoints": 4,
               "solvedProblems": [
@@ -830,15 +830,6 @@
               ]
             },
             {
-              "username": "Mersault09",
-              "fullName": "Omar David Jaimes Molina",
-              "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": 6105,
-              "totalPoints": 0,
-              "cupPoints": 2,
-              "solvedProblems": []
-            },
-            {
               "username": "CASALA",
               "fullName": "Diego Felipe Cabrera Salamanca",
               "Institution": "Universidad Nacional de Colombia",
@@ -860,6 +851,15 @@
               "username": "Jaiderbr",
               "fullName": "Jaider Bautista Rodríguez",
               "Institution": "Universidad de la Amazonia",
+              "atcoderRank": null,
+              "totalPoints": 0,
+              "cupPoints": 0,
+              "solvedProblems": []
+            },
+            {
+              "username": "Mersault09",
+              "fullName": "Omar David Jaimes Molina",
+              "Institution": "Universidad Francisco de Paula Santander",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
@@ -1701,27 +1701,27 @@
               ]
             },
             {
+              "username": "Doritow",
+              "fullName": "David Santiago Arias",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": null,
+              "totalPoints": 0,
+              "cupPoints": 0,
+              "solvedProblems": []
+            },
+            {
               "username": "miau54321",
               "fullName": "Alejandro Alfonso Ruiz López",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 6105,
+              "atcoderRank": null,
               "totalPoints": 0,
-              "cupPoints": 1,
+              "cupPoints": 0,
               "solvedProblems": []
             },
             {
               "username": "nizuga",
               "fullName": "Nicolás Zuluaga Galindo",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6105,
-              "totalPoints": 0,
-              "cupPoints": 1,
-              "solvedProblems": []
-            },
-            {
-              "username": "Doritow",
-              "fullName": "David Santiago Arias",
-              "Institution": "Universidad de Cartagena",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
