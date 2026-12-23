@@ -452,6 +452,20 @@
     "woman": false
   },
   {
+    "username": "rcoon084",
+    "division": 2,
+    "totalPoints": 1,
+    "stages": [
+      1
+    ],
+    "fullName": "Laura Daniela Agudelo Cruz",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      14
+    ]
+  },
+  {
     "username": "Doritow",
     "division": 2,
     "totalPoints": 0,
@@ -483,19 +497,5 @@
     "fullName": "Nicolás Zuluaga Galindo",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
-  },
-  {
-    "username": "rcoon084",
-    "division": 2,
-    "totalPoints": 0,
-    "stages": [
-      0
-    ],
-    "fullName": "Laura Daniela Agudelo Cruz",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      0
-    ]
   }
 ]
