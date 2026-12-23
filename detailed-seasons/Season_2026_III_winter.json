@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T19:36:15.484627+00:00",
+  "generatedAt": "2026-12-23T19:52:15.820876+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -1705,7 +1705,7 @@
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
-              "totalPoints": 25,
+              "totalPoints": 75,
               "cupPoints": 1,
               "solvedProblems": [
                 {
@@ -1716,6 +1716,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-23T19:35:53+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638157"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T19:50:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638204"
                 }
               ]
             },
@@ -1912,7 +1921,7 @@
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
-              "totalPoints": 25,
+              "totalPoints": 75,
               "cupPoints": 14,
               "solvedProblems": [
                 {
@@ -1923,6 +1932,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-23T19:35:53+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638157"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T19:50:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638204"
                 }
               ]
             }
