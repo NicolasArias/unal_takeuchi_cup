@@ -1,3 +1,4 @@
+import './StandingsPodium.css';
 import './RoundDetailTable.css';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';

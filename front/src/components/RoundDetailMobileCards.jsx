@@ -95,6 +95,7 @@ export default function RoundDetailMobileCards({
             pinnedUsername
             && participant.username.toLowerCase() === pinnedUsername.toLowerCase()
           );
+          const podiumClass = index < 3 ? `standings-podium-${index + 1}` : '';
           const solvedCount = getSolvedProblemCount(participant, problems);
           const { officialPoints, upsolvingPoints } = getParticipantPointTotals(participant);
           const detailsId = `round-detail-mobile-details-${index}`;
@@ -102,7 +103,7 @@ export default function RoundDetailMobileCards({
 
           return (
             <li key={participant.username}>
-              <article className={`round-detail-mobile-card${isSelected ? ' is-selected' : ''}`}>
+              <article className={`round-detail-mobile-card${podiumClass ? ` ${podiumClass}` : ''}${isSelected ? ' is-selected' : ''}`}>
                 <div className="round-detail-mobile-summary">
                   <button
                     ref={isSelected ? selectedSummaryRef : null}

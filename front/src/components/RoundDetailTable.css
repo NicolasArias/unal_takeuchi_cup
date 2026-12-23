@@ -196,6 +196,18 @@
     box-shadow: 0 0 12px rgba(160, 32, 240, 0.15);
   }
 
+  .round-detail-mobile-card.standings-podium-1,
+  .round-detail-mobile-card.standings-podium-2,
+  .round-detail-mobile-card.standings-podium-3 {
+    border-left-color: var(--standings-podium-color);
+    background: linear-gradient(
+      145deg,
+      var(--standings-podium-fill),
+      rgba(5, 5, 8, 0.98) 62%
+    );
+    box-shadow: inset 4px 0 8px var(--standings-podium-glow);
+  }
+
   .round-detail-mobile-card.is-selected {
     border-color: var(--neon-green);
     box-shadow: 0 0 14px rgba(57, 255, 20, 0.2);
