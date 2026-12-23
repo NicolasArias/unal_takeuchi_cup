@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T18:35:26.340280+00:00",
+  "generatedAt": "2026-12-23T19:36:15.484627+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -1701,6 +1701,25 @@
               ]
             },
             {
+              "username": "rcoon084",
+              "fullName": "Laura Daniela Agudelo Cruz",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": null,
+              "totalPoints": 25,
+              "cupPoints": 1,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T19:35:53+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638157"
+                }
+              ]
+            },
+            {
               "username": "Doritow",
               "fullName": "David Santiago Arias",
               "Institution": "Universidad de Cartagena",
@@ -1721,15 +1740,6 @@
             {
               "username": "nizuga",
               "fullName": "Nicolás Zuluaga Galindo",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
-              "username": "rcoon084",
-              "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
@@ -1902,9 +1912,19 @@
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
+              "totalPoints": 25,
+              "cupPoints": 14,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T19:35:53+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81638157"
+                }
+              ]
             }
           ]
         }
