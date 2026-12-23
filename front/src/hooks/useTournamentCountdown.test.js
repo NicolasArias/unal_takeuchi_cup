@@ -4,6 +4,7 @@ import { getScheduleStatus } from './useTournamentCountdown.js';
 
 const season = {
   seasonSlug: 'Season_Test',
+  tournamentEndDate: '2027-02-14T23:59:00-05:00',
   stages: [],
 };
 
@@ -58,6 +59,16 @@ test('registration closes when the tournament end time is reached', () => {
   const status = getScheduleStatus(
     season,
     Date.parse('2027-02-15T00:00:00-05:00'),
+  );
+
+  assert.equal(status.phase, 'ended');
+  assert.equal(status.registrationOpen, false);
+});
+
+test('registration uses the configured season end date', () => {
+  const status = getScheduleStatus(
+    { ...season, tournamentEndDate: '2027-01-01T00:00:00Z' },
+    Date.parse('2027-01-01T00:00:00Z'),
   );
 
   assert.equal(status.phase, 'ended');

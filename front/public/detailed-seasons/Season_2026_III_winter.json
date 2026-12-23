@@ -30,7 +30,8 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T15:31:01.603879+00:00",
+  "generatedAt": "2026-12-23T17:13:00.558739+00:00",
+  "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "divisionEligibility": {

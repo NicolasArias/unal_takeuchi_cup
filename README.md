@@ -66,6 +66,7 @@ Each season is defined by a `data.json` file under `scripts/<stage>/`. This is t
 ```json
 {
   "contests": ["abc479", "abc480"],
+  "endDate": "2027-02-14T23:59:00-05:00",
   "points": [25, 20, 17, 14, 12],
   "participants": [
     {
@@ -77,10 +78,11 @@ Each season is defined by a `data.json` file under `scripts/<stage>/`. This is t
 ```
 
 - `contests`: AtCoder contest IDs to process, in stage order.
+- `endDate`: timezone-aware ISO 8601 date-time when the season ends and registration closes. Set it for active seasons; it may be omitted for archived seasons.
 - `points`: points awarded by position within each division.
 - `participants`: registered AtCoder handles and their division. Division `1` is advanced/intermediate and division `2` is beginner.
 
-The generator uses this source file to create the cup-points standings in `front/public/seasons/` and updates its `index.json`. It also creates a detailed file with the same name in `front/public/detailed-seasons/`. Participants who do not have contest activity receive `0` cup points for that stage.
+The generator uses this source file to create the cup-points standings in `front/public/seasons/` and updates its `index.json`. Summary files remain arrays of participant rows for compatibility. The detailed file with the same name in `front/public/detailed-seasons/` includes `tournamentEndDate`. Participants who do not have contest activity receive `0` cup points for that stage.
 
 ## Adding A New Season
 
@@ -126,7 +128,7 @@ front/public/seasons/Season_2026_II.json
 front/public/detailed-seasons/Season_2026_II.json
 ```
 
-The detailed file contains a generation timestamp, the `cupPointsByRank` award schedule, the season's `upsolvingBonus` percentage, the `upsolvingCutoff` when all contest dates are known, contest metadata, a per-stage problem catalogue (identifier, index, name, and official score), and independent division rankings. Each solved problem has an `upsolved` boolean indicating whether it was solved after the contest. Participant performance points are the sum of official problem scores and eligible upsolving bonuses; the `cupPoints` field is assigned by the participant's final position in each division. Each season's `data.json` configures the upsolving bonus percentage; the generator applies it to AtCoder scores and rounds to the nearest integer. Performance ties use official AtCoder rank when available; if both participants lack a rank, the earlier first-accepted submission time for the last problem they solved wins.
+The detailed file contains a generation timestamp, the season's `tournamentEndDate`, the `cupPointsByRank` award schedule, the season's `upsolvingBonus` percentage, the `upsolvingCutoff` when all contest dates are known, contest metadata, a per-stage problem catalogue (identifier, index, name, and official score), and independent division rankings. Each solved problem has an `upsolved` boolean indicating whether it was solved after the contest. Participant performance points are the sum of official problem scores and eligible upsolving bonuses; the `cupPoints` field is assigned by the participant's final position in each division. Each season's `data.json` configures the upsolving bonus percentage; the generator applies it to AtCoder scores and rounds to the nearest integer. Performance ties use official AtCoder rank when available; if both participants lack a rank, the earlier first-accepted submission time for the last problem they solved wins.
 
 The participant profile page at `/:season/participants/:participant` derives tournament statistics, score history, and estimated rank changes from detailed season data. For seasons with only summary standings, it shows the available overall rank and cup points by round instead.
 

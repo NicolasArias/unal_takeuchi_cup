@@ -129,8 +129,9 @@ class GenerateStandingsTests(unittest.TestCase):
     def test_season_configuration_and_detailed_output_include_bonus_rate(self):
         data = json.loads(self.data_path.read_text(encoding="utf-8"))
         data["upsolvingBonus"] = 25
+        data["endDate"] = "2027-02-14T23:59:00-05:00"
         self.data_path.write_text(json.dumps(data), encoding="utf-8")
-        _, _, _, _, upsolving_bonus = load_data(self.data_path)
+        _, _, _, _, upsolving_bonus, _ = load_data(self.data_path)
 
         _, detailed, _ = build_standings(
             self.data_path,
@@ -140,6 +141,18 @@ class GenerateStandingsTests(unittest.TestCase):
 
         self.assertEqual(upsolving_bonus, 25)
         self.assertEqual(detailed["upsolvingBonus"], 25)
+        self.assertEqual(
+            detailed["tournamentEndDate"],
+            "2027-02-14T23:59:00-05:00",
+        )
+
+    def test_end_date_must_include_a_timezone(self):
+        data = json.loads(self.data_path.read_text(encoding="utf-8"))
+        data["endDate"] = "2027-02-14T23:59:00"
+        self.data_path.write_text(json.dumps(data), encoding="utf-8")
+
+        with self.assertRaisesRegex(ValueError, "timezone-aware ISO 8601"):
+            load_data(self.data_path)
 
     def test_divisions_need_three_registrations_independently(self):
         data = json.loads(self.data_path.read_text(encoding="utf-8"))

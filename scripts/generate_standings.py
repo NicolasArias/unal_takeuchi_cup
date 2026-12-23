@@ -52,7 +52,14 @@ class AtCoderDataSource(Protocol):
 
 def load_data(
     data_path: Path,
-) -> tuple[list[str], list[int], list[dict[str, Any]], str | None, int]:
+) -> tuple[
+    list[str],
+    list[int],
+    list[dict[str, Any]],
+    str | None,
+    int,
+    str | None,
+]:
     with data_path.open(encoding="utf-8") as data_file:
         data = json.load(data_file)
 
@@ -64,6 +71,7 @@ def load_data(
     participants = data.get("participants")
     label = data.get("label")
     upsolving_bonus = data.get("upsolvingBonus")
+    tournament_end_date = data.get("endDate")
 
     if not isinstance(contests, list) or not all(
         isinstance(item, str) and item for item in contests
@@ -85,6 +93,23 @@ def load_data(
         raise ValueError("data.json must contain a participants list")
     if label is not None and not isinstance(label, str):
         raise ValueError("data.json label must be a string")
+    if tournament_end_date is not None:
+        if not isinstance(tournament_end_date, str) or not tournament_end_date.strip():
+            raise ValueError(
+                "data.json endDate must be a timezone-aware ISO 8601 date-time string"
+            )
+        try:
+            parsed_end_date = datetime.fromisoformat(
+                tournament_end_date.replace("Z", "+00:00")
+            )
+        except ValueError as error:
+            raise ValueError(
+                "data.json endDate must be a timezone-aware ISO 8601 date-time string"
+            ) from error
+        if parsed_end_date.utcoffset() is None:
+            raise ValueError(
+                "data.json endDate must be a timezone-aware ISO 8601 date-time string"
+            )
 
     seen_handles: set[str] = set()
     for participant in participants:
@@ -102,7 +127,14 @@ def load_data(
             raise ValueError(f"Duplicate participant handle: {handle}")
         seen_handles.add(normalized_handle)
 
-    return contests, points, participants, label, upsolving_bonus
+    return (
+        contests,
+        points,
+        participants,
+        label,
+        upsolving_bonus,
+        tournament_end_date,
+    )
 
 
 def find_latest_stage() -> str:
@@ -612,7 +644,14 @@ def build_standings(
     client: AtCoderDataSource | None = None,
     now: datetime | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], str | None]:
-    contest_ids, points, participant_data, label, upsolving_bonus = load_data(data_path)
+    (
+        contest_ids,
+        points,
+        participant_data,
+        label,
+        upsolving_bonus,
+        tournament_end_date,
+    ) = load_data(data_path)
     if now is None:
         now = datetime.now(timezone.utc)
     if now.tzinfo is None:
@@ -718,6 +757,7 @@ def build_standings(
         {
             "cupPointsByRank": points,
             "generatedAt": now.isoformat(),
+            "tournamentEndDate": tournament_end_date,
             "upsolvingBonus": upsolving_bonus,
             "upsolvingCutoff": (
                 upsolving_cutoff.isoformat() if upsolving_cutoff is not None else None

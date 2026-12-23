@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { TOURNAMENT_END } from '../config/tournament.js';
 
 const REFRESH_INTERVAL = 60_000;
 
@@ -47,12 +46,23 @@ async function fetchLatestSeason() {
   ) {
     throw new Error('El archivo detallado de la última temporada tiene un formato inválido.');
   }
+  const tournamentEndDate = detailedData.tournamentEndDate ?? null;
+  if (
+    typeof tournamentEndDate !== 'string'
+    || !Number.isFinite(Date.parse(tournamentEndDate))
+  ) {
+    throw new Error(
+      'El archivo detallado de la última temporada no incluye una fecha de finalización válida.'
+    );
+  }
 
-  return { seasonSlug, stages: detailedData.stages };
+  return { seasonSlug, stages: detailedData.stages, tournamentEndDate };
 }
 
 export function getScheduleStatus(season, now) {
-  const registrationOpen = now < TOURNAMENT_END.getTime();
+  const tournamentEndTime = Date.parse(season.tournamentEndDate ?? '');
+  const registrationOpen = Number.isFinite(tournamentEndTime)
+    && now < tournamentEndTime;
   const stages = season.stages
     .map((stage, index) => ({
       ...stage,
@@ -96,7 +106,6 @@ export function getScheduleStatus(season, now) {
     };
   }
 
-  const tournamentEndTime = TOURNAMENT_END.getTime();
   const unannouncedStage = stages.find(stage => stage.status === 'unannounced');
   if (unannouncedStage && now < tournamentEndTime) {
     return {
@@ -184,6 +193,7 @@ export default function useTournamentCountdown() {
   return {
     ...getScheduleStatus(season, currentTime),
     seasonSlug: season.seasonSlug,
+    tournamentEndDate: season.tournamentEndDate,
     error,
     isLoading: false,
   };
