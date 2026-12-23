@@ -3,6 +3,7 @@ import './StandingsTable.css';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
+import PinnedParticipantIcon from './PinnedParticipantIcon';
 import StandingsMobileCards from './StandingsMobileCards';
 import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 import {
@@ -18,6 +19,7 @@ export default function StandingsTable({
   seasonSlug,
   divisionId,
   selectedUsername,
+  pinnedUsername = null,
   detailedStages,
   activeRoundIndex = -1,
 }) {
@@ -110,6 +112,10 @@ export default function StandingsTable({
               selectedUsername
               && row.username.toLowerCase() === selectedUsername.toLowerCase()
             );
+            const isPinned = Boolean(
+              pinnedUsername
+              && row.username.toLowerCase() === pinnedUsername.toLowerCase()
+            );
             const rowClassName = [
               animateRows ? 'animate-fade-up' : '',
               index < 3 ? `standings-podium-${index + 1}` : '',
@@ -150,6 +156,7 @@ export default function StandingsTable({
                     >
                       ↗
                     </a>
+                    {isPinned && <PinnedParticipantIcon />}
                   </div>
                 </td>
                 <td className="score">{row.totalPoints}</td>
@@ -207,6 +214,7 @@ export default function StandingsTable({
           seasonSlug={seasonSlug}
           divisionId={divisionId}
           selectedUsername={selectedUsername}
+          pinnedUsername={pinnedUsername}
           detailedStages={detailedStages}
           activeRoundIndex={activeRoundIndex}
         />

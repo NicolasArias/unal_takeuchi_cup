@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
+import PinnedParticipantIcon from './PinnedParticipantIcon';
 import TableHeaderHelp from './TableHeaderHelp';
 import {
   getFeaturedRoundIndex,
@@ -14,6 +15,7 @@ export default function StandingsMobileCards({
   seasonSlug,
   divisionId,
   selectedUsername,
+  pinnedUsername = null,
   detailedStages,
   activeRoundIndex,
 }) {
@@ -75,6 +77,10 @@ export default function StandingsMobileCards({
             selectedUsername
             && row.username.toLowerCase() === selectedUsername.toLowerCase()
           );
+          const isPinned = Boolean(
+            pinnedUsername
+            && row.username.toLowerCase() === pinnedUsername.toLowerCase()
+          );
           const podiumClass = index < 3 ? `standings-podium-${index + 1}` : '';
           const featuredRoundLink = featuredRoundIndex >= 0
             ? getRoundDetailPath(
@@ -105,7 +111,10 @@ export default function StandingsMobileCards({
                     <ParticipantRankValue rank={index + 1}>
                       {index + 1}
                     </ParticipantRankValue>
-                    <strong>{row.username}</strong>
+                    <strong>
+                      {row.username}
+                      {isPinned && <PinnedParticipantIcon />}
+                    </strong>
                     <span className="standings-mobile-toggle" aria-hidden="true">
                       {isExpanded ? '−' : '+'}
                     </span>

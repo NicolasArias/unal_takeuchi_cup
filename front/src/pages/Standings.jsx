@@ -7,6 +7,8 @@ import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import StandingsTable from '../components/StandingsTable';
 import TournamentCountdown from '../components/TournamentCountdown';
 import useTournamentCountdown from '../hooks/useTournamentCountdown';
+import usePinnedParticipant from '../hooks/usePinnedParticipant';
+import { completeSelectionWithPin } from '../utils/pinnedParticipants';
 import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 export default function Standings() {
@@ -16,18 +18,48 @@ export default function Standings() {
   const { standingsData, seasons, isLoading, error } = useSeasonStandings();
   const [selectedSeason, setSelectedSeason] = useState(location.state?.season ?? null);
   const activeSeason = seasons.includes(selectedSeason) ? selectedSeason : seasons[0];
-  const seasonData = standingsData[activeSeason];
-  const [selectedCategoryId, setSelectedCategoryId] = useState(
-    searchParams.get('division')
-      ?? searchParams.get('category')
-      ?? location.state?.division
-      ?? null
-  );
-  const selectedUsername = searchParams.get('username');
-  const categories = getDivisionCategories(seasonData);
-  const activeCategory = categories.find(category => category.id === selectedCategoryId) ?? categories[0];
-  const visibleData = getDivisionRows(seasonData, activeCategory);
   const seasonSlug = activeSeason?.replaceAll(' ', '_');
+  const { pinnedParticipant, storageError: pinStorageError } = usePinnedParticipant(seasonSlug);
+  const hasUsernameQuery = searchParams.has('username');
+  const hasDivisionQuery = searchParams.has('division') || searchParams.has('category');
+  const hasSelectionQuery = hasUsernameQuery || hasDivisionQuery;
+  const hasExplicitSelection = hasSelectionQuery || Boolean(location.state?.division);
+  const [categorySelection, setCategorySelection] = useState({ season: null, id: null });
+  const tabCategoryId = categorySelection.season === activeSeason
+    ? categorySelection.id
+    : null;
+  const seasonData = standingsData[activeSeason];
+  const categories = getDivisionCategories(seasonData);
+  const pinDivisionAvailable = categories.some(
+    category => category.id === pinnedParticipant?.divisionId
+  ) || (categories.length === 0 && pinnedParticipant?.divisionId === 'overall');
+  const compatiblePin = pinDivisionAvailable ? pinnedParticipant : null;
+  const querySelection = completeSelectionWithPin(compatiblePin, {
+    username: searchParams.get('username'),
+    divisionId: searchParams.get('division')
+      ?? searchParams.get('category')
+      ?? location.state?.division,
+    hasUsernameQuery,
+    hasDivisionQuery: hasDivisionQuery || Boolean(location.state?.division),
+  });
+  const requestedCategoryId = tabCategoryId
+    ?? querySelection.divisionId
+    ?? location.state?.division
+    ?? (!hasExplicitSelection ? pinnedParticipant?.divisionId : null);
+  const selectedUsername = hasSelectionQuery
+    ? querySelection.username
+    : hasExplicitSelection
+      ? null
+      : pinnedParticipant?.username;
+  const activeCategory = categories.find(category => category.id === requestedCategoryId) ?? categories[0];
+  const activeCategoryId = activeCategory?.id
+    ?? (categories.length === 0 ? 'overall' : null);
+  const isPinnedDivisionActive = pinnedParticipant?.divisionId === activeCategoryId;
+  const isPinnedDivisionSelected = !hasExplicitSelection
+    && isPinnedDivisionActive;
+  const isCompletedPinDivisionSelected = querySelection.completedFromPin
+    && querySelection.divisionId === activeCategoryId;
+  const visibleData = getDivisionRows(seasonData, activeCategory);
   const { detailedData, error: detailedError } = useDetailedSeason(seasonSlug);
 
   return (
@@ -42,6 +74,7 @@ export default function Standings() {
           {location.state.notice}
         </p>
       )}
+      {pinStorageError && <p role="alert">{pinStorageError}</p>}
       {detailedError && (
         <p role="alert">
           No se pudieron cargar los detalles de las rondas: {detailedError}
@@ -91,8 +124,8 @@ export default function Standings() {
 
           <DivisionTabs
             categories={categories}
-            activeCategoryId={activeCategory?.id}
-            onSelect={setSelectedCategoryId}
+            activeCategoryId={activeCategoryId}
+            onSelect={id => setCategorySelection({ season: activeSeason, id })}
           />
 
           <StandingsTable
@@ -102,7 +135,13 @@ export default function Standings() {
             animateTable
             seasonSlug={seasonSlug}
             divisionId={activeCategory?.id}
-            selectedUsername={selectedUsername}
+            pinnedUsername={isPinnedDivisionActive ? pinnedParticipant?.username : null}
+            selectedUsername={(
+              (hasExplicitSelection && (
+                !querySelection.completedFromPin || isCompletedPinDivisionSelected
+              ))
+              || isPinnedDivisionSelected
+            ) ? selectedUsername : null}
             detailedStages={detailedData?.stages}
             activeRoundIndex={(
               tournamentStatus.phase === 'running'

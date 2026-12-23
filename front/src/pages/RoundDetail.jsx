@@ -6,6 +6,8 @@ import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import RoundDetailTable from '../components/RoundDetailTable';
 import { CountdownUnits } from '../components/TournamentCountdown';
 import useDetailedSeason from '../hooks/useDetailedSeason';
+import usePinnedParticipant from '../hooks/usePinnedParticipant';
+import { completeSelectionWithPin } from '../utils/pinnedParticipants';
 import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 
 const EMPTY_PARTICIPANTS = [];
@@ -81,6 +83,8 @@ function RoundDetailContent({
   roundNumber,
   initialCategoryId,
   selectedUsername,
+  pinnedDivisionId,
+  pinnedParticipant,
   animationDemo,
 }) {
   const categories = (stage.divisions ?? [])
@@ -132,6 +136,13 @@ function RoundDetailContent({
   const activeCategory = categories.find(
     category => category.id === selectedCategoryId
   ) ?? categories[0];
+  const activeSelectedUsername = pinnedDivisionId
+    && activeCategory?.id !== pinnedDivisionId
+    ? null
+    : selectedUsername;
+  const activePinnedUsername = activeCategory?.id === pinnedParticipant?.divisionId
+    ? pinnedParticipant.username
+    : null;
   const selectedDivision = activeCategory
     ? stage.divisions.find(division => division.id === activeCategory.id)
     : null;
@@ -238,7 +249,8 @@ function RoundDetailContent({
         seasonSlug={seasonSlug}
         contestUrl={stage.url}
         contestStartDate={stage.startDate}
-        selectedUsername={selectedUsername}
+        selectedUsername={activeSelectedUsername}
+        pinnedUsername={activePinnedUsername}
         isUpcoming={Number.isFinite(startTime) && !hasStarted}
       />
       {problems.length === 0 && hasStarted && (
@@ -253,6 +265,7 @@ function RoundDetailContent({
 export default function RoundDetail() {
   const { season: seasonSlug, roundNumber } = useParams();
   const [searchParams] = useSearchParams();
+  const { pinnedParticipant, storageError: pinStorageError } = usePinnedParticipant(seasonSlug);
   const { detailedData, isLoading, exists, error } = useDetailedSeason(seasonSlug);
   const standingsPath = '/standings';
   const parsedRoundNumber = Number(roundNumber);
@@ -332,19 +345,48 @@ export default function RoundDetail() {
     );
   }
 
-  const initialCategoryId = searchParams.get('category');
-  const selectedUsername = searchParams.get('username');
+  const hasUsernameQuery = searchParams.has('username');
+  const hasDivisionQuery = searchParams.has('category') || searchParams.has('division');
+  const hasSelectionQuery = hasUsernameQuery || hasDivisionQuery;
+  const pinnedDivisionAvailable = stage.divisions?.some(
+    division => division.id === pinnedParticipant?.divisionId
+  );
+  const compatiblePin = pinnedDivisionAvailable ? pinnedParticipant : null;
+  const querySelection = completeSelectionWithPin(compatiblePin, {
+    username: searchParams.get('username'),
+    divisionId: searchParams.get('category') ?? searchParams.get('division'),
+    hasUsernameQuery,
+    hasDivisionQuery,
+  });
+  const shouldUsePin = !hasSelectionQuery
+    && Boolean(pinnedParticipant)
+    && pinnedDivisionAvailable;
+  const initialCategoryId = querySelection.divisionId
+    ?? (shouldUsePin ? pinnedParticipant.divisionId : null);
+  const selectedUsername = hasSelectionQuery
+    ? querySelection.username
+    : shouldUsePin
+      ? pinnedParticipant.username
+      : null;
+  const selectedPinDivisionId = (
+    shouldUsePin || querySelection.completedFromPin
+  ) ? pinnedParticipant.divisionId : null;
   const animationDemo = searchParams.get('animationDemo') === 'true';
   return (
-    <RoundDetailContent
-      key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}-${animationDemo}`}
-      stage={stage}
-      upsolvingBonus={detailedData.upsolvingBonus}
-      seasonSlug={seasonSlug}
-      roundNumber={parsedRoundNumber}
-      initialCategoryId={initialCategoryId}
-      selectedUsername={selectedUsername}
-      animationDemo={animationDemo}
-    />
+    <>
+      {pinStorageError && <p role="alert">{pinStorageError}</p>}
+      <RoundDetailContent
+        key={`${seasonSlug}-${parsedRoundNumber}-${initialCategoryId ?? ''}-${animationDemo}`}
+        stage={stage}
+        upsolvingBonus={detailedData.upsolvingBonus}
+        seasonSlug={seasonSlug}
+        roundNumber={parsedRoundNumber}
+        initialCategoryId={initialCategoryId}
+        selectedUsername={selectedUsername}
+        pinnedDivisionId={selectedPinDivisionId}
+        pinnedParticipant={compatiblePin}
+        animationDemo={animationDemo}
+      />
+    </>
   );
 }

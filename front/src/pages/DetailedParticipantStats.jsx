@@ -3,9 +3,11 @@ import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
 import DivisionTabs from '../components/DivisionTabs';
 import LiveUpdateStatus from '../components/LiveUpdateStatus';
+import ParticipantPinButton from '../components/ParticipantPinButton';
 import ParticipantAchievement, { ParticipantRankValue } from '../components/ParticipantAchievement';
 import ParticipantPointsChart from '../components/ParticipantPointsChart';
 import ParticipantRoundResults from '../components/ParticipantRoundResults';
+import usePinnedParticipant from '../hooks/usePinnedParticipant';
 import {
   getPendingUpsolveCount,
   getParticipantDivisions,
@@ -79,7 +81,13 @@ export default function DetailedParticipantStats({
   }, []);
 
   const divisionIds = getParticipantDivisions(detailedData.stages, username);
-  const [selectedDivisionId, setSelectedDivisionId] = useState(divisionIds[0]);
+  const { pinnedParticipant } = usePinnedParticipant(seasonSlug);
+  const pinnedDivisionId = pinnedParticipant?.username.toLowerCase() === username.toLowerCase()
+    ? pinnedParticipant.divisionId
+    : null;
+  const [selectedDivisionId, setSelectedDivisionId] = useState(
+    divisionIds.includes(pinnedDivisionId) ? pinnedDivisionId : divisionIds[0]
+  );
   const activeDivisionId = divisionIds.includes(selectedDivisionId)
     ? selectedDivisionId
     : divisionIds[0];
@@ -133,7 +141,15 @@ export default function DetailedParticipantStats({
             {seasonSlug.replaceAll('_', ' ')}
           </p>
         </div>
-        <h1 className="page-title">{username}</h1>
+        <div className="participant-stats-name-row">
+          <h1 className="page-title">{username}</h1>
+          <ParticipantPinButton
+            seasonSlug={seasonSlug}
+            username={username}
+            divisionId={activeDivisionId}
+            divisionLabel={getDivisionLabel(activeDivisionId)}
+          />
+        </div>
         {stats.profile?.fullName && (
           <p className="participant-stats-full-name">{stats.profile.fullName}</p>
         )}

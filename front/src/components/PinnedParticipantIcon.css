@@ -1,0 +1,27 @@
+.pinned-participant-icon {
+  display: inline-flex;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.35rem;
+  color: var(--neon-green);
+  vertical-align: middle;
+}
+
+.pinned-participant-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.participant-pin-button .pinned-participant-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+}

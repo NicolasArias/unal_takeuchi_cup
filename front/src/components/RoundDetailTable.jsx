@@ -2,6 +2,7 @@ import './RoundDetailTable.css';
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
+import PinnedParticipantIcon from './PinnedParticipantIcon';
 import RoundDetailMobileCards from './RoundDetailMobileCards';
 import {
   AnimatedNumber,
@@ -18,6 +19,7 @@ export default function RoundDetailTable({
   contestUrl,
   contestStartDate,
   selectedUsername,
+  pinnedUsername = null,
   isUpcoming = false,
 }) {
   const selectedRowRef = useRef(null);
@@ -176,6 +178,10 @@ export default function RoundDetailTable({
               selectedUsername
               && participant.username.toLowerCase() === selectedUsername.toLowerCase()
             );
+            const isPinned = Boolean(
+              pinnedUsername
+              && participant.username.toLowerCase() === pinnedUsername.toLowerCase()
+            );
             const { officialPoints, upsolvingPoints } = getParticipantPointTotals(participant);
 
             return (
@@ -225,6 +231,7 @@ export default function RoundDetailTable({
                   >
                     ↗
                   </a>
+                  {isPinned && <PinnedParticipantIcon />}
                 </td>
                 <td className="round-detail-cup-points">
                   <AnimatedNumber value={participant.cupPoints} />
@@ -287,6 +294,7 @@ export default function RoundDetailTable({
         contestUrl={contestUrl}
         contestStartDate={contestStartDate}
         selectedUsername={selectedUsername}
+        pinnedUsername={pinnedUsername}
         isUpcoming={isUpcoming}
       />
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
+import PinnedParticipantIcon from './PinnedParticipantIcon';
 import TableHeaderHelp from './TableHeaderHelp';
 import {
   AnimatedNumber,
@@ -62,6 +63,7 @@ export default function RoundDetailMobileCards({
   contestUrl,
   contestStartDate,
   selectedUsername,
+  pinnedUsername = null,
   isUpcoming,
 }) {
   const [expandedUsername, setExpandedUsername] = useState(null);
@@ -89,6 +91,10 @@ export default function RoundDetailMobileCards({
             selectedUsername
             && participant.username.toLowerCase() === selectedUsername.toLowerCase()
           );
+          const isPinned = Boolean(
+            pinnedUsername
+            && participant.username.toLowerCase() === pinnedUsername.toLowerCase()
+          );
           const solvedCount = getSolvedProblemCount(participant, problems);
           const { officialPoints, upsolvingPoints } = getParticipantPointTotals(participant);
           const detailsId = `round-detail-mobile-details-${index}`;
@@ -115,7 +121,10 @@ export default function RoundDetailMobileCards({
                       <ParticipantRankValue rank={index + 1}>
                         {index + 1}
                       </ParticipantRankValue>
-                      <strong>{participant.username}</strong>
+                      <strong>
+                        {participant.username}
+                        {isPinned && <PinnedParticipantIcon />}
+                      </strong>
                       <span className="round-detail-mobile-toggle" aria-hidden="true">
                         {isExpanded ? '−' : '+'}
                       </span>

@@ -1,0 +1,61 @@
+.participant-stats-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.participant-stats-name-row .page-title {
+  margin: 0;
+}
+
+.participant-pin-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.participant-pin-button {
+  display: inline-grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 255, 255, 0.04);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.participant-pin-button:hover,
+.participant-pin-button:focus-visible,
+.participant-pin-button[aria-pressed='true'] {
+  border-color: var(--neon-green);
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--neon-green);
+}
+
+.participant-pin-button:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 3px;
+}
+
+.participant-pin-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.participant-pin-error {
+  color: var(--neon-pink);
+  font-size: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .participant-pin-button {
+    transition: none;
+  }
+}
