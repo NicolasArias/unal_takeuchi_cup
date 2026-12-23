@@ -38,70 +38,87 @@ function SortableHeader({ label, title, sortKey, activeSort, onSort }) {
   );
 }
 
-function formatGap(points) {
-  if (points === 0) return 'empate en puntos';
+function formatRankPointsGap(points, isProjected = false) {
+  if (points === 0) return 'Empate en puntos de ranking';
+  const prefix = isProjected ? 'Tendrías ' : 'Tienes ';
   return points > 0
-    ? `${formatNumber(points)} pts por delante`
-    : `${formatNumber(Math.abs(points))} pts por detrás`;
+    ? `${prefix} ${formatNumber(points)} pts de ranking más`
+    : `Te faltan ${formatNumber(Math.abs(points))} pts de ranking`;
 }
 
-function getRankChangeLabel(rankChange) {
+function getRankChangeLabel(rankChange, opportunity) {
   if (rankChange > 0) {
-    return `Subirías ${rankChange} puesto${rankChange === 1 ? '' : 's'}`;
+    return `Subirías ${rankChange} puesto${rankChange === 1 ? '' : 's'} en la Copa`;
   }
   if (rankChange < 0) {
     const places = Math.abs(rankChange);
-    return `Bajarías ${places} puesto${places === 1 ? '' : 's'}`;
+    return `Bajarías ${places} puesto${places === 1 ? '' : 's'} en la Copa`;
   }
-  return 'Mantendrías tu puesto';
+
+  const participantAbove = opportunity.neighborComparisons.find(
+    neighbor => neighbor.relativePosition === 'above'
+  );
+  if (!participantAbove) {
+    return `Mantendrías el primer puesto y sumarías ${formatNumber(opportunity.bonusPoints)} pts de ranking.`;
+  }
+
+  const { currentRankPointsGap, projectedRankPointsGap, username } = participantAbove;
+  if (currentRankPointsGap < 0 && projectedRankPointsGap < 0) {
+    const distanceClosed = projectedRankPointsGap - currentRankPointsGap;
+    return `Mantendrías tu puesto, pero recortarías ${formatNumber(distanceClosed)} pts de ranking para alcanzar a ${username}, quien está inmediatamente arriba.`;
+  }
+  if (currentRankPointsGap < 0 && projectedRankPointsGap === 0) {
+    return `Mantendrías tu puesto y empatarías en puntos de ranking con ${username}, quien está inmediatamente arriba.`;
+  }
+  if (currentRankPointsGap < 0) {
+    return `Mantendrías tu puesto y superarías a ${username} en puntos de ranking, aunque seguiría arriba en la clasificación de Copa.`;
+  }
+
+  return `Mantendrías tu puesto y sumarías ${formatNumber(opportunity.bonusPoints)} pts de ranking frente a ${username}, quien está inmediatamente arriba en la Copa.`;
 }
 
 function ImpactCell({ opportunity, currentRank }) {
   const rankChange = currentRank - opportunity.projectedRank;
-  const cupPointChange = opportunity.projectedCupPoints - opportunity.currentCupPoints;
 
   return (
     <div className="participant-upsolve-impact">
       <p className="participant-impact-eyebrow">Impacto si resuelves</p>
       <div className="participant-impact-summary">
-        <p className="participant-impact-cup">
-          <span>Puntos de Copa</span>
-          <strong className={cupPointChange === 0
-            ? 'participant-impact-cup-neutral'
-            : 'participant-impact-cup-points'}
-          >
-            {cupPointChange > 0 ? '+' : cupPointChange < 0 ? '−' : ''}
-            {formatNumber(Math.abs(cupPointChange))} pts
+        <p className="participant-impact-ranking-total">
+          <span>Puntos de ranking acumulados</span>
+          <strong>
+            {formatNumber(opportunity.currentRankPoints)} → {formatNumber(opportunity.projectedRankPoints)}
           </strong>
-          <small>
-            {cupPointChange > 0
-              ? 'Ganarías'
-              : cupPointChange < 0
-                ? 'Perderías'
-                : 'Sin cambio'}
-          </small>
+          <small>+{formatNumber(opportunity.bonusPoints)} al resolver este problema</small>
         </p>
         <div className="participant-impact-rank">
-          <span>Puesto actual → estimado</span>
+          <span>Puesto en la Copa: actual → estimado</span>
           <strong>#{currentRank} → #{opportunity.projectedRank}</strong>
-          <small>{getRankChangeLabel(rankChange)}</small>
+          <small>{getRankChangeLabel(rankChange, opportunity)}</small>
         </div>
       </div>
       {opportunity.neighborComparisons.length > 0 && (
         <div className="participant-impact-neighbors">
-          <p>Distancia con participantes cercanos</p>
+          <p>Comparación con puestos vecinos</p>
           <ul>
             {opportunity.neighborComparisons.map(neighbor => (
               <li key={neighbor.username}>
-                <strong>{neighbor.relation} · {neighbor.username}</strong>
-                <span>
-                  <small>Ahora</small>
-                  {formatGap(neighbor.currentGap)}
-                </span>
-                <span>
-                  <small>Si resuelves</small>
-                  {formatGap(neighbor.projectedGap)}
-                </span>
+                <strong>
+                  {neighbor.relativePosition === 'above'
+                    ? 'Puesto inmediatamente superior'
+                    : 'Puesto inmediatamente inferior'}
+                  {': '}{neighbor.username}
+                </strong>
+                <div>
+                  <span>
+                    <small>Ahora </small>
+                    {formatRankPointsGap(neighbor.currentRankPointsGap)}
+                  </span>
+                  <span>
+                    <small>Si resuelves </small>
+                    {formatRankPointsGap(neighbor.projectedRankPointsGap, true)}
+                  </span>
+                </div>
               </li>
             ))}
           </ul>

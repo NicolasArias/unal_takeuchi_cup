@@ -117,28 +117,28 @@
     gap: 0.55rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-cup {
+  .participant-upsolve-mobile .participant-impact-ranking-total {
     display: grid;
     align-content: start;
     gap: 0.2rem;
     padding: 0.55rem 0.65rem;
-    border: 1px solid rgba(255, 0, 255, 0.35);
-    background: rgba(255, 0, 255, 0.055);
+    border: 1px solid rgba(0, 255, 0, 0.3);
+    background: rgba(0, 255, 0, 0.035);
     font-size: 0.68rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-cup strong {
+  .participant-upsolve-mobile .participant-impact-ranking-total strong {
     display: block;
     font-size: 0.9rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-cup > span {
+  .participant-upsolve-mobile .participant-impact-ranking-total > span {
     color: var(--text-muted);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  .participant-upsolve-mobile .participant-impact-cup > small {
+  .participant-upsolve-mobile .participant-impact-ranking-total > small {
     color: var(--text-muted);
     font-size: 0.68rem;
   }
@@ -168,13 +168,20 @@
     font-size: 0.68rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors > p {
+  .participant-upsolve-mobile .participant-impact-neighbors > p:first-child {
     margin-bottom: 0.4rem;
     color: var(--text-main);
     font-family: var(--font-header);
     font-size: 0.66rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+  }
+
+  .participant-upsolve-mobile .participant-impact-neighbors-description {
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.68rem;
+    line-height: 1.45;
   }
 
   .participant-upsolve-mobile .participant-impact-neighbors li {

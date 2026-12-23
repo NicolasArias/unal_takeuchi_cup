@@ -23,31 +23,33 @@
   gap: 0.5rem;
 }
 
-.participant-impact-cup {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 0.55rem;
+.participant-impact-ranking-total {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
   margin: 0;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(0, 255, 0, 0.25);
   color: var(--text-muted);
   font-size: 0.85rem;
 }
 
-.participant-impact-cup strong {
-  font-size: inherit;
+.participant-impact-ranking-total > span {
+  font-size: 0.75rem;
+}
+
+.participant-impact-ranking-total > strong {
+  color: var(--neon-green);
+  font-size: 0.9rem;
+}
+
+.participant-impact-ranking-total > small {
+  color: var(--neon-cyan);
+  font-size: 0.7rem;
 }
 
 .participant-impact-rank-points {
   color: var(--neon-green) !important;
-}
-
-.participant-impact-cup-points {
-  color: var(--neon-pink) !important;
-  font-weight: 700;
-}
-
-.participant-impact-cup-neutral {
-  color: var(--text-muted);
 }
 
 .participant-impact-rank {
@@ -70,7 +72,7 @@
 
 .participant-impact-rank > small {
   grid-column: 1 / -1;
-  color: var(--neon-green);
+  color: var(--neon-green) !important;
   font-size: 0.78rem;
 }
 
@@ -78,15 +80,15 @@
   min-width: 0;
 }
 
-.participant-impact-neighbors > p {
+.participant-impact-neighbors > p:first-child {
   margin: 0 0 0.35rem;
   color: var(--text-muted);
   font-size: 0.75rem;
 }
 
 .participant-impact-neighbors li {
-  display: grid;
-  grid-template-columns: minmax(100px, 1.2fr) minmax(80px, 1fr) minmax(80px, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: 0.35rem;
   align-items: start;
 }
@@ -113,6 +115,11 @@
 .participant-impact-neighbors li > span {
   display: grid;
   gap: 0.1rem;
+}
+
+.participant-impact-neighbors li > div {
+  display: flex;
+  gap: 0.8rem;
 }
 
 .participant-impact-neighbors li small {

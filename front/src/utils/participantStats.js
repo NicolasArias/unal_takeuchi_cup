@@ -59,6 +59,19 @@ function getDivisionLeaderboard(stages, divisionId) {
   return sortLeaderboard([...totals.values()]);
 }
 
+function getDivisionRankPoints(stages, divisionId) {
+  const totals = new Map();
+  for (const { stage, division } of getDivisionRows(stages, divisionId)) {
+    if (!division || !isCountedStage(stage)) continue;
+
+    for (const participant of division.participants ?? []) {
+      const key = participant.username.toLowerCase();
+      totals.set(key, (totals.get(key) ?? 0) + (participant.totalPoints ?? 0));
+    }
+  }
+  return totals;
+}
+
 export function getLastSolveTime(participant) {
   return (participant.solvedProblems ?? []).reduce((latest, problem) => {
     const submissionTime = Date.parse(problem.submissionDate);
@@ -253,7 +266,8 @@ export function getUpsolveOpportunities(
   const currentParticipantIndex = currentRanking.findIndex(
     row => row.username.toLowerCase() === username.toLowerCase()
   );
-  const currentParticipant = currentRanking[currentParticipantIndex];
+  const rankPointsByUsername = getDivisionRankPoints(detailedData.stages, divisionId);
+  const currentRankPoints = rankPointsByUsername.get(username.toLowerCase()) ?? 0;
 
   return getDivisionRows(detailedData.stages, divisionId)
     .flatMap(({ stage, stageIndex, division }) => {
@@ -295,25 +309,21 @@ export function getUpsolveOpportunities(
             stageIndex,
             projectedAwards
           );
-          const projectedParticipant = projectedLeaderboard.ranking.find(
-            row => row.username.toLowerCase() === username.toLowerCase()
-          );
           const neighborComparisons = [-1, 1]
             .map(offset => ({
               participant: currentRanking[currentParticipantIndex + offset],
-              relation: offset < 0 ? 'Anterior' : 'Siguiente',
+              relativePosition: offset < 0 ? 'above' : 'below',
             }))
             .filter(item => item.participant)
-            .map(({ participant: neighbor, relation }) => {
-              const projectedNeighbor = projectedLeaderboard.ranking.find(
-                row => row.username.toLowerCase() === neighbor.username.toLowerCase()
-              );
+            .map(({ participant: neighbor, relativePosition }) => {
+              const neighborRankPoints = rankPointsByUsername.get(
+                neighbor.username.toLowerCase()
+              ) ?? 0;
               return {
                 username: neighbor.username,
-                relation,
-                currentGap: currentParticipant.totalCupPoints - neighbor.totalCupPoints,
-                projectedGap: (projectedParticipant?.totalCupPoints ?? 0)
-                  - (projectedNeighbor?.totalCupPoints ?? 0),
+                relativePosition,
+                currentRankPointsGap: currentRankPoints - neighborRankPoints,
+                projectedRankPointsGap: currentRankPoints + bonusPoints - neighborRankPoints,
               };
             });
 
@@ -323,8 +333,8 @@ export function getUpsolveOpportunities(
             problem,
             bonusPoints,
             projectedRank: projectedLeaderboard.target,
-            currentCupPoints: currentParticipant?.totalCupPoints ?? 0,
-            projectedCupPoints: projectedParticipant?.totalCupPoints ?? 0,
+            currentRankPoints,
+            projectedRankPoints: currentRankPoints + bonusPoints,
             neighborComparisons,
           };
         });
