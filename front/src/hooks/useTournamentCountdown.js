@@ -70,6 +70,14 @@ export function getScheduleStatus(season, now) {
       startTime: Date.parse(stage.startDate),
       endTime: Date.parse(stage.endDate),
     }));
+  const previousStage = [...stages].reverse().find(stage => (
+    stage.status !== 'unannounced'
+    && Number.isFinite(stage.endTime)
+    && stage.endTime <= now
+  ));
+  const previousRoundUrl = previousStage
+    ? `/${encodeURIComponent(season.seasonSlug)}/rounds/${previousStage.index + 1}`
+    : undefined;
 
   const runningStage = stages.find(stage => (
     Number.isFinite(stage.startTime)
@@ -101,6 +109,7 @@ export function getScheduleStatus(season, now) {
       stage: nextStage,
       isFirstRound,
       roundUrl: `/${encodeURIComponent(season.seasonSlug)}/rounds/${nextStage.index + 1}`,
+      previousRoundUrl,
       tournamentStarted: !isFirstRound,
       registrationOpen,
     };
@@ -112,6 +121,7 @@ export function getScheduleStatus(season, now) {
       phase: 'unannounced',
       remainingMs: 0,
       stage: unannouncedStage,
+      previousRoundUrl,
       tournamentStarted: true,
       registrationOpen,
     };
@@ -121,6 +131,7 @@ export function getScheduleStatus(season, now) {
     return {
       phase: 'upsolving',
       remainingMs: tournamentEndTime - now,
+      previousRoundUrl,
       tournamentStarted: true,
       registrationOpen,
     };
@@ -129,6 +140,7 @@ export function getScheduleStatus(season, now) {
   return {
     phase: 'ended',
     remainingMs: 0,
+    previousRoundUrl,
     tournamentStarted: true,
     registrationOpen: false,
   };

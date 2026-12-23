@@ -85,9 +85,15 @@
   font-size: 0.85rem;
 }
 
-.tournament-countdown-action {
-  display: inline-block;
+.tournament-countdown-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
   margin-top: 1.25rem;
+}
+
+.tournament-countdown-action {
   text-decoration: none;
 }
 

@@ -43,6 +43,7 @@ export default function TournamentCountdown({
   error,
   stage,
   roundUrl,
+  previousRoundUrl,
   isFirstRound,
 }) {
   if (phase === 'loading') {
@@ -119,6 +120,18 @@ export default function TournamentCountdown({
                 ? `${stage?.name ?? 'El contest'} está en curso. Consulta la tabla provisional en vivo.`
                 : 'Las rondas terminaron. Puedes seguir haciendo upsolving hasta la fecha límite.'}
           </p>
+        </>
+      )}
+      {(roundUrl || (previousRoundUrl && !isRunning) || isEnded) && (
+        <div className="tournament-countdown-actions">
+          {previousRoundUrl && !isRunning && (
+            <Link
+              className="btn btn-secondary tournament-countdown-action"
+              to={previousRoundUrl}
+            >
+              Ver ronda anterior
+            </Link>
+          )}
           {roundUrl && (
             <Link
               className={`btn ${isRunning ? 'btn-secondary' : 'btn-primary'} tournament-countdown-action`}
@@ -127,12 +140,12 @@ export default function TournamentCountdown({
               {isRunning ? 'Ver scoreboard en vivo' : 'Ver próxima ronda'}
             </Link>
           )}
-        </>
-      )}
-      {isEnded && (
-        <Link className="btn btn-secondary tournament-countdown-action" to="/standings">
-          Ver resultados
-        </Link>
+          {isEnded && (
+            <Link className="btn btn-secondary tournament-countdown-action" to="/standings">
+              Ver resultados
+            </Link>
+          )}
+        </div>
       )}
       {error && (
         <p className="tournament-countdown-refresh-error" role="status">
