@@ -1,0 +1,29 @@
+.participant-round-results-row {
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.participant-round-results-row:hover {
+  background: rgba(0, 255, 255, 0.07);
+}
+
+.participant-round-results-row:focus-within {
+  outline: 2px solid var(--neon-cyan);
+  outline-offset: -2px;
+}
+
+.participant-round-results-row a {
+  text-decoration: none;
+}
+
+.participant-round-results-row a:hover,
+.participant-round-results-row a:focus-visible {
+  color: var(--neon-pink);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .participant-round-results-row {
+    transition: none;
+  }
+}

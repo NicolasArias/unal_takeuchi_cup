@@ -5,6 +5,7 @@ import DivisionTabs from '../components/DivisionTabs';
 import LiveUpdateStatus from '../components/LiveUpdateStatus';
 import ParticipantAchievement, { ParticipantRankValue } from '../components/ParticipantAchievement';
 import ParticipantPointsChart from '../components/ParticipantPointsChart';
+import ParticipantRoundResults from '../components/ParticipantRoundResults';
 import {
   getPendingUpsolveCount,
   getParticipantDivisions,
@@ -229,6 +230,15 @@ export default function DetailedParticipantStats({
         </a>
       </section>
 
+
+      <ParticipantRoundResults
+        detailedData={detailedData}
+        divisionId={activeDivisionId}
+        divisionLabel={getDivisionLabel(activeDivisionId)}
+        seasonSlug={seasonSlug}
+        username={username}
+      />
+      
       <section
         id="participant-points-chart"
         className="participant-stats-section card"
