@@ -10,10 +10,10 @@ export default function Registration() {
   const registrationOpen = tournamentStatus.registrationOpen;
   const isCheckingCalendar = tournamentStatus.phase === 'loading';
   const registrationNote = isCheckingCalendar
-    ? 'Estamos verificando la fecha de inicio de la primera ronda.'
+    ? 'Estamos verificando el calendario del torneo.'
     : registrationOpen
-      ? 'El formulario se abrirá en una pestaña nueva.'
-      : 'El registro está cerrado para esta competencia.';
+      ? 'Las inscripciones estarán abiertas hasta que termine el torneo. El formulario se abrirá en una pestaña nueva.'
+      : 'El torneo terminó y el registro está cerrado.';
 
   return (
     <>

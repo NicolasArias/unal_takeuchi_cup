@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TOURNAMENT_END } from '../config/tournament';
+import { TOURNAMENT_END } from '../config/tournament.js';
 
 const REFRESH_INTERVAL = 60_000;
 
@@ -51,7 +51,8 @@ async function fetchLatestSeason() {
   return { seasonSlug, stages: detailedData.stages };
 }
 
-function getScheduleStatus(season, now) {
+export function getScheduleStatus(season, now) {
+  const registrationOpen = now < TOURNAMENT_END.getTime();
   const stages = season.stages
     .map((stage, index) => ({
       ...stage,
@@ -73,7 +74,7 @@ function getScheduleStatus(season, now) {
       stage: runningStage,
       roundUrl: `/${encodeURIComponent(season.seasonSlug)}/rounds/${runningStage.index + 1}`,
       tournamentStarted: true,
-      registrationOpen: false,
+      registrationOpen,
     };
   }
 
@@ -91,7 +92,7 @@ function getScheduleStatus(season, now) {
       isFirstRound,
       roundUrl: `/${encodeURIComponent(season.seasonSlug)}/rounds/${nextStage.index + 1}`,
       tournamentStarted: !isFirstRound,
-      registrationOpen: isFirstRound,
+      registrationOpen,
     };
   }
 
@@ -103,16 +104,16 @@ function getScheduleStatus(season, now) {
       remainingMs: 0,
       stage: unannouncedStage,
       tournamentStarted: true,
-      registrationOpen: false,
+      registrationOpen,
     };
   }
 
-  if (now < tournamentEndTime) {
+  if (registrationOpen) {
     return {
       phase: 'upsolving',
       remainingMs: tournamentEndTime - now,
       tournamentStarted: true,
-      registrationOpen: false,
+      registrationOpen,
     };
   }
 
