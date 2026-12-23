@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-22T05:28:15.951772+00:00",
+  "generatedAt": "2026-12-23T13:44:30.041544+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
   "stages": [
@@ -1279,12 +1279,58 @@
               ]
             },
             {
+              "username": "julropi25",
+              "fullName": "Juliana Rodríguez Pizano",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 3854,
+              "totalPoints": 700,
+              "cupPoints": 7,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:03:11+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81574631"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:17:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81581356"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T13:26:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81593559"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T13:42:22+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81635909"
+                }
+              ]
+            },
+            {
               "username": "Dutano",
               "fullName": "Lucas Guarin",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3311,
               "totalPoints": 600,
-              "cupPoints": 7,
+              "cupPoints": 6,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1321,7 +1367,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3834,
               "totalPoints": 600,
-              "cupPoints": 6,
+              "cupPoints": 4,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1349,43 +1395,6 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T13:29:12+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81593883"
-                }
-              ]
-            },
-            {
-              "username": "julropi25",
-              "fullName": "Juliana Rodríguez Pizano",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3854,
-              "totalPoints": 600,
-              "cupPoints": 4,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:03:11+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81574631"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:17:58+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81581356"
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T13:26:21+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81593559"
                 }
               ]
             },
@@ -1820,7 +1829,7 @@
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3854,
-              "totalPoints": 600,
+              "totalPoints": 700,
               "cupPoints": 20,
               "solvedProblems": [
                 {
@@ -1849,6 +1858,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T13:26:21+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81593559"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-23T13:42:22+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81635909"
                 }
               ]
             },

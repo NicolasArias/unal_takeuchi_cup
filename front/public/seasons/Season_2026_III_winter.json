@@ -314,24 +314,27 @@
     "woman": false
   },
   {
-    "username": "Dutano",
+    "username": "julropi25",
     "division": 2,
     "totalPoints": 7,
     "stages": [
       7
     ],
-    "fullName": "Lucas Guarin",
+    "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
+    "woman": true,
+    "woman_stages": [
+      20
+    ]
   },
   {
-    "username": "Asternold",
+    "username": "Dutano",
     "division": 2,
     "totalPoints": 6,
     "stages": [
       6
     ],
-    "fullName": "Andrés Stevent Tellez Guzmán",
+    "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -347,18 +350,15 @@
     "woman": false
   },
   {
-    "username": "julropi25",
+    "username": "Asternold",
     "division": 2,
     "totalPoints": 4,
     "stages": [
       4
     ],
-    "fullName": "Juliana Rodríguez Pizano",
+    "fullName": "Andrés Stevent Tellez Guzmán",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      20
-    ]
+    "woman": false
   },
   {
     "username": "Merchan",
