@@ -338,13 +338,9 @@ def _build_official_results(
         handle = participant["handle"]
         official_row = official_by_handle.get(handle.casefold())
         result = {
-            "atcoderRank": (
-                _rank_value(official_row.get("Place"))
-                if official_row is not None
-                else None
-            ),
+            "atcoderRank": None,
             "totalPoints": 0,
-            "active": official_row is not None,
+            "active": False,
             "solvedProblems": [],
             "lastSolvedAt": None,
         }
@@ -367,6 +363,11 @@ def _build_official_results(
             if contest_start <= submission.epoch_second <= contest_end:
                 obtained_score = problem.score
                 is_upsolve = False
+                result["atcoderRank"] = (
+                    _rank_value(official_row.get("Place"))
+                    if official_row is not None
+                    else None
+                )
                 result["active"] = True
             elif contest_end < submission.epoch_second <= valid_upsolve_until:
                 obtained_score = _calculate_upsolving_bonus(

@@ -168,17 +168,6 @@
     "woman": false
   },
   {
-    "username": "Mersault09",
-    "division": 1,
-    "totalPoints": 2,
-    "stages": [
-      2
-    ],
-    "fullName": "Omar David Jaimes Molina",
-    "Institution": "Universidad Francisco de Paula Santander",
-    "woman": false
-  },
-  {
     "username": "CASALA",
     "division": 1,
     "totalPoints": 0,
@@ -209,6 +198,17 @@
     ],
     "fullName": "Jaider Bautista Rodríguez",
     "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
+    "username": "Mersault09",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [
+      0
+    ],
+    "fullName": "Omar David Jaimes Molina",
+    "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
@@ -452,28 +452,6 @@
     "woman": false
   },
   {
-    "username": "miau54321",
-    "division": 2,
-    "totalPoints": 1,
-    "stages": [
-      1
-    ],
-    "fullName": "Alejandro Alfonso Ruiz López",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "nizuga",
-    "division": 2,
-    "totalPoints": 1,
-    "stages": [
-      1
-    ],
-    "fullName": "Nicolás Zuluaga Galindo",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "Doritow",
     "division": 2,
     "totalPoints": 0,
@@ -482,6 +460,28 @@
     ],
     "fullName": "David Santiago Arias",
     "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
+    "username": "miau54321",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0
+    ],
+    "fullName": "Alejandro Alfonso Ruiz López",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
+    "username": "nizuga",
+    "division": 2,
+    "totalPoints": 0,
+    "stages": [
+      0
+    ],
+    "fullName": "Nicolás Zuluaga Galindo",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {

@@ -278,6 +278,7 @@ class GenerateStandingsTests(unittest.TestCase):
                 {"UserScreenName": "Alice", "Place": 3},
                 {"UserScreenName": "Betty", "Place": 1},
                 {"UserScreenName": "Carol", "Place": 2},
+                {"UserScreenName": "Diana", "Place": 5},
                 {"UserScreenName": "Evan", "Place": 4},
             ],
             submissions={
@@ -376,6 +377,10 @@ class GenerateStandingsTests(unittest.TestCase):
             division_two[0]["solvedProblems"][0]["obtainedScore"],
             11,
         )
+        evan = next(row for row in division_two if row["username"] == "Evan")
+        self.assertIsNone(evan["atcoderRank"])
+        self.assertEqual(evan["totalPoints"], 0)
+        self.assertEqual(evan["cupPoints"], 0)
         self.assertEqual(division_two[-1]["username"], "Fiona")
         self.assertEqual(division_two[-1]["cupPoints"], 0)
         self.assertEqual(summary[0]["username"], "Alice")
@@ -596,8 +601,9 @@ class GenerateStandingsTests(unittest.TestCase):
         division_two = detailed["stages"][0]["divisions"][1]["participants"]
         diana = next(row for row in division_two if row["username"] == "Diana")
         self.assertFalse(diana["solvedProblems"])
+        self.assertIsNone(diana["atcoderRank"])
         self.assertEqual(diana["totalPoints"], 0)
-        self.assertEqual(diana["cupPoints"], 25)
+        self.assertEqual(diana["cupPoints"], 0)
 
     def test_missing_official_results_404_is_reported_as_unavailable(self):
         client = AtCoderClient(cookie="test-cookie")
