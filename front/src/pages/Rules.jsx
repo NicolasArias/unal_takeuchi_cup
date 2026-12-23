@@ -1,6 +1,7 @@
 import './Rules.css';
 import { useEffect } from 'react';
 import ScoringSimulation from '../components/ScoringSimulation';
+import DivisionEligibilityStatus from '../components/DivisionEligibilityStatus';
 import useCurrentUpsolvingBonus from '../hooks/useCurrentUpsolvingBonus';
 import { calculateUpsolvingBonus } from '../utils/upsolving';
 
@@ -33,6 +34,7 @@ const positionPoints = [
 export default function Rules() {
   const {
     upsolvingBonus,
+    divisionEligibility,
     isLoading: bonusLoading,
     error: bonusError,
   } = useCurrentUpsolvingBonus();
@@ -110,35 +112,37 @@ export default function Rules() {
 
         <section id="categorias-divisiones" className="rules-section card animate-fade-up" aria-labelledby="categories-heading">
           <h2 id="categories-heading"><span>02</span> Categorías y divisiones</h2>
-          <p>La Copa tiene cuatro rankings con premiación propia: División 1, División 2, Mujeres División 1 y Mujeres División 2. Puede participar cualquier persona de la comunidad colombiana de programación competitiva, sin importar su universidad, institución o afiliación. En las divisiones generales, la experiencia en competencias regionales determina cuál corresponde a cada participante.</p>
+          <p>La Copa puede tener hasta cuatro rankings con premiación propia: División 1, División 2, Mujeres División 1 y Mujeres División 2. Puede participar cualquier persona de la comunidad colombiana de programación competitiva, sin importar su universidad, institución o afiliación. En las divisiones generales, la experiencia en competencias regionales determina cuál corresponde a cada participante.</p>
 
           <h3 id="division-1">División 1 — Avanzados</h3>
           <p>Dirigida a participantes que hayan participado en al menos dos competencias regionales de programación competitiva.</p>
+          <DivisionEligibilityStatus eligibility={divisionEligibility?.['division-1']} isLoading={bonusLoading} />
 
           <h3 id="categoria-mujeres-division-1">Mujeres División 1</h3>
           <p>Dirigida a mujeres que cumplan los requisitos de División 1: haber participado en al menos dos competencias regionales de programación competitiva.</p>
+          <DivisionEligibilityStatus eligibility={divisionEligibility?.['division-1-women']} isLoading={bonusLoading} />
           <ul className="rules-list">
             <li>Las participantes compiten simultáneamente en el ranking general de División 1 y en el ranking de Mujeres División 1.</li>
             <li>Cada ranking acumula sus propios Puntos de la Copa, calculados de forma independiente.</li>
             <li>Una participante puede obtener premios en ambas categorías.</li>
-            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de Mujeres División 1.</li>
           </ul>
 
           <hr className="rules-divider" />
 
           <h3 id="division-2">División 2 — Principiantes e intermedios</h3>
           <p>Dirigida a participantes principiantes e intermedios que no hayan participado en ninguna competencia regional de programación competitiva o que hayan participado en una sola.</p>
+          <DivisionEligibilityStatus eligibility={divisionEligibility?.['division-2']} isLoading={bonusLoading} />
 
           <h3 id="categoria-mujeres">Mujeres División 2</h3>
           <p>Dirigida a mujeres que cumplan los requisitos de División 2: ser principiantes o intermedias y no haber participado en ninguna competencia regional de programación competitiva o haber participado en una sola.</p>
+          <DivisionEligibilityStatus eligibility={divisionEligibility?.['division-2-women']} isLoading={bonusLoading} />
           <ul className="rules-list">
             <li>Las participantes compiten simultáneamente en el ranking general de División 2 y en el ranking de Mujeres División 2.</li>
             <li>Cada ranking acumula sus propios Puntos de la Copa, calculados de forma independiente.</li>
             <li>Una participante puede obtener premios en ambas categorías.</li>
-            <li>Se necesitan al menos 3 participantes registradas para entregar el premio de Mujeres División 2.</li>
           </ul>
 
-          <p>Si alguna categoría de Mujeres no alcanza su mínimo de participación, no se entregará el premio correspondiente.</p>
+          <p>El mínimo de 3 personas inscritas se aplica de forma independiente a cada división general y de mujeres. Las divisiones que no lo alcancen no se procesan ni aparecen en las clasificaciones; las inscripciones siguen abiertas y podrán abrirse al llegar al mínimo.</p>
         </section>
 
         <section id="desarrollo-contests" className="rules-section card animate-fade-up" aria-labelledby="contests-heading">
@@ -360,12 +364,11 @@ export default function Rules() {
           <h2 id="awards-heading"><span>11</span> Premios</h2>
           <p>Se entregará un trofeo al primer lugar de cada categoría.</p>
           <ul className="rules-list">
-            <li>La premiación de Mujeres División 1 y Mujeres División 2 requiere al menos 3 participantes registradas en cada categoría.</li>
-            <li>Si no se alcanza el mínimo correspondiente, no se entregará premio en esa categoría.</li>
-            <li>Las categorías División 1 y División 2 tendrán premiación propia.</li>
+            <li>Cada división requiere al menos 3 personas inscritas para procesar sus resultados y otorgar su premio.</li>
+            <li>Si no se alcanza el mínimo, la división no aparecerá en las clasificaciones; las inscripciones seguirán abiertas y podrá abrirse cuando lo alcance.</li>
           </ul>
           <div className="rules-callout">
-            Una participante puede recibir el premio de su división general y el de Mujeres División 1 o Mujeres División 2 si ocupa el primer lugar en ambos rankings y se cumple el mínimo de participación de la categoría femenina.
+            Una participante puede recibir el premio de su división general y el de Mujeres División 1 o Mujeres División 2 si ocupa el primer lugar en ambos rankings y ambas divisiones alcanzan el mínimo de participación.
           </div>
         </section>
 

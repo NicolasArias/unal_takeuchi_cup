@@ -289,6 +289,7 @@ export default function DetailedParticipantStats({
           <UpsolveOpportunitiesTable
             opportunities={opportunities}
             currentRank={stats.currentRank}
+            seasonSlug={seasonSlug}
           />
         ) : (
           <p className="participant-stats-empty">

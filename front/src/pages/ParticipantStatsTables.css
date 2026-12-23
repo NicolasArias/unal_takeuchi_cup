@@ -76,6 +76,30 @@
   font-size: 0.78rem;
 }
 
+.participant-upsolve-desktop .participant-impact-rank > small {
+  min-width: 0;
+  max-width: 18rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.participant-impact-user-link {
+  color: inherit !important;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: var(--neon-pink);
+  text-underline-offset: 2px;
+}
+
+.participant-impact-user-link:hover,
+.participant-impact-user-link:focus-visible {
+  color: var(--neon-pink) !important;
+  background-color: rgba(255, 0, 255, 0.12);
+  border-radius: 2px;
+  text-decoration-color: currentColor;
+  text-shadow: 0 0 6px currentColor;
+}
+
 .participant-impact-neighbors {
   min-width: 0;
 }

@@ -30,9 +30,31 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T13:44:30.041544+00:00",
+  "generatedAt": "2026-12-23T15:31:01.603879+00:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
+  "divisionEligibility": {
+    "division-1": {
+      "participantCount": 20,
+      "minimumParticipants": 3,
+      "eligible": true
+    },
+    "division-2": {
+      "participantCount": 24,
+      "minimumParticipants": 3,
+      "eligible": true
+    },
+    "division-1-women": {
+      "participantCount": 1,
+      "minimumParticipants": 3,
+      "eligible": false
+    },
+    "division-2-women": {
+      "participantCount": 4,
+      "minimumParticipants": 3,
+      "eligible": true
+    }
+  },
   "stages": [
     {
       "id": "abc489",
@@ -1716,39 +1738,6 @@
           ]
         },
         {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 75,
-              "cupPoints": 25,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 25,
-                  "upsolved": true,
-                  "submissionDate": "2026-12-21T18:58:24+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81611613"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 50,
-                  "upsolved": true,
-                  "submissionDate": "2026-12-21T19:06:36+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81611665"
-                }
-              ]
-            }
-          ]
-        },
-        {
           "id": "division-2-women",
           "participants": [
             {
@@ -2336,20 +2325,6 @@
           ]
         },
         {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
           "id": "division-2-women",
           "participants": [
             {
@@ -2800,20 +2775,6 @@
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
@@ -3280,20 +3241,6 @@
           ]
         },
         {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
           "id": "division-2-women",
           "participants": [
             {
@@ -3744,20 +3691,6 @@
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
@@ -4224,20 +4157,6 @@
           ]
         },
         {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
           "id": "division-2-women",
           "participants": [
             {
@@ -4696,20 +4615,6 @@
           ]
         },
         {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
           "id": "division-2-women",
           "participants": [
             {
@@ -5160,20 +5065,6 @@
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            }
-          ]
-        },
-        {
-          "id": "division-1-women",
-          "participants": [
-            {
-              "username": "MarDeHielo",
-              "fullName": "Mariana Ramírez Velásquez",
-              "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,

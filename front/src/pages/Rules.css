@@ -148,6 +148,19 @@
   text-shadow: 0 0 6px rgba(255, 0, 255, 0.5);
 }
 
+.division-eligibility-status {
+  margin: 0.75rem 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--neon-green);
+  background: rgba(57, 255, 20, 0.06);
+  color: var(--text-main) !important;
+}
+
+.division-eligibility-status[data-eligible="false"] {
+  border-left-color: var(--neon-pink);
+  background: rgba(255, 0, 255, 0.06);
+}
+
 .rules-highlights {
   border-color: var(--neon-cyan);
   box-shadow: 0 0 20px rgba(0, 255, 255, 0.25);

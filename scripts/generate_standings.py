@@ -23,6 +23,7 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 STAGE_ORDER = {"I": 1, "II": 2, "III": 3}
 STAGE_PATTERN = re.compile(r"(?P<year>\d{4})_(?P<stage>I|II|III)")
 UPSOLVING_GRACE_PERIOD = timedelta(days=7)
+MINIMUM_DIVISION_PARTICIPANTS = 3
 
 
 class AtCoderDataSource(Protocol):
@@ -394,6 +395,9 @@ def _build_divisions(
             if participant["division"] == division
             and (not women_only or participant.get("woman") is True)
         ]
+        if len(members) < MINIMUM_DIVISION_PARTICIPANTS:
+            continue
+
         active = [
             participant
             for participant in members
@@ -465,6 +469,38 @@ def _build_divisions(
         )
 
     return divisions, general_cup_points, woman_cup_points
+
+
+def _build_division_eligibility(
+    participants: list[dict[str, Any]],
+    has_woman_field: bool,
+) -> dict[str, dict[str, int | bool]]:
+    eligibility = {}
+    categories = [
+        ("division-1", 1, False),
+        ("division-2", 2, False),
+    ]
+    if has_woman_field:
+        categories.extend(
+            [
+                ("division-1-women", 1, True),
+                ("division-2-women", 2, True),
+            ]
+        )
+
+    for category_id, division, women_only in categories:
+        participant_count = sum(
+            participant["division"] == division
+            and (not women_only or participant.get("woman") is True)
+            for participant in participants
+        )
+        eligibility[category_id] = {
+            "participantCount": participant_count,
+            "minimumParticipants": MINIMUM_DIVISION_PARTICIPANTS,
+            "eligible": participant_count >= MINIMUM_DIVISION_PARTICIPANTS,
+        }
+
+    return eligibility
 
 
 def _build_stage(
@@ -583,6 +619,15 @@ def build_standings(
         raise ValueError("now must be timezone-aware")
 
     has_woman_field = any("woman" in participant for participant in participant_data)
+    division_eligibility = _build_division_eligibility(
+        participant_data,
+        has_woman_field,
+    )
+    eligible_divisions = {
+        int(category_id.split("-")[1])
+        for category_id, status in division_eligibility.items()
+        if not category_id.endswith("-women") and status["eligible"]
+    }
     participants = [
         {
             "handle": participant["handle"],
@@ -592,6 +637,7 @@ def build_standings(
             "Institution": participant.get("Institution"),
         }
         for participant in participant_data
+        if participant["division"] in eligible_divisions
     ]
     client = client or AtCoderClient()
 
@@ -676,6 +722,7 @@ def build_standings(
             "upsolvingCutoff": (
                 upsolving_cutoff.isoformat() if upsolving_cutoff is not None else None
             ),
+            "divisionEligibility": division_eligibility,
             "stages": detailed_stages,
         },
         label,

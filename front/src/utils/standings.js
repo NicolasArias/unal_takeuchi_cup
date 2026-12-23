@@ -1,3 +1,5 @@
+export const MINIMUM_DIVISION_PARTICIPANTS = 3;
+
 export function getDivisionCategories(rows = []) {
   const divisions = [...new Set(
     rows
@@ -7,6 +9,9 @@ export function getDivisionCategories(rows = []) {
   const hasWomanField = rows.some(row => Object.prototype.hasOwnProperty.call(row, 'woman'));
 
   return divisions.flatMap(division => {
+    const divisionRows = rows.filter(row => row.division === division);
+    if (divisionRows.length < MINIMUM_DIVISION_PARTICIPANTS) return [];
+
     const categories = [
       {
         id: `division-${division}`,
@@ -16,7 +21,8 @@ export function getDivisionCategories(rows = []) {
       }
     ];
 
-    if (hasWomanField) {
+    const womenCount = divisionRows.filter(row => row.woman === true).length;
+    if (hasWomanField && womenCount >= MINIMUM_DIVISION_PARTICIPANTS) {
       categories.push({
         id: `division-${division}-women`,
         division,

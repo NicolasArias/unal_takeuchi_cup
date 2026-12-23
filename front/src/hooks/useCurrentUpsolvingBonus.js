@@ -16,6 +16,7 @@ export default function useCurrentUpsolvingBonus() {
 
   return {
     upsolvingBonus: detailedData?.upsolvingBonus,
+    divisionEligibility: detailedData?.divisionEligibility,
     isLoading: standingsLoading || detailedLoading,
     error: standingsError ?? detailedError,
   };

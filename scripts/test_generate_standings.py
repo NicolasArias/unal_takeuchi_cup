@@ -141,6 +141,57 @@ class GenerateStandingsTests(unittest.TestCase):
         self.assertEqual(upsolving_bonus, 25)
         self.assertEqual(detailed["upsolvingBonus"], 25)
 
+    def test_divisions_need_three_registrations_independently(self):
+        data = json.loads(self.data_path.read_text(encoding="utf-8"))
+        data["participants"] = [
+            {"handle": "Alice", "division": 1, "woman": True},
+            {"handle": "Betty", "division": 1, "woman": True},
+            {"handle": "Carol", "division": 1, "woman": True},
+            {"handle": "Diana", "division": 2, "woman": True},
+            {"handle": "Evan", "division": 2},
+        ]
+        self.data_path.write_text(json.dumps(data), encoding="utf-8")
+
+        summary, detailed, _ = build_standings(
+            self.data_path,
+            client=FakeAtCoderClient(),
+            now=CONTEST_START - timedelta(minutes=1),
+        )
+
+        self.assertEqual(
+            [division["id"] for division in detailed["stages"][0]["divisions"]],
+            ["division-1", "division-1-women"],
+        )
+        self.assertEqual(
+            {row["username"] for row in summary},
+            {"Alice", "Betty", "Carol"},
+        )
+        self.assertEqual(
+            detailed["divisionEligibility"],
+            {
+                "division-1": {
+                    "participantCount": 3,
+                    "minimumParticipants": 3,
+                    "eligible": True,
+                },
+                "division-2": {
+                    "participantCount": 2,
+                    "minimumParticipants": 3,
+                    "eligible": False,
+                },
+                "division-1-women": {
+                    "participantCount": 3,
+                    "minimumParticipants": 3,
+                    "eligible": True,
+                },
+                "division-2-women": {
+                    "participantCount": 1,
+                    "minimumParticipants": 3,
+                    "eligible": False,
+                },
+            },
+        )
+
     def test_cookie_loader_prefers_environment_then_reads_env_file(self):
         env_path = Path(self.temp_dir.name) / ".env"
         env_path.write_text(
@@ -275,8 +326,6 @@ class GenerateStandingsTests(unittest.TestCase):
             [
                 "division-1",
                 "division-2",
-                "division-1-women",
-                "division-2-women",
             ],
         )
         division_one = stage["divisions"][0]["participants"]
@@ -318,7 +367,7 @@ class GenerateStandingsTests(unittest.TestCase):
         self.assertEqual(division_two[-1]["cupPoints"], 0)
         self.assertEqual(summary[0]["username"], "Alice")
         self.assertEqual(summary[0]["stages"], [25])
-        self.assertEqual(summary[0]["woman_stages"], [25])
+        self.assertEqual(summary[0]["woman_stages"], [0])
 
     def test_upsolved_tie_without_official_rank_uses_last_first_ac_time(self):
         end_timestamp = int(CONTEST_END.timestamp())

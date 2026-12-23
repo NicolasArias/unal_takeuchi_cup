@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
 import TableHeaderHelp from '../components/TableHeaderHelp';
 import { getContestLabel, truncateProblemName } from '../utils/participantDisplay';
@@ -46,7 +47,19 @@ function formatRankPointsGap(points, isProjected = false) {
     : `Te faltan ${formatNumber(Math.abs(points))} pts de ranking`;
 }
 
-function getRankChangeLabel(rankChange, opportunity) {
+function ParticipantProfileLink({ username, seasonSlug }) {
+  return (
+    <Link
+      className="participant-impact-user-link"
+      to={`/${encodeURIComponent(seasonSlug)}/participants/${encodeURIComponent(username)}`}
+      title={`Ver perfil de ${username} en esta temporada`}
+    >
+      {username}
+    </Link>
+  );
+}
+
+function getRankChangeLabel(rankChange, opportunity, seasonSlug) {
   if (rankChange > 0) {
     return `Subirías ${rankChange} puesto${rankChange === 1 ? '' : 's'} en la Copa`;
   }
@@ -65,19 +78,43 @@ function getRankChangeLabel(rankChange, opportunity) {
   const { currentRankPointsGap, projectedRankPointsGap, username } = participantAbove;
   if (currentRankPointsGap < 0 && projectedRankPointsGap < 0) {
     const distanceClosed = projectedRankPointsGap - currentRankPointsGap;
-    return `Mantendrías tu puesto, pero recortarías ${formatNumber(distanceClosed)} pts de ranking para alcanzar a ${username}, quien está inmediatamente arriba.`;
+    return (
+      <>
+        Mantendrías tu puesto, pero recortarías {formatNumber(distanceClosed)} pts de ranking
+        {' '}para alcanzar a <ParticipantProfileLink username={username} seasonSlug={seasonSlug} />,
+        {' '}quien está inmediatamente arriba.
+      </>
+    );
   }
   if (currentRankPointsGap < 0 && projectedRankPointsGap === 0) {
-    return `Mantendrías tu puesto y empatarías en puntos de ranking con ${username}, quien está inmediatamente arriba.`;
+    return (
+      <>
+        Mantendrías tu puesto y empatarías en puntos de ranking con{' '}
+        <ParticipantProfileLink username={username} seasonSlug={seasonSlug} />,
+        {' '}quien está inmediatamente arriba.
+      </>
+    );
   }
   if (currentRankPointsGap < 0) {
-    return `Mantendrías tu puesto y superarías a ${username} en puntos de ranking, aunque seguiría arriba en la clasificación de Copa.`;
+    return (
+      <>
+        Mantendrías tu puesto y superarías a{' '}
+        <ParticipantProfileLink username={username} seasonSlug={seasonSlug} />
+        {' '}en puntos de ranking, aunque seguiría arriba en la clasificación de Copa.
+      </>
+    );
   }
 
-  return `Mantendrías tu puesto y sumarías ${formatNumber(opportunity.bonusPoints)} pts de ranking frente a ${username}, quien está inmediatamente arriba en la Copa.`;
+  return (
+    <>
+      Mantendrías tu puesto y sumarías {formatNumber(opportunity.bonusPoints)} pts de ranking
+      {' '}frente a <ParticipantProfileLink username={username} seasonSlug={seasonSlug} />,
+      {' '}quien está inmediatamente arriba en la Copa.
+    </>
+  );
 }
 
-function ImpactCell({ opportunity, currentRank }) {
+function ImpactCell({ opportunity, currentRank, seasonSlug }) {
   const rankChange = currentRank - opportunity.projectedRank;
 
   return (
@@ -94,7 +131,7 @@ function ImpactCell({ opportunity, currentRank }) {
         <div className="participant-impact-rank">
           <span>Puesto en la Copa: actual → estimado</span>
           <strong>#{currentRank} → #{opportunity.projectedRank}</strong>
-          <small>{getRankChangeLabel(rankChange, opportunity)}</small>
+          <small>{getRankChangeLabel(rankChange, opportunity, seasonSlug)}</small>
         </div>
       </div>
       {opportunity.neighborComparisons.length > 0 && (
@@ -107,7 +144,11 @@ function ImpactCell({ opportunity, currentRank }) {
                   {neighbor.relativePosition === 'above'
                     ? 'Puesto inmediatamente superior'
                     : 'Puesto inmediatamente inferior'}
-                  {': '}{neighbor.username}
+                  {': '}
+                  <ParticipantProfileLink
+                    username={neighbor.username}
+                    seasonSlug={seasonSlug}
+                  />
                 </strong>
                 <div>
                   <span>
@@ -182,7 +223,7 @@ function MobileSortControls({ activeSort, onSort }) {
   );
 }
 
-export default function UpsolveOpportunitiesTable({ opportunities, currentRank }) {
+export default function UpsolveOpportunitiesTable({ opportunities, currentRank, seasonSlug }) {
   const [activeSort, setActiveSort] = useState({ key: 'contest', direction: 'asc' });
   const sortedOpportunities = useMemo(() => (
     [...opportunities].sort((left, right) => (
@@ -253,7 +294,11 @@ export default function UpsolveOpportunitiesTable({ opportunities, currentRank }
                     +{formatNumber(opportunity.bonusPoints)} pts
                   </td>
                   <td>
-                    <ImpactCell opportunity={opportunity} currentRank={currentRank} />
+                    <ImpactCell
+                      opportunity={opportunity}
+                      currentRank={currentRank}
+                      seasonSlug={seasonSlug}
+                    />
                   </td>
                 </tr>
               );
@@ -284,7 +329,11 @@ export default function UpsolveOpportunitiesTable({ opportunities, currentRank }
                     <p><span>Puntos ATC</span><strong>{formatNumber(opportunity.problem.officialScore)}</strong></p>
                     <p><span>Δ ranking</span><strong>+{formatNumber(opportunity.bonusPoints)} pts</strong></p>
                   </div>
-                  <ImpactCell opportunity={opportunity} currentRank={currentRank} />
+                  <ImpactCell
+                    opportunity={opportunity}
+                    currentRank={currentRank}
+                    seasonSlug={seasonSlug}
+                  />
                 </article>
               </li>
             );
