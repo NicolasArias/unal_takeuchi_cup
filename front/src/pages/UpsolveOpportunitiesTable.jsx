@@ -41,10 +41,11 @@ function SortableHeader({ label, title, sortKey, activeSort, onSort }) {
 
 function formatRankPointsGap(points, isProjected = false) {
   if (points === 0) return 'Empate en puntos de ranking';
-  const prefix = isProjected ? 'Tendrías ' : 'Tienes ';
+  const prefix1 = isProjected ? 'Tendrías' : 'Tienes';
+  const prefix2 = isProjected ? 'Te faltarían' : 'Te faltan';
   return points > 0
-    ? `${prefix} ${formatNumber(points)} pts de ranking más`
-    : `Te faltan ${formatNumber(Math.abs(points))} pts de ranking`;
+    ? `${prefix1} ${formatNumber(points)} pts de ranking más`
+    : `${prefix2} ${formatNumber(Math.abs(points))} pts de ranking`;
 }
 
 function ParticipantProfileLink({ username, seasonSlug }) {
