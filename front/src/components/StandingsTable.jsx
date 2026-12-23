@@ -1,6 +1,7 @@
 import './StandingsTable.css';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { ParticipantRankValue } from './ParticipantAchievement';
 import { getAvailableNextRoundIndex } from '../utils/roundAvailability';
 
 function getStageCupPoints(row, stageIndex, detailedStages, divisionId) {
@@ -132,7 +133,11 @@ export default function StandingsTable({
                 className={rowClassName || undefined}
                 style={animateRows ? { animationDelay: `${index * 100}ms` } : undefined}
               >
-                <td className="rank-cell"><div className={`rank-badge ${rankClass}`}>{index + 1}</div></td>
+                <td className="rank-cell">
+                  <div className={`rank-badge ${rankClass}`}>
+                    <ParticipantRankValue rank={index + 1}>{index + 1}</ParticipantRankValue>
+                  </div>
+                </td>
                 <td className="username-cell">
                   <div style={{ fontWeight: 600 }}>
                     {seasonSlug ? (

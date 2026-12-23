@@ -1,0 +1,141 @@
+.participant-achievement {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--achievement-color);
+  background:
+    linear-gradient(110deg, color-mix(in srgb, var(--achievement-color) 12%, transparent), transparent 68%),
+    var(--bg-card);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--achievement-color) 14%, transparent);
+  animation: participant-achievement-enter 650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.participant-achievement--rank-1 {
+  --achievement-color: #ffd166;
+}
+
+.participant-achievement--rank-2 {
+  --achievement-color: var(--neon-cyan);
+}
+
+.participant-achievement--rank-3 {
+  --achievement-color: #ff9f68;
+}
+
+.participant-achievement-icon {
+  display: grid;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--achievement-color) 65%, transparent);
+  border-radius: 50%;
+  color: var(--achievement-color);
+  background: color-mix(in srgb, var(--achievement-color) 12%, transparent);
+  animation: participant-achievement-icon-pop 750ms 100ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.participant-achievement-icon svg {
+  width: 1.65rem;
+  height: 1.65rem;
+}
+
+.participant-achievement--rank-1 .participant-achievement-icon svg {
+  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--achievement-color) 70%, transparent));
+}
+
+.participant-achievement-copy {
+  min-width: 0;
+}
+
+.participant-achievement-eyebrow {
+  margin: 0 0 0.25rem;
+  color: var(--achievement-color);
+  font-family: var(--font-header);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.participant-achievement-copy h2 {
+  margin: 0 0 0.3rem;
+  color: var(--text-main);
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+}
+
+.participant-achievement-copy > p:last-child {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.participant-rank-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.participant-rank-value.is-first {
+  color: #ffd166;
+}
+
+.participant-rank-value.is-second {
+  color: #c7d2de;
+}
+
+.participant-rank-value.is-third {
+  color: #ff9f68;
+}
+
+.participant-rank-value svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  color: #ffd166;
+  filter: drop-shadow(0 0 5px rgba(255, 209, 102, 0.6));
+}
+
+@keyframes participant-achievement-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes participant-achievement-icon-pop {
+  0% {
+    transform: scale(0.6) rotate(-12deg);
+  }
+
+  65% {
+    transform: scale(1.12) rotate(6deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .participant-achievement,
+  .participant-achievement-icon {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .participant-achievement {
+    gap: 0.75rem;
+    padding: 0.9rem;
+  }
+
+  .participant-achievement-icon {
+    width: 2.75rem;
+  }
+}

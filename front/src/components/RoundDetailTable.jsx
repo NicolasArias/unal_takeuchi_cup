@@ -1,6 +1,7 @@
 import './RoundDetailTable.css';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ParticipantRankValue } from './ParticipantAchievement';
 import TableHeaderHelp from './TableHeaderHelp';
 
 function AnimatedNumber({ value }) {
@@ -252,7 +253,9 @@ export default function RoundDetailTable({
                 className={isSelected ? 'round-detail-selected-row' : undefined}
               >
                 <td className="round-detail-position">
-                  <AnimatedNumber value={index + 1} />
+                  <ParticipantRankValue rank={index + 1}>
+                    <AnimatedNumber value={index + 1} />
+                  </ParticipantRankValue>
                 </td>
                 <td>
                   {!hasAtCoderRank ? (

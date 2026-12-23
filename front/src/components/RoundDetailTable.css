@@ -63,6 +63,32 @@
   font-family: var(--font-retro);
 }
 
+.round-detail-position .participant-rank-value {
+  min-width: 1.9rem;
+  min-height: 1.9rem;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.15rem 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.round-detail-position .participant-rank-value.is-first {
+  border-color: #ffd166;
+  background: rgba(255, 209, 102, 0.12);
+  box-shadow: 0 0 10px rgba(255, 209, 102, 0.3);
+}
+
+.round-detail-position .participant-rank-value.is-second {
+  border-color: #c7d2de;
+  background: rgba(199, 210, 222, 0.1);
+}
+
+.round-detail-position .participant-rank-value.is-third {
+  border-color: #ff9f68;
+  background: rgba(255, 159, 104, 0.1);
+}
+
 .round-detail-solved {
   white-space: nowrap;
 }

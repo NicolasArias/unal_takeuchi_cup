@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DivisionTabs from '../components/DivisionTabs';
 import LiveUpdateStatus from '../components/LiveUpdateStatus';
+import ParticipantAchievement, { ParticipantRankValue } from '../components/ParticipantAchievement';
 import { getDivisionCategories, getDivisionRows } from '../utils/standings';
 
 function formatNumber(value) {
@@ -93,6 +94,11 @@ export default function BasicParticipantStats({
         />
       )}
 
+      <ParticipantAchievement
+        rank={rank}
+        divisionLabel={getDivisionLabel(activeDivisionId)}
+      />
+
       <p className="participant-stats-basic-notice">
         Esta temporada conserva solo resultados resumidos. No hay datos detallados de problemas,
         puntos de ranking ni upsolving.
@@ -105,7 +111,7 @@ export default function BasicParticipantStats({
           state={standingsState}
         >
           <span>Puesto en la temporada</span>
-          <strong>#{rank}</strong>
+          <strong><ParticipantRankValue rank={rank} /></strong>
           <small>de {leaderboard.length} participantes · Ver clasificación</small>
         </Link>
         <article className="participant-stat-card">

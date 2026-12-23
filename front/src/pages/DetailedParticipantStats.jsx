@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
 import DivisionTabs from '../components/DivisionTabs';
 import LiveUpdateStatus from '../components/LiveUpdateStatus';
+import ParticipantAchievement, { ParticipantRankValue } from '../components/ParticipantAchievement';
 import ParticipantPointsChart from '../components/ParticipantPointsChart';
 import {
   getPendingUpsolveCount,
@@ -157,6 +158,11 @@ export default function DetailedParticipantStats({
         />
       )}
 
+      <ParticipantAchievement
+        rank={stats.currentRank}
+        divisionLabel={getDivisionLabel(activeDivisionId)}
+      />
+
       <section className="participant-stats-summary" aria-label="Resumen del participante">
         <Link
           className="participant-stat-card participant-stat-card-link"
@@ -164,7 +170,7 @@ export default function DetailedParticipantStats({
           state={standingsState}
         >
           <span>Puesto actual</span>
-          <strong>#{stats.currentRank}</strong>
+          <strong><ParticipantRankValue rank={stats.currentRank} /></strong>
           <small>de {stats.totalParticipants} participantes · Ver clasificación</small>
         </Link>
         <a

@@ -10,9 +10,33 @@
   clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
 }
 
-.rank-1 { background: var(--neon-pink); box-shadow: 0 0 15px var(--neon-pink); }
-.rank-2 { background: var(--neon-cyan); color: var(--bg-dark); box-shadow: 0 0 15px var(--neon-cyan); }
-.rank-3 { background: var(--neon-green); color: var(--bg-dark); box-shadow: 0 0 15px var(--neon-green); }
+.rank-1 {
+  border: 1px solid #ffd166;
+  background: rgba(255, 209, 102, 0.12);
+  box-shadow: 0 0 15px rgba(255, 209, 102, 0.35);
+}
+
+.rank-2 {
+  border: 1px solid #c7d2de;
+  background: rgba(199, 210, 222, 0.1);
+  box-shadow: 0 0 12px rgba(199, 210, 222, 0.25);
+}
+
+.rank-3 {
+  border: 1px solid #ff9f68;
+  background: rgba(255, 159, 104, 0.1);
+  box-shadow: 0 0 12px rgba(255, 159, 104, 0.25);
+}
+
+.rank-badge .participant-rank-value {
+  gap: 0.08rem;
+  font-size: 0.68rem;
+}
+
+.rank-badge .participant-rank-value svg {
+  width: 0.72rem;
+  height: 0.72rem;
+}
 
 .score {
   font-family: var(--font-retro);
