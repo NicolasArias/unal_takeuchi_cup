@@ -663,6 +663,7 @@ def _apply_video_submissions(
                 "problemId": solve["problemId"],
                 "problemIndex": contest_problem.index,
                 "problemName": solve["name"],
+                "submissionLink": solve.get("submissionLink"),
                 "problemUrl": (
                     f"https://atcoder.jp/contests/{contest.contest_id}"
                     f"/tasks/{solve['problemId']}"

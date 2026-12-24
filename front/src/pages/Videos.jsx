@@ -10,13 +10,13 @@ export default function Videos() {
   const [participant, setParticipant] = useState('');
   const [problem, setProblem] = useState('');
   const [mode, setMode] = useState('');
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const activeFilterCount = [contest, participant, problem, mode].filter(Boolean).length;
 
   const contests = useMemo(() => [...new Set(videos.map(video => video.contestId))], [videos]);
   const participants = useMemo(() => (
-    [...new Map(videos.map(video => [
-      video.handle,
-      { handle: video.handle, name: video.participantName || video.handle },
-    ])).values()].sort((left, right) => left.name.localeCompare(right.name, 'es'))
+    [...new Set(videos.map(video => video.handle))]
+      .sort((left, right) => left.localeCompare(right, 'en'))
   ), [videos]);
   const problems = useMemo(() => (
     [...new Map(videos.map(video => [
@@ -49,7 +49,21 @@ export default function Videos() {
         </p>
       </header>
 
-      <section className="videos-filters" aria-label="Filtros de videos">
+      <button
+        type="button"
+        className="videos-filter-toggle"
+        aria-controls="videos-filters"
+        aria-expanded={filtersOpen}
+        onClick={() => setFiltersOpen(open => !open)}
+      >
+        {filtersOpen ? 'Ocultar filtros' : `Filtros${activeFilterCount ? ` (${activeFilterCount})` : ''}`}
+        <span aria-hidden="true">{filtersOpen ? '−' : '+'}</span>
+      </button>
+      <section
+        id="videos-filters"
+        className={`videos-filters${filtersOpen ? ' videos-filters-open' : ''}`}
+        aria-label="Filtros de videos"
+      >
         <label>
           Contest
           <select value={contest} onChange={event => setContest(event.target.value)}>
@@ -63,8 +77,8 @@ export default function Videos() {
           Participante
           <select value={participant} onChange={event => setParticipant(event.target.value)}>
             <option value="">Todos los participantes</option>
-            {participants.map(item => (
-              <option key={item.handle} value={item.handle}>{item.name}</option>
+            {participants.map(handle => (
+              <option key={handle} value={handle}>{handle}</option>
             ))}
           </select>
         </label>

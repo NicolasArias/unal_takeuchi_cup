@@ -61,7 +61,7 @@ export default function VideoDetail() {
         <p>
           Explicado por{' '}
           <Link to={`/${encodeURIComponent(video.seasonSlug)}/participants/${encodeURIComponent(video.handle)}`}>
-            {video.participantName || video.handle}
+            {video.handle}
           </Link>
           {' · División '}{video.division}
         </p>
@@ -71,7 +71,7 @@ export default function VideoDetail() {
       <div className="video-player-wrap">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}`}
-          title={`Solución de ${video.problemName} por ${video.participantName || video.handle}`}
+          title={`Solución de ${video.problemName} por ${video.handle}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
@@ -94,7 +94,14 @@ export default function VideoDetail() {
         </div>
         {shareStatus && <p className="video-share-status" role="status">{shareStatus}</p>}
         <dl className="video-information-list">
-          <div><dt>Participante</dt><dd>{video.participantName || video.handle}</dd></div>
+          <div>
+            <dt>Participante</dt>
+            <dd>
+              <Link to={`/${encodeURIComponent(video.seasonSlug)}/participants/${encodeURIComponent(video.handle)}`}>
+                {video.handle}
+              </Link>
+            </dd>
+          </div>
           <div><dt>Contest</dt><dd>{video.contestId.toUpperCase()}</dd></div>
           <div><dt>Problema</dt><dd>{video.problemName} ({video.problemIndex})</dd></div>
           <div><dt>Modalidad</dt><dd>{modeLabel}</dd></div>
@@ -109,12 +116,14 @@ export default function VideoDetail() {
         </p>
         {video.description && <p className="video-description">{video.description}</p>}
         <div className="video-information-links">
+          {video.submissionLink && (
+            <a href={video.submissionLink} target="_blank" rel="noopener noreferrer">
+              Ver código de la solución en AtCoder ↗
+            </a>
+          )}
           <a href={video.problemUrl} target="_blank" rel="noopener noreferrer">
             Abrir problema en AtCoder ↗
           </a>
-          <Link to={`/${encodeURIComponent(video.seasonSlug)}/participants/${encodeURIComponent(video.handle)}`}>
-            Ver perfil del participante
-          </Link>
         </div>
       </section>
 

@@ -203,6 +203,13 @@ class GenerateStandingsTests(unittest.TestCase):
             [(video["handle"], video["bonusPercent"]) for video in detailed["videos"]],
             [("Betty", 25), ("Alice", 10)],
         )
+        videos_by_handle = {
+            video["handle"]: video for video in detailed["videos"]
+        }
+        self.assertEqual(
+            videos_by_handle["Alice"]["submissionLink"],
+            "https://atcoder.jp/contests/abc999/submissions/1",
+        )
 
         _, archived_details, _ = build_standings(
             self.data_path,

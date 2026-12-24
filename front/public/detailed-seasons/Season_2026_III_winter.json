@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-24T03:07:07.784735+00:00",
+  "generatedAt": "2026-12-24T05:08:28.449677+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -5171,6 +5171,7 @@
       "problemId": "abc489_d",
       "problemIndex": "D",
       "problemName": "Christmas Wish Exchange",
+      "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594405",
       "problemUrl": "https://atcoder.jp/contests/abc489/tasks/abc489_d",
       "youtubeId": "W3sRq8RZI28",
       "youtubeUrl": "https://youtu.be/W3sRq8RZI28?si=WslTUWeLn7cSsJLb",

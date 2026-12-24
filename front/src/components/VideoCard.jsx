@@ -34,7 +34,7 @@ export default function VideoCard({ video, compact = false }) {
           <Link
             to={`/${encodeURIComponent(video.seasonSlug)}/participants/${encodeURIComponent(video.handle)}`}
           >
-            {video.participantName || video.handle}
+            {video.handle}
           </Link>
           <span> · División {video.division}</span>
         </p>
