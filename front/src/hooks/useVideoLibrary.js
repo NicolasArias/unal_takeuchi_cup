@@ -18,7 +18,7 @@ export default function useVideoLibrary() {
     async function loadVideos() {
       try {
         const indexResponse = await fetch(
-          `${import.meta.env.BASE_URL}videos/index.json?t=${Date.now()}`,
+          `${import.meta.env.BASE_URL}video-data/index.json?t=${Date.now()}`,
           { cache: 'no-store' }
         );
         if (!indexResponse.ok) {
@@ -32,7 +32,7 @@ export default function useVideoLibrary() {
 
         const videoLists = await Promise.all(files.map(async file => {
           const response = await fetch(
-            `${import.meta.env.BASE_URL}videos/${encodeURIComponent(file)}?t=${Date.now()}`,
+            `${import.meta.env.BASE_URL}video-data/${encodeURIComponent(file)}?t=${Date.now()}`,
             { cache: 'no-store' }
           );
           if (!response.ok) {

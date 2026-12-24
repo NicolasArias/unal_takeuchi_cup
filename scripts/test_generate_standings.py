@@ -806,6 +806,18 @@ class GenerateStandingsTests(unittest.TestCase):
         )
 
         with tempfile.TemporaryDirectory() as output_dir:
+            legacy_videos_dir = (
+                Path(output_dir) / "front" / "public" / "videos"
+            )
+            legacy_videos_dir.mkdir(parents=True)
+            (legacy_videos_dir / "index.json").write_text(
+                "[]",
+                encoding="utf-8",
+            )
+            (legacy_videos_dir / "Season_old.json").write_text(
+                "[]",
+                encoding="utf-8",
+            )
             summary_path, detailed_path = write_standings_outputs(
                 summary,
                 detailed,
@@ -832,6 +844,24 @@ class GenerateStandingsTests(unittest.TestCase):
                 ),
                 ["Season_2026_II_winter.json"],
             )
+            video_data_dir = summary_path.parent.parent / "video-data"
+            self.assertEqual(
+                json.loads((video_data_dir / "index.json").read_text(
+                    encoding="utf-8"
+                )),
+                ["Season_2026_II_winter.json"],
+            )
+            self.assertEqual(
+                json.loads(
+                    (video_data_dir / "Season_2026_II_winter.json").read_text(
+                        encoding="utf-8"
+                    )
+                ),
+                detailed.get("videos", []),
+            )
+            self.assertFalse((legacy_videos_dir / "index.json").exists())
+            self.assertFalse((legacy_videos_dir / "Season_old.json").exists())
+            self.assertFalse(legacy_videos_dir.exists())
 
     def test_unchanged_outputs_are_not_rewritten_for_generated_at_changes(self):
         summary = [{"username": "Alice", "totalPoints": 25}]

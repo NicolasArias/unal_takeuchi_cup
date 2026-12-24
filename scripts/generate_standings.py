@@ -1002,7 +1002,8 @@ def write_standings_outputs(
     )
     summary_dir = project_root / "front" / "public" / "seasons"
     detailed_dir = project_root / "front" / "public" / "detailed-seasons"
-    videos_dir = project_root / "front" / "public" / "videos"
+    videos_dir = project_root / "front" / "public" / "video-data"
+    legacy_videos_dir = project_root / "front" / "public" / "videos"
     summary_dir.mkdir(parents=True, exist_ok=True)
     detailed_dir.mkdir(parents=True, exist_ok=True)
     videos_dir.mkdir(parents=True, exist_ok=True)
@@ -1028,6 +1029,17 @@ def write_standings_outputs(
     _write_json_if_changed(videos_path, detailed.get("videos", []))
     video_files = sorted(path.name for path in videos_dir.glob("Season_*.json"))
     _write_json_if_changed(videos_dir / "index.json", video_files)
+
+    if legacy_videos_dir.exists():
+        legacy_outputs = [
+            legacy_videos_dir / "index.json",
+            *legacy_videos_dir.glob("Season_*.json"),
+        ]
+        for legacy_output in legacy_outputs:
+            if legacy_output.is_file():
+                legacy_output.unlink()
+        if not any(legacy_videos_dir.iterdir()):
+            legacy_videos_dir.rmdir()
 
     return summary_path, detailed_path
 
