@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-24T05:08:28.449677+00:00",
+  "generatedAt": "2026-12-24T13:04:14.663254+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -834,9 +834,19 @@
               "fullName": "Diego Felipe Cabrera Salamanca",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
+              "totalPoints": 25,
+              "cupPoints": 2,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-24T13:02:14+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81647511"
+                }
+              ]
             },
             {
               "username": "danidiaztech",
