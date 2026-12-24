@@ -1,0 +1,24 @@
+[
+  {
+    "id": "abc489-tklmkn-abc489_d-W3sRq8RZI28",
+    "seasonSlug": "Season_2026_III_winter",
+    "handle": "tklmkn",
+    "participantName": "Jhonatan Torres Forero",
+    "division": 2,
+    "contestId": "abc489",
+    "contestName": "ユニークビジョンプログラミングコンテスト2026 クリスマス（AtCoder Beginner Contest 489）",
+    "contestUrl": "https://atcoder.jp/contests/abc489",
+    "problemId": "abc489_d",
+    "problemIndex": "D",
+    "problemName": "Christmas Wish Exchange",
+    "problemUrl": "https://atcoder.jp/contests/abc489/tasks/abc489_d",
+    "youtubeId": "W3sRq8RZI28",
+    "youtubeUrl": "https://youtu.be/W3sRq8RZI28?si=WslTUWeLn7cSsJLb",
+    "submittedAt": "2026-12-23T21:18:04-05:00",
+    "publicationEndDate": "2027-02-14T23:59:00-05:00",
+    "mode": "contest",
+    "bonusPercent": 10,
+    "bonusPoints": 40,
+    "description": null
+  }
+]
