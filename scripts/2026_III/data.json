@@ -12,6 +12,7 @@
     ],
     "upsolvingBonus": 25,
     "endDate": "2027-02-14T23:59:00-05:00",
+    "runningContestProcessWindowInMinutes": 180, 
     "points": [
         25,
         20,

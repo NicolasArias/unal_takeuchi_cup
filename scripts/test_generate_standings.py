@@ -65,16 +65,18 @@ class FakeAtCoderClient:
         provisional_rows: list[dict[str, Any]] | None = None,
         submissions: dict[str, list[AcceptedSubmission]] | None = None,
         contest: ContestInfo = CONTEST,
+        contests: dict[str, ContestInfo] | None = None,
     ) -> None:
         self.official_rows = official_rows or []
         self.provisional_rows = provisional_rows or []
         self.submissions = submissions or {}
         self.contest = contest
+        self.contests = contests or {}
         self.calls = []
 
     def get_contest(self, contest_id: str) -> ContestInfo:
         self.calls.append(("get_contest", contest_id))
-        return self.contest
+        return self.contests.get(contest_id, self.contest)
 
     def get_problems(self, contest: ContestInfo) -> tuple[ContestProblem, ...]:
         return contest.problems
@@ -125,6 +127,148 @@ class GenerateStandingsTests(unittest.TestCase):
 
     def test_upsolving_bonus_rounds_half_up(self):
         self.assertEqual(_calculate_upsolving_bonus(450, 25), 113)
+
+    def test_running_contest_window_is_loaded_and_validated(self):
+        self.assertEqual(load_data(self.data_path)[6], 0)
+        data = json.loads(self.data_path.read_text(encoding="utf-8"))
+        data["runningContestProcessWindowInMinutes"] = 180
+        self.data_path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(load_data(self.data_path)[6], 180)
+
+        for invalid_window in (-1, True, 1.5):
+            data["runningContestProcessWindowInMinutes"] = invalid_window
+            self.data_path.write_text(json.dumps(data), encoding="utf-8")
+            with self.subTest(value=invalid_window):
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "runningContestProcessWindowInMinutes",
+                ):
+                    load_data(self.data_path)
+
+    def test_active_contest_window_preserves_other_stages_and_processes_only_one(self):
+        data = json.loads(self.data_path.read_text(encoding="utf-8"))
+        data["contests"] = ["abc998", "abc999", "abc1000"]
+        data["runningContestProcessWindowInMinutes"] = 180
+        self.data_path.write_text(json.dumps(data), encoding="utf-8")
+
+        previous_contest = ContestInfo(
+            contest_id="abc998",
+            name="Previous contest",
+            start=datetime(2026, 11, 30, 10, tzinfo=UTC),
+            end=datetime(2026, 11, 30, 11, tzinfo=UTC),
+            url="https://atcoder.jp/contests/abc998",
+            problems=(),
+        )
+        future_contest = ContestInfo(
+            contest_id="abc1000",
+            name="Future contest",
+            start=datetime(2026, 12, 5, 10, tzinfo=UTC),
+            end=datetime(2026, 12, 5, 11, tzinfo=UTC),
+            url="https://atcoder.jp/contests/abc1000",
+            problems=(),
+        )
+
+        def cached_stage(contest, status, cup_points):
+            divisions = []
+            for division_number in (1, 2):
+                divisions.append(
+                    {
+                        "id": f"division-{division_number}",
+                        "participants": [
+                            {
+                                "username": participant["handle"],
+                                "cupPoints": cup_points
+                                if participant["handle"] == "Alice"
+                                else 0,
+                            }
+                            for participant in PARTICIPANTS
+                            if participant["division"] == division_number
+                        ],
+                    }
+                )
+            return {
+                "id": contest.contest_id,
+                "name": contest.name,
+                "startDate": contest.start.isoformat(),
+                "endDate": contest.end.isoformat(),
+                "url": contest.url,
+                "status": status,
+                "problems": [],
+                "divisions": divisions,
+            }
+
+        previous_stage = cached_stage(previous_contest, "official", 7)
+        cached_running_stage = cached_stage(CONTEST, "upcoming", 0)
+        future_stage = cached_stage(future_contest, "upcoming", 0)
+        old_current_video = {
+            "id": "old-current-video",
+            "contestId": "abc999",
+            "submittedAt": "2026-12-01T10:00:00+00:00",
+        }
+        previous_video = {
+            "id": "previous-video",
+            "contestId": "abc998",
+            "submittedAt": "2026-11-30T10:00:00+00:00",
+        }
+        previous_detailed = {
+            "generatedAt": "2026-12-01T09:00:00+00:00",
+            "cupPointsByRank": [25, 20, 17],
+            "videos": [old_current_video, previous_video],
+            "stages": [previous_stage, cached_running_stage, future_stage],
+        }
+        client = FakeAtCoderClient(
+            provisional_rows=[
+                {
+                    "UserScreenName": "Alice",
+                    "Rank": 1,
+                    "TaskResults": {"abc999_a": {"Score": 10000}},
+                },
+            ],
+        )
+
+        summary, detailed, _ = build_standings(
+            self.data_path,
+            client=client,
+            now=CONTEST_END + timedelta(minutes=180),
+            previous_detailed=previous_detailed,
+        )
+
+        self.assertEqual(
+            [call for call in client.calls if call[0] == "get_contest"],
+            [("get_contest", "abc999")],
+        )
+        self.assertTrue(
+            all(
+                call[2 if call[0] == "submissions" else 1] == "abc999"
+                for call in client.calls
+                if call[0] in ("official", "provisional", "submissions", "get_problem")
+            )
+        )
+        self.assertEqual(detailed["stages"][0], previous_stage)
+        self.assertEqual(detailed["stages"][2], future_stage)
+        self.assertEqual(detailed["stages"][1]["status"], "provisional")
+        self.assertEqual(detailed["videos"], [previous_video])
+        alice = next(row for row in summary if row["username"] == "Alice")
+        self.assertEqual(alice["stages"], [7, 25])
+        self.assertEqual(alice["totalPoints"], 32)
+
+        late_client = FakeAtCoderClient(
+            contests={
+                "abc998": previous_contest,
+                "abc999": CONTEST,
+                "abc1000": future_contest,
+            },
+        )
+        build_standings(
+            self.data_path,
+            client=late_client,
+            now=CONTEST_END + timedelta(minutes=180, seconds=1),
+            previous_detailed=previous_detailed,
+        )
+        self.assertEqual(
+            {call[1] for call in late_client.calls if call[0] == "get_contest"},
+            {"abc998", "abc999", "abc1000"},
+        )
 
     def test_approved_videos_add_performance_bonus_and_publish_video_metadata(self):
         data = json.loads(self.data_path.read_text(encoding="utf-8"))
@@ -230,7 +374,7 @@ class GenerateStandingsTests(unittest.TestCase):
         data["upsolvingBonus"] = 25
         data["endDate"] = "2027-02-14T23:59:00-05:00"
         self.data_path.write_text(json.dumps(data), encoding="utf-8")
-        _, _, _, _, upsolving_bonus, _ = load_data(self.data_path)
+        _, _, _, _, upsolving_bonus, _, _ = load_data(self.data_path)
 
         _, detailed, _ = build_standings(
             self.data_path,

@@ -59,6 +59,7 @@ def load_data(
     str | None,
     int,
     str | None,
+    int,
 ]:
     with data_path.open(encoding="utf-8") as data_file:
         data = json.load(data_file)
@@ -72,6 +73,7 @@ def load_data(
     label = data.get("label")
     upsolving_bonus = data.get("upsolvingBonus")
     tournament_end_date = data.get("endDate")
+    running_contest_window = data.get("runningContestProcessWindowInMinutes", 0)
 
     if not isinstance(contests, list) or not all(
         isinstance(item, str) and item for item in contests
@@ -87,6 +89,11 @@ def load_data(
         raise ValueError("data.json must contain a list of non-negative integer points")
     if type(upsolving_bonus) is not int or not 0 <= upsolving_bonus <= 100:
         raise ValueError("data.json upsolvingBonus must be an integer from 0 to 100")
+    if type(running_contest_window) is not int or running_contest_window < 0:
+        raise ValueError(
+            "data.json runningContestProcessWindowInMinutes must be a "
+            "non-negative integer"
+        )
     if not isinstance(participants, list) or not all(
         isinstance(item, dict) for item in participants
     ):
@@ -171,6 +178,7 @@ def load_data(
         label,
         upsolving_bonus,
         tournament_end_date,
+        running_contest_window,
     )
 
 
@@ -799,10 +807,206 @@ def _build_stage(
     )
 
 
+def _parse_cached_date(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.utcoffset() is not None else None
+
+
+def _get_cached_contests(
+    contest_ids: list[str],
+    previous_detailed: dict[str, Any] | None,
+) -> list[ContestInfo] | None:
+    if previous_detailed is None:
+        return None
+    stages = previous_detailed.get("stages")
+    if not isinstance(stages, list):
+        return None
+
+    stages_by_id = {
+        stage.get("id"): stage
+        for stage in stages
+        if isinstance(stage, dict) and isinstance(stage.get("id"), str)
+    }
+    if len(stages_by_id) != len(stages) or set(stages_by_id) != set(contest_ids):
+        return None
+
+    cached_contests = []
+    for stage in stages:
+        contest_id = stage["id"]
+        name = stage.get("name")
+        url = stage.get("url")
+        cached_contests.append(
+            ContestInfo(
+                contest_id=contest_id,
+                name=name if isinstance(name, str) else contest_id,
+                start=_parse_cached_date(stage.get("startDate")),
+                end=_parse_cached_date(stage.get("endDate")),
+                url=(
+                    url
+                    if isinstance(url, str)
+                    else f"https://atcoder.jp/contests/{contest_id}"
+                ),
+                problems=(),
+            )
+        )
+    return cached_contests
+
+
+def _find_running_contest(
+    contests: list[ContestInfo],
+    now: datetime,
+    processing_window: timedelta,
+) -> ContestInfo | None:
+    running_contests = [
+        contest
+        for contest in contests
+        if contest.start is not None
+        and contest.end is not None
+        and contest.start <= now <= contest.end + processing_window
+    ]
+    return max(
+        running_contests,
+        key=lambda contest: (contest.start, contest.contest_id),
+        default=None,
+    )
+
+
+def _get_stage_cup_points(
+    stage: dict[str, Any],
+    division_id: str,
+    handle: str,
+) -> int:
+    for division in stage.get("divisions", []):
+        if division.get("id") != division_id:
+            continue
+        for participant in division.get("participants", []):
+            if participant.get("username", "").casefold() == handle.casefold():
+                return participant.get("cupPoints", 0)
+    return 0
+
+
+def _build_summary_from_detailed(
+    participants: list[dict[str, Any]],
+    has_woman_field: bool,
+    detailed_stages: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    started_stages = [
+        stage
+        for stage in detailed_stages
+        if stage.get("status") not in ("upcoming", "unannounced")
+    ]
+    summary = []
+    for participant in participants:
+        handle = participant["handle"]
+        division_id = f"division-{participant['division']}"
+        stages = [
+            _get_stage_cup_points(stage, division_id, handle)
+            for stage in started_stages
+        ]
+        summary_row = {
+            "username": handle,
+            "division": participant["division"],
+            "totalPoints": sum(stages),
+            "stages": stages,
+        }
+        if participant.get("fullName") is not None:
+            summary_row["fullName"] = participant["fullName"]
+        if participant.get("Institution") is not None:
+            summary_row["Institution"] = participant["Institution"]
+        if has_woman_field:
+            summary_row["woman"] = participant["woman"]
+            if participant["woman"]:
+                summary_row["woman_stages"] = [
+                    _get_stage_cup_points(
+                        stage,
+                        f"{division_id}-women",
+                        handle,
+                    )
+                    for stage in started_stages
+                ]
+        summary.append(summary_row)
+
+    summary.sort(
+        key=lambda participant: (
+            participant["division"],
+            -participant["totalPoints"],
+            participant["username"].casefold(),
+        )
+    )
+    return summary
+
+
+def _merge_running_contest(
+    previous_detailed: dict[str, Any],
+    contest: ContestInfo,
+    stage: dict[str, Any],
+    stage_videos: list[dict[str, Any]],
+    participants: list[dict[str, Any]],
+    has_woman_field: bool,
+    division_eligibility: dict[str, dict[str, int | bool]],
+    points: list[int],
+    upsolving_bonus: int,
+    upsolving_cutoff: datetime | None,
+    tournament_end_date: str | None,
+    now: datetime,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    detailed_stages = list(previous_detailed["stages"])
+    stage_index = next(
+        index
+        for index, previous_stage in enumerate(detailed_stages)
+        if previous_stage["id"] == contest.contest_id
+    )
+    detailed_stages[stage_index] = stage
+
+    previous_videos = previous_detailed.get("videos", [])
+    if not isinstance(previous_videos, list) or not all(
+        isinstance(video, dict) for video in previous_videos
+    ):
+        raise ValueError("Cached detailed standings videos must be a list")
+    published_videos = [
+        video
+        for video in previous_videos
+        if video.get("contestId") != contest.contest_id
+    ]
+    published_videos.extend(stage_videos)
+    published_videos.sort(
+        key=lambda video: (video["submittedAt"], video["id"]),
+        reverse=True,
+    )
+
+    detailed = dict(previous_detailed)
+    detailed.update(
+        {
+            "cupPointsByRank": points,
+            "generatedAt": now.isoformat(),
+            "tournamentEndDate": tournament_end_date,
+            "upsolvingBonus": upsolving_bonus,
+            "upsolvingCutoff": (
+                upsolving_cutoff.isoformat() if upsolving_cutoff is not None else None
+            ),
+            "divisionEligibility": division_eligibility,
+            "stages": detailed_stages,
+            "videos": published_videos,
+        }
+    )
+    summary = _build_summary_from_detailed(
+        participants,
+        has_woman_field,
+        detailed_stages,
+    )
+    return summary, detailed
+
+
 def build_standings(
     data_path: Path,
     client: AtCoderDataSource | None = None,
     now: datetime | None = None,
+    previous_detailed: dict[str, Any] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any], str | None]:
     (
         contest_ids,
@@ -811,6 +1015,7 @@ def build_standings(
         label,
         upsolving_bonus,
         tournament_end_date,
+        running_contest_window_minutes,
     ) = load_data(data_path)
     if now is None:
         now = datetime.now(timezone.utc)
@@ -839,6 +1044,78 @@ def build_standings(
         if participant["division"] in eligible_divisions
     ]
     client = client or AtCoderClient()
+    season_slug = (
+        f"Season_{data_path.parent.name}_{label}"
+        if label is not None
+        else f"Season_{data_path.parent.name}"
+    )
+    with data_path.open(encoding="utf-8") as data_file:
+        configured_videos = json.load(data_file).get("videos", [])
+    if not isinstance(configured_videos, list) or not all(
+        isinstance(video, dict) for video in configured_videos
+    ):
+        raise ValueError("data.json videos must be a list of video submissions")
+
+    processing_window = timedelta(minutes=running_contest_window_minutes)
+    cached_contests = _get_cached_contests(contest_ids, previous_detailed)
+    cached_running_contest = (
+        _find_running_contest(cached_contests, now, processing_window)
+        if cached_contests is not None
+        else None
+    )
+    if (
+        previous_detailed is not None
+        and cached_contests is not None
+        and cached_running_contest is not None
+    ):
+        running_contest = client.get_contest(cached_running_contest.contest_id)
+        if (
+            running_contest.start == cached_running_contest.start
+            and running_contest.end == cached_running_contest.end
+            and _find_running_contest([running_contest], now, processing_window)
+            is not None
+        ):
+            target_index = next(
+                index
+                for index, contest in enumerate(cached_contests)
+                if contest.contest_id == running_contest.contest_id
+            )
+            contests = list(cached_contests)
+            contests[target_index] = running_contest
+            upsolving_cutoff = (
+                max(contest.end for contest in contests if contest.end is not None)
+                + UPSOLVING_GRACE_PERIOD
+                if all(contest.end is not None for contest in contests)
+                else None
+            )
+            stage, _, _, _, stage_videos = _build_stage(
+                client,
+                running_contest,
+                participants,
+                points,
+                has_woman_field,
+                upsolving_bonus,
+                upsolving_cutoff,
+                now,
+                configured_videos,
+                season_slug,
+                tournament_end_date,
+            )
+            summary, detailed = _merge_running_contest(
+                previous_detailed,
+                running_contest,
+                stage,
+                stage_videos,
+                participants,
+                has_woman_field,
+                division_eligibility,
+                points,
+                upsolving_bonus,
+                upsolving_cutoff,
+                tournament_end_date,
+                now,
+            )
+            return summary, detailed, label
 
     contests = sorted(
         (client.get_contest(contest_id) for contest_id in contest_ids),
@@ -880,18 +1157,6 @@ def build_standings(
 
     detailed_stages = []
     published_videos = []
-    season_slug = (
-        f"Season_{data_path.parent.name}_{label}"
-        if label is not None
-        else f"Season_{data_path.parent.name}"
-    )
-    with data_path.open(encoding="utf-8") as data_file:
-        configured_videos = json.load(data_file).get("videos", [])
-    if not isinstance(configured_videos, list) or not all(
-        isinstance(video, dict) for video in configured_videos
-    ):
-        raise ValueError("data.json videos must be a list of video submissions")
-
     for contest in contests:
         stage, general_points, woman_points, started, stage_videos = _build_stage(
             client,
@@ -1063,7 +1328,30 @@ def main() -> None:
     if not data_path.is_file():
         parser.error(f"No data file found for stage '{stage_name}': {data_path}")
 
-    summary, detailed, label = build_standings(data_path)
+    _, _, _, label, _, _, _ = load_data(data_path)
+    output_name = (
+        f"Season_{stage_name}_{label}.json"
+        if label is not None
+        else f"Season_{stage_name}.json"
+    )
+    detailed_path = (
+        PROJECT_ROOT
+        / "front"
+        / "public"
+        / "detailed-seasons"
+        / output_name
+    )
+    previous_detailed = None
+    if detailed_path.is_file():
+        with detailed_path.open(encoding="utf-8") as detailed_file:
+            previous_detailed = json.load(detailed_file)
+        if not isinstance(previous_detailed, dict):
+            parser.error(f"Cached detailed standings must be an object: {detailed_path}")
+
+    summary, detailed, label = build_standings(
+        data_path,
+        previous_detailed=previous_detailed,
+    )
     summary_path, detailed_path = write_standings_outputs(
         summary,
         detailed,
