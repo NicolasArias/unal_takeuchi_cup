@@ -1,6 +1,7 @@
 import './Videos.css';
 import { useMemo, useState } from 'react';
 import VideoCard from '../components/VideoCard';
+import { VIDEO_SUBMISSION_FORM_URL } from '../config/videoSubmissions';
 import useVideoLibrary from '../hooks/useVideoLibrary';
 
 export default function Videos() {
@@ -36,7 +37,15 @@ export default function Videos() {
         <p className="videos-eyebrow">Aprender en comunidad</p>
         <h1 className="page-title">Soluciones en video</h1>
         <p className="page-subtitle">
-          Explora diferentes enfoques para los problemas de la Copa, explicados por sus participantes.
+          Aprende de los enfoques compartidos por la comunidad.{' '}
+          <a
+            className="videos-submit-link"
+            href={VIDEO_SUBMISSION_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Comparte tu explicación ↗
+          </a>
         </p>
       </header>
 

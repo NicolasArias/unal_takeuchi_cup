@@ -17,6 +17,20 @@
   text-transform: uppercase;
 }
 
+.videos-submit-link {
+  color: var(--neon-green);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(57, 255, 20, 0.5);
+  text-underline-offset: 0.2em;
+  white-space: nowrap;
+}
+
+.videos-submit-link:hover,
+.videos-submit-link:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 .videos-filters {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -47,6 +61,7 @@
 }
 
 .videos-filters select:focus-visible,
+.videos-submit-link:focus-visible,
 .video-share-button:focus-visible,
 .video-card a:focus-visible {
   outline: 2px solid var(--neon-green);
