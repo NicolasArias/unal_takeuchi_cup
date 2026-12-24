@@ -66,6 +66,7 @@ function getChangedPoints(coordinates, key) {
 
 function getEventTypeLabel(type) {
   if (type === 'upsolve') return 'Upsolving';
+  if (type === 'video') return 'Video explicativo';
   if (type === 'settle') return 'Fin del contest';
   if (type === 'snapshot') return 'Actualización provisional';
   return 'Inicio';
@@ -174,18 +175,19 @@ export default function ParticipantPointsChart({ points }) {
           aria-pressed={visibleSeries.rank}
           onClick={() => toggleSeries('rank')}
         >
-          <i className="participant-chart-legend-rank" /> Ranking (AtCoder + upsolving)
+          <i className="participant-chart-legend-rank" /> Ranking (ATC + UPS + videos)
         </button>
         <span className="participant-chart-event-legend">
           <i className="participant-chart-marker-contest" /> Contest
           <i className="participant-chart-marker-upsolve" /> Upsolving
+          <i className="participant-chart-marker-video" /> Video
         </span>
       </div>
       <svg
         className="participant-chart-svg"
         viewBox={`0 0 ${CHART_WIDTH} ${CHART_HEIGHT}`}
         role="img"
-        aria-label="Evolución de puntos de la Copa y puntos de ranking acumulados a lo largo del torneo"
+        aria-label="Evolución de puntos de la Copa y puntos de desempeño, incluidos upsolving y videos, a lo largo del torneo"
       >
         {[0, 0.5, 1].map(fraction => {
           const y = PLOT.top + plotHeight * (1 - fraction);
@@ -255,6 +257,16 @@ export default function ParticipantPointsChart({ points }) {
                   tabIndex={0}
                   aria-describedby="participant-chart-tooltip"
                   aria-label={`${point.label}. Upsolving. Ranking ${formatNumber(point.rankPoints)}, Copa ${formatNumber(point.cupPoints)}.`}
+                  {...getMarkerHandlers(point, showTooltip, hideTooltip)}
+                />
+              ) : point.type === 'video' ? (
+                <polygon
+                  className="participant-chart-dot-rank participant-chart-dot-rank-video"
+                  points={`${x},${y - 5} ${x + 5},${y + 4} ${x - 5},${y + 4}`}
+                  key={`rank-${index}`}
+                  tabIndex={0}
+                  aria-describedby="participant-chart-tooltip"
+                  aria-label={`${point.label}. Video explicativo. Ranking ${formatNumber(point.rankPoints)}, Copa ${formatNumber(point.cupPoints)}.`}
                   {...getMarkerHandlers(point, showTooltip, hideTooltip)}
                 />
               ) : (

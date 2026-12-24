@@ -4,7 +4,7 @@ import {
   getLastSolveTime,
   getStageDivision,
   isCountedStage,
-} from './participantStats';
+} from './participantStats.js';
 
 function createStageState(stage, division) {
   return {
@@ -14,6 +14,26 @@ function createStageState(stage, division) {
     awards: new Map(),
     lastSolveTimes: new Map(),
   };
+}
+
+function getVideoBonusPoints(participant) {
+  return (participant.solvedProblems ?? []).reduce(
+    (total, problem) => total + (problem.videoBonus ?? 0),
+    0
+  );
+}
+
+function getVideoEventTime(problem, stage) {
+  const submittedAt = Date.parse(problem.videoBonusSubmissionDate);
+  if (!Number.isFinite(submittedAt)) return null;
+
+  const solutionTime = Date.parse(problem.submissionDate);
+  const contestEndTime = Date.parse(stage.endDate);
+  return Math.max(
+    submittedAt,
+    Number.isFinite(solutionTime) ? solutionTime : Number.NEGATIVE_INFINITY,
+    Number.isFinite(contestEndTime) ? contestEndTime : Number.NEGATIVE_INFINITY
+  );
 }
 
 function updateStageAwards(state, pointsByRank) {
@@ -69,24 +89,52 @@ function getEvents(detailedData, divisionId) {
       for (const participant of division.participants ?? []) {
         for (const problem of participant.solvedProblems ?? []) {
           const submissionTime = Date.parse(problem.submissionDate);
-          if (!problem.upsolved || !Number.isFinite(submissionTime)) continue;
+          if (problem.upsolved && Number.isFinite(submissionTime)) {
+            events.push({
+              type: 'upsolve',
+              time: submissionTime,
+              stageIndex,
+              username: participant.username,
+              points: problem.obtainedScore - (problem.videoBonus ?? 0),
+              problemName: problem.name,
+              problemId: problem.problemId,
+            });
+          }
+
+          const videoTime = getVideoEventTime(problem, stage);
+          if (problem.videoBonus > 0 && videoTime !== null) {
+            events.push({
+              type: 'video',
+              time: videoTime,
+              stageIndex,
+              username: participant.username,
+              points: problem.videoBonus,
+              problemName: problem.name,
+              problemId: problem.problemId,
+            });
+          }
+        }
+      }
+    } else if (stage.status === 'provisional') {
+      events.push({ type: 'snapshot', time: snapshotTime, stageIndex });
+      for (const participant of division.participants ?? []) {
+        for (const problem of participant.solvedProblems ?? []) {
+          if (!(problem.videoBonus > 0)) continue;
           events.push({
-            type: 'upsolve',
-            time: submissionTime,
+            type: 'video',
+            time: snapshotTime,
             stageIndex,
             username: participant.username,
-            points: problem.obtainedScore,
+            points: problem.videoBonus,
             problemName: problem.name,
             problemId: problem.problemId,
           });
         }
       }
-    } else if (stage.status === 'provisional') {
-      events.push({ type: 'snapshot', time: snapshotTime, stageIndex });
     }
   });
 
-  const eventPriority = { settle: 0, upsolve: 1, snapshot: 2 };
+  const eventPriority = { settle: 0, upsolve: 1, snapshot: 2, video: 3 };
   events.sort((left, right) => (
     left.time - right.time
     || eventPriority[left.type] - eventPriority[right.type]
@@ -112,7 +160,12 @@ function applyTimelineEvent(event, state, detailedData) {
         .filter(problem => !problem.upsolved);
       state.scores.set(
         key,
-        officialProblems.reduce((total, problem) => total + problem.obtainedScore, 0)
+        officialProblems.reduce(
+          (total, problem) => (
+            total + problem.obtainedScore - (problem.videoBonus ?? 0)
+          ),
+          0
+        )
       );
       state.lastSolveTimes.set(
         key,
@@ -136,12 +189,25 @@ function applyTimelineEvent(event, state, detailedData) {
     return `${event.username} resolvió ${getProblemLetter(event.problemId, event.problemName)} por upsolving`;
   }
 
+  if (event.type === 'video') {
+    const key = event.username.toLowerCase();
+    state.scores.set(key, (state.scores.get(key) ?? 0) + event.points);
+    updateStageAwards(state, pointsByRank);
+    return (
+      `${event.username} obtuvo +${event.points} puntos por el video de `
+      + getProblemLetter(event.problemId, event.problemName)
+    );
+  }
+
   for (const participant of state.rows) {
     const key = participant.username.toLowerCase();
-    state.scores.set(key, participant.totalPoints ?? 0);
-    state.awards.set(key, participant.cupPoints ?? 0);
+    state.scores.set(
+      key,
+      (participant.totalPoints ?? 0) - getVideoBonusPoints(participant)
+    );
     state.lastSolveTimes.set(key, getLastSolveTime(participant));
   }
+  updateStageAwards(state, pointsByRank);
   return `${state.stage.name}: datos provisionales actualizados`;
 }
 

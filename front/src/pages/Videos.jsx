@@ -1,0 +1,104 @@
+import './Videos.css';
+import { useMemo, useState } from 'react';
+import VideoCard from '../components/VideoCard';
+import useVideoLibrary from '../hooks/useVideoLibrary';
+
+export default function Videos() {
+  const { videos, isLoading, error } = useVideoLibrary();
+  const [contest, setContest] = useState('');
+  const [participant, setParticipant] = useState('');
+  const [problem, setProblem] = useState('');
+  const [mode, setMode] = useState('');
+
+  const contests = useMemo(() => [...new Set(videos.map(video => video.contestId))], [videos]);
+  const participants = useMemo(() => (
+    [...new Map(videos.map(video => [
+      video.handle,
+      { handle: video.handle, name: video.participantName || video.handle },
+    ])).values()].sort((left, right) => left.name.localeCompare(right.name, 'es'))
+  ), [videos]);
+  const problems = useMemo(() => (
+    [...new Map(videos.map(video => [
+      video.problemId,
+      { id: video.problemId, label: `${video.problemIndex}. ${video.problemName}` },
+    ])).values()].sort((left, right) => left.label.localeCompare(right.label, 'es'))
+  ), [videos]);
+  const filteredVideos = videos.filter(video => (
+    (!contest || video.contestId === contest)
+    && (!participant || video.handle === participant)
+    && (!problem || video.problemId === problem)
+    && (!mode || video.mode === mode)
+  ));
+
+  return (
+    <section className="videos-page">
+      <header className="videos-header">
+        <p className="videos-eyebrow">Aprender en comunidad</p>
+        <h1 className="page-title">Soluciones en video</h1>
+        <p className="page-subtitle">
+          Explora diferentes enfoques para los problemas de la Copa, explicados por sus participantes.
+        </p>
+      </header>
+
+      <section className="videos-filters" aria-label="Filtros de videos">
+        <label>
+          Contest
+          <select value={contest} onChange={event => setContest(event.target.value)}>
+            <option value="">Todos los contests</option>
+            {contests.map(item => (
+              <option key={item} value={item}>{item.toUpperCase()}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Participante
+          <select value={participant} onChange={event => setParticipant(event.target.value)}>
+            <option value="">Todos los participantes</option>
+            {participants.map(item => (
+              <option key={item.handle} value={item.handle}>{item.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Problema
+          <select value={problem} onChange={event => setProblem(event.target.value)}>
+            <option value="">Todos los problemas</option>
+            {problems.map(item => (
+              <option key={item.id} value={item.id}>{item.label}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Modalidad
+          <select value={mode} onChange={event => setMode(event.target.value)}>
+            <option value="">Todas las modalidades</option>
+            <option value="contest">Resuelto en contest</option>
+            <option value="upsolving">Resuelto por upsolving</option>
+          </select>
+        </label>
+      </section>
+
+      {isLoading ? (
+        <p className="videos-message" role="status">Cargando videos aprobados...</p>
+      ) : error ? (
+        <p className="videos-message videos-error" role="alert">{error}</p>
+      ) : filteredVideos.length > 0 ? (
+        <>
+          <p className="videos-results-count">
+            {filteredVideos.length} {filteredVideos.length === 1 ? 'explicación' : 'explicaciones'}
+            {' · ordenadas de la más reciente a la más antigua'}
+          </p>
+          <div className="videos-grid">
+            {filteredVideos.map(video => <VideoCard key={video.id} video={video} />)}
+          </div>
+        </>
+      ) : (
+        <p className="videos-message">
+          {videos.length
+            ? 'No hay explicaciones que coincidan con esos filtros.'
+            : 'Aún no hay explicaciones aprobadas para publicar.'}
+        </p>
+      )}
+    </section>
+  );
+}

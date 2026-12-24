@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
+  getVideoBonusOpportunities,
   getPendingUpsolveCount,
   getUpsolveOpportunities,
 } from './participantStats.js';
@@ -68,6 +69,89 @@ test('seasons without an upsolving bonus do not show opportunities', () => {
     [],
   );
   assert.equal(getPendingUpsolveCount(season, 'division-1', 'Alice', currentTime), 0);
+});
+
+test('solved problems show video bonus projections and rank changes', () => {
+  const season = {
+    tournamentEndDate: '2027-02-14T23:59:00-05:00',
+    cupPointsByRank: [25, 20],
+    stages: [{
+      status: 'official',
+      problems: [],
+      divisions: [{
+        id: 'division-1',
+        participants: [
+          {
+            username: 'Alice',
+            atcoderRank: 2,
+            totalPoints: 450,
+            cupPoints: 20,
+            solvedProblems: [
+              {
+                problemId: 'abc489_a',
+                officialScore: 400,
+                obtainedScore: 400,
+                upsolved: false,
+              },
+              {
+                problemId: 'abc489_b',
+                officialScore: 200,
+                obtainedScore: 50,
+                upsolved: true,
+              },
+              {
+                problemId: 'abc489_c',
+                officialScore: 300,
+                obtainedScore: 330,
+                upsolved: false,
+                videoBonus: 30,
+              },
+            ],
+          },
+          {
+            username: 'Bob',
+            atcoderRank: 1,
+            totalPoints: 480,
+            cupPoints: 25,
+            solvedProblems: [],
+          },
+        ],
+      }],
+    }],
+  };
+
+  const opportunities = getVideoBonusOpportunities(
+    season,
+    'division-1',
+    'Alice',
+    currentTime,
+  );
+
+  assert.deepEqual(
+    opportunities.map(item => [item.problem.problemId, item.bonusPercent, item.bonusPoints]),
+    [['abc489_a', 10, 40], ['abc489_b', 25, 50]],
+  );
+  assert.equal(opportunities[0].currentRank, 2);
+  assert.equal(opportunities[0].projectedRank, 1);
+  assert.equal(opportunities[0].currentCupPoints, 20);
+  assert.equal(opportunities[0].projectedCupPoints, 25);
+});
+
+test('video bonus projections stop after the season video deadline', () => {
+  const season = {
+    tournamentEndDate: '2026-12-20T23:59:00-05:00',
+    stages: [],
+  };
+
+  assert.deepEqual(
+    getVideoBonusOpportunities(
+      season,
+      'division-1',
+      'Alice',
+      Date.parse('2026-12-22T00:00:00Z'),
+    ),
+    [],
+  );
 });
 
 test('zero-percent seasons do not show upsolving opportunities', () => {

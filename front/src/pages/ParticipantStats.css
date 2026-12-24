@@ -231,6 +231,14 @@
   color: var(--text-main);
 }
 
+.participant-stats-table .participant-solve-row-video > td {
+  background: rgba(57, 255, 20, 0.09);
+}
+
+.participant-stats-table .participant-solve-row-video > td:first-child {
+  border-left: 3px solid rgba(57, 255, 20, 0.8);
+}
+
 .participant-stats-table a {
   color: var(--neon-cyan);
 }

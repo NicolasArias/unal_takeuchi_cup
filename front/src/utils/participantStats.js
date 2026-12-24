@@ -1,4 +1,9 @@
-import { calculateUpsolvingBonus } from './upsolving.js';
+import {
+  calculateUpsolvingBonus,
+  calculateVideoBonus,
+  OFFICIAL_VIDEO_BONUS_PERCENT,
+  UPSOLVING_VIDEO_BONUS_PERCENT,
+} from './upsolving.js';
 
 const EXCLUDED_STAGES = new Set(['upcoming', 'unannounced']);
 const UPSOLVE_ELIGIBLE_STAGE_STATUSES = new Set(['official', 'provisional']);
@@ -336,6 +341,81 @@ export function getUpsolveOpportunities(
             currentRankPoints,
             projectedRankPoints: currentRankPoints + bonusPoints,
             neighborComparisons,
+          };
+        });
+    });
+}
+
+export function isVideoSubmissionOpen(detailedData, currentTime = Date.now()) {
+  const videoDeadline = Date.parse(detailedData.tournamentEndDate);
+  return Number.isFinite(videoDeadline) && currentTime <= videoDeadline;
+}
+
+export function getVideoBonusOpportunities(
+  detailedData,
+  divisionId,
+  username,
+  currentTime = Date.now(),
+) {
+  if (!isVideoSubmissionOpen(detailedData, currentTime)) return [];
+
+  const currentRanking = getDivisionLeaderboard(detailedData.stages, divisionId);
+  const currentParticipantIndex = currentRanking.findIndex(
+    row => row.username.toLowerCase() === username.toLowerCase()
+  );
+  if (currentParticipantIndex < 0) return [];
+
+  const rankPointsByUsername = getDivisionRankPoints(detailedData.stages, divisionId);
+  const currentRankPoints = rankPointsByUsername.get(username.toLowerCase()) ?? 0;
+  const currentCupPoints = currentRanking[currentParticipantIndex].totalCupPoints;
+
+  return getDivisionRows(detailedData.stages, divisionId)
+    .flatMap(({ stage, stageIndex, division }) => {
+      if (!UPSOLVE_ELIGIBLE_STAGE_STATUSES.has(stage.status) || !division) return [];
+
+      const participant = getParticipant(division.participants, username);
+      if (!participant) return [];
+
+      return (participant.solvedProblems ?? [])
+        .filter(problem => (
+          !(problem.videoBonus > 0)
+          && Number.isFinite(problem.officialScore)
+          && problem.officialScore > 0
+        ))
+        .map(problem => {
+          const bonusPoints = calculateVideoBonus(problem.officialScore, problem.upsolved);
+          const projectedAwards = getProjectedStageAwards(
+            detailedData,
+            division,
+            username,
+            bonusPoints,
+            currentTime
+          );
+          const projectedLeaderboard = getProjectedOverallRank(
+            detailedData,
+            divisionId,
+            username,
+            stageIndex,
+            projectedAwards
+          );
+          const projectedParticipant = projectedLeaderboard.ranking.find(
+            row => row.username.toLowerCase() === username.toLowerCase()
+          );
+
+          return {
+            stage,
+            stageIndex,
+            problem,
+            bonusPercent: problem.upsolved
+              ? UPSOLVING_VIDEO_BONUS_PERCENT
+              : OFFICIAL_VIDEO_BONUS_PERCENT,
+            bonusPoints,
+            currentRankPoints,
+            projectedRankPoints: currentRankPoints + bonusPoints,
+            currentCupPoints,
+            projectedCupPoints: projectedParticipant?.totalCupPoints ?? currentCupPoints,
+            currentRank: currentParticipantIndex + 1,
+            projectedRank: projectedLeaderboard.target,
           };
         });
     });

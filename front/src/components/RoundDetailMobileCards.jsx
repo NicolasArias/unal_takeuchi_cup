@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
 import PinnedParticipantIcon from './PinnedParticipantIcon';
 import TableHeaderHelp from './TableHeaderHelp';
+import { AnimatedNumber } from './RoundDetailTableCells';
 import {
-  AnimatedNumber,
   formatElapsedTime,
   getParticipantPointTotals,
-} from './RoundDetailTableCells';
-import { getProblemCell, getSolvedProblemCount } from '../utils/roundDetail';
+  getProblemCell,
+  getSolvedProblemCount,
+} from '../utils/roundDetail';
 
 function MobileProblemDetails({
   participant,
@@ -34,6 +35,11 @@ function MobileProblemDetails({
             {solved.upsolved ? 'UP' : 'AC'}
           </span>
           <strong><AnimatedNumber value={solved.obtainedScore} /></strong>
+          {solved.videoBonus > 0 && (
+            <small className="round-detail-video-bonus">
+              Video +<AnimatedNumber value={solved.videoBonus} />
+            </small>
+          )}
           {elapsedTime && <small>{elapsedTime}</small>}
           {solved.submissionLink && (
             <a
@@ -158,7 +164,7 @@ export default function RoundDetailMobileCards({
                         {participant.totalPoints}
                         <TableHeaderHelp
                           label="Puntos de ranking"
-                          description="Puntaje de desempeño de la ronda: puntos de AtCoder más puntos de upsolving."
+                          description="Puntaje de desempeño: puntos ATC más bonos por upsolving y videos explicativos."
                         />
                       </strong>
                     </span>
@@ -194,7 +200,7 @@ export default function RoundDetailMobileCards({
                             <AnimatedNumber value={participant.totalPoints} />
                             <TableHeaderHelp
                               label="Puntos de ranking"
-                              description="Puntaje de desempeño de la ronda: puntos de AtCoder más bonificaciones de upsolving. Se utiliza para ordenar a los participantes."
+                              description="Puntaje de desempeño: puntos ATC más bonificaciones por upsolving y videos explicativos. Se utiliza para ordenar a los participantes."
                             />
                           </strong>
                         </p>
@@ -214,7 +220,7 @@ export default function RoundDetailMobileCards({
                             <AnimatedNumber value={upsolvingPoints} />
                             <TableHeaderHelp
                               label="Puntos UPS"
-                              description="Suma de las bonificaciones obtenidas por resolver problemas después del contest."
+                              description="Suma de las bonificaciones por upsolving y por publicar videos explicativos aprobados."
                             />
                           </strong>
                         </p>

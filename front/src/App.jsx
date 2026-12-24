@@ -8,6 +8,8 @@ import About from './pages/About';
 import Registration from './pages/Registration';
 import RoundDetail from './pages/RoundDetail';
 import ParticipantStats from './pages/ParticipantStats';
+import Videos from './pages/Videos';
+import VideoDetail from './pages/VideoDetail';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -62,6 +64,7 @@ function App() {
           <ul id="primary-navigation" className={`nav-links ${isMenuOpen ? 'is-open' : ''}`}>
             <li><NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Inicio</NavLink></li>
             <li><NavLink to="/standings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Clasificación</NavLink></li>
+            <li><NavLink to="/videos" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Soluciones en video</NavLink></li>
             <li><NavLink to="/rules" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Reglas</NavLink></li>
             <li><NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Acerca de</NavLink></li>
             <li><NavLink to="/registration" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Registro</NavLink></li>
@@ -73,6 +76,8 @@ function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/standings" element={<Standings />} />
+          <Route path="/videos" element={<Videos />} />
+          <Route path="/videos/:videoId" element={<VideoDetail />} />
           <Route path="/:season/rounds/:roundNumber" element={<RoundDetail />} />
           <Route path="/:season/participants/:participant" element={<ParticipantStats />} />
           <Route path="/rules" element={<Rules />} />

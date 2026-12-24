@@ -5,11 +5,11 @@ import { Link } from 'react-router-dom';
 import { ParticipantRankValue } from './ParticipantAchievement';
 import PinnedParticipantIcon from './PinnedParticipantIcon';
 import RoundDetailMobileCards from './RoundDetailMobileCards';
+import { AnimatedNumber } from './RoundDetailTableCells';
 import {
-  AnimatedNumber,
   formatElapsedTime,
   getParticipantPointTotals,
-} from './RoundDetailTableCells';
+} from '../utils/roundDetail';
 import TableHeaderHelp from './TableHeaderHelp';
 import { getProblemCell } from '../utils/roundDetail';
 
@@ -131,7 +131,7 @@ export default function RoundDetailTable({
                 Rank points
                 <TableHeaderHelp
                   label="Puntos de ranking"
-                  description="Puntaje de desempeño de la ronda: puntos de AtCoder más puntos de upsolving."
+                  description="Puntaje de desempeño: puntos ATC más bonos por upsolving y videos explicativos."
                 />
               </span>
             </th>
@@ -149,7 +149,7 @@ export default function RoundDetailTable({
                 UPS points
                 <TableHeaderHelp
                   label="Puntos UPS"
-                  description="Suma de las bonificaciones obtenidas por resolver problemas después del contest."
+                  description="Suma de las bonificaciones por upsolving y por publicar videos explicativos aprobados."
                 />
               </span>
             </th>
@@ -259,6 +259,11 @@ export default function RoundDetailTable({
                         {solved.upsolved ? 'UP' : 'AC'}
                       </span>
                       <strong><AnimatedNumber value={solved.obtainedScore} /></strong>
+                      {solved.videoBonus > 0 && (
+                        <small className="round-detail-video-bonus">
+                          Video +<AnimatedNumber value={solved.videoBonus} />
+                        </small>
+                      )}
                       {elapsedTime && (
                         <small
                           className="round-detail-solve-time"

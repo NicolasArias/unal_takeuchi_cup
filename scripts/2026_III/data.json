@@ -352,5 +352,16 @@
             "fullName": "Felipe Sánchez",
             "Institution": "Universidad Tecnológica de Pereira"
         }
+    ],
+    "videos": [
+        {
+            "handle": "tklmkn",
+            "contestId": "abc489",
+            "problemId": "abc489_d",
+            "youtubeId": "W3sRq8RZI28",
+            "youtubeUrl": "https://youtu.be/W3sRq8RZI28?si=WslTUWeLn7cSsJLb",
+            "submittedAt": "2026-12-23T21:18:04-05:00",
+            "approved": true
+        }
     ]
 }

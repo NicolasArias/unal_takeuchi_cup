@@ -123,6 +123,14 @@
   font-size: 0.65rem;
 }
 
+.round-detail-solved .round-detail-video-bonus {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--neon-green);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
 .round-detail-solved .round-detail-submission-link {
   margin-left: 0.3rem;
   font-size: 0.75rem;
@@ -399,6 +407,11 @@
   .round-detail-mobile-problem-result > strong {
     color: var(--text-main);
     font-size: 0.75rem;
+  }
+
+  .round-detail-mobile-problem-result .round-detail-video-bonus {
+    color: var(--neon-green);
+    font-weight: 700;
   }
 
   .round-detail-mobile-unsolved {

@@ -237,11 +237,22 @@
     ]
   },
   {
-    "username": "DABBinho",
+    "username": "tklmkn",
     "division": 2,
     "totalPoints": 20,
     "stages": [
       20
+    ],
+    "fullName": "Jhonatan Torres Forero",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 17,
+    "stages": [
+      17
     ],
     "fullName": "Daniel Arturo Barrera Berrio",
     "Institution": "Universidad Nacional de Colombia",
@@ -250,23 +261,12 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 17,
-    "stages": [
-      17
-    ],
-    "fullName": "Junior Alexander Paternina Zapata",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "tklmkn",
-    "division": 2,
     "totalPoints": 14,
     "stages": [
       14
     ],
-    "fullName": "Jhonatan Torres Forero",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Junior Alexander Paternina Zapata",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {

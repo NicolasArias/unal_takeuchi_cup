@@ -91,6 +91,9 @@ def load_data(
         isinstance(item, dict) for item in participants
     ):
         raise ValueError("data.json must contain a participants list")
+    videos = data.get("videos", [])
+    if not isinstance(videos, list) or not all(isinstance(item, dict) for item in videos):
+        raise ValueError("data.json videos must be a list of video submissions")
     if label is not None and not isinstance(label, str):
         raise ValueError("data.json label must be a string")
     if tournament_end_date is not None:
@@ -126,6 +129,40 @@ def load_data(
         if normalized_handle in seen_handles:
             raise ValueError(f"Duplicate participant handle: {handle}")
         seen_handles.add(normalized_handle)
+
+    for video in videos:
+        handle = video.get("handle")
+        contest_id = video.get("contestId")
+        problem_id = video.get("problemId")
+        youtube_id = video.get("youtubeId")
+        submitted_at = video.get("submittedAt")
+        if not isinstance(handle, str) or handle.casefold() not in seen_handles:
+            raise ValueError("Every video must reference a registered participant handle")
+        if contest_id not in contests or not isinstance(contest_id, str):
+            raise ValueError(f"Unsupported contest for video submitted by {handle}")
+        if (
+            not isinstance(problem_id, str)
+            or not problem_id.startswith(f"{contest_id}_")
+        ):
+            raise ValueError(f"Invalid problem ID for video submitted by {handle}")
+        if not isinstance(youtube_id, str) or not re.fullmatch(
+            r"[A-Za-z0-9_-]{11}", youtube_id
+        ):
+            raise ValueError(f"Invalid YouTube video ID for {handle}")
+        if not isinstance(video.get("youtubeUrl"), str) or not video["youtubeUrl"]:
+            raise ValueError(f"Missing YouTube URL for video submitted by {handle}")
+        if type(video.get("approved")) is not bool:
+            raise ValueError(f"Video approval status must be boolean for {handle}")
+        if not isinstance(submitted_at, str):
+            raise ValueError(f"Missing video submission date for {handle}")
+        try:
+            parsed_submitted_at = datetime.fromisoformat(
+                submitted_at.replace("Z", "+00:00")
+            )
+        except ValueError as error:
+            raise ValueError(f"Invalid video submission date for {handle}") from error
+        if parsed_submitted_at.utcoffset() is None:
+            raise ValueError(f"Video submission date must include a timezone for {handle}")
 
     return (
         contests,
@@ -536,6 +573,114 @@ def _build_division_eligibility(
     return eligibility
 
 
+def _apply_video_submissions(
+    participant_results: dict[str, dict[str, Any]],
+    participants: list[dict[str, Any]],
+    contest: ContestInfo,
+    video_submissions: list[dict[str, Any]],
+    season_slug: str,
+    now: datetime,
+    tournament_end_date: str | None,
+) -> list[dict[str, Any]]:
+    participants_by_handle = {
+        participant["handle"].casefold(): participant for participant in participants
+    }
+    used_bonus_problems: set[tuple[str, str]] = set()
+    published_videos = []
+    publication_is_open = True
+    if tournament_end_date is not None:
+        end_date = datetime.fromisoformat(tournament_end_date.replace("Z", "+00:00"))
+        publication_is_open = now <= end_date
+
+    ordered_videos = sorted(
+        video_submissions,
+        key=lambda video: (video["submittedAt"], video["youtubeId"]),
+    )
+    for video in ordered_videos:
+        if video["contestId"] != contest.contest_id or video["approved"] is not True:
+            continue
+
+        handle = video["handle"]
+        handle_key = handle.casefold()
+        participant = participants_by_handle.get(handle_key)
+        result = participant_results.get(handle_key)
+        if participant is None or result is None:
+            continue
+
+        solve = next(
+            (
+                problem
+                for problem in result["solvedProblems"]
+                if problem["problemId"] == video["problemId"]
+            ),
+            None,
+        )
+        if solve is None:
+            continue
+
+        bonus_key = (handle_key, solve["problemId"])
+        bonus_percent = 0
+        bonus_points = 0
+        if bonus_key not in used_bonus_problems:
+            bonus_percent = 25 if solve["upsolved"] else 10
+            bonus_points = _calculate_upsolving_bonus(
+                solve["officialScore"], bonus_percent
+            )
+            solve["videoBonus"] = bonus_points
+            solve["videoBonusPercent"] = bonus_percent
+            solve["videoBonusSubmissionDate"] = video["submittedAt"]
+            solve["obtainedScore"] += bonus_points
+            result["totalPoints"] += bonus_points
+            used_bonus_problems.add(bonus_key)
+
+        if not publication_is_open:
+            continue
+
+        contest_problem = next(
+            (
+                problem
+                for problem in contest.problems
+                if problem.problem_id == solve["problemId"]
+            ),
+            None,
+        )
+        if contest_problem is None:
+            continue
+
+        published_videos.append(
+            {
+                "id": (
+                    f"{contest.contest_id}-{handle_key}-"
+                    f"{solve['problemId']}-{video['youtubeId']}"
+                ),
+                "seasonSlug": season_slug,
+                "handle": handle,
+                "participantName": participant.get("fullName", handle),
+                "division": participant["division"],
+                "contestId": contest.contest_id,
+                "contestName": contest.name,
+                "contestUrl": contest.url,
+                "problemId": solve["problemId"],
+                "problemIndex": contest_problem.index,
+                "problemName": solve["name"],
+                "problemUrl": (
+                    f"https://atcoder.jp/contests/{contest.contest_id}"
+                    f"/tasks/{solve['problemId']}"
+                ),
+                "youtubeId": video["youtubeId"],
+                "youtubeUrl": video["youtubeUrl"],
+                "submittedAt": video["submittedAt"],
+                "publicationEndDate": tournament_end_date,
+                "mode": "upsolving" if solve["upsolved"] else "contest",
+                "bonusPercent": bonus_percent,
+                "bonusPoints": bonus_points,
+                "description": video.get("description"),
+            }
+        )
+
+    return published_videos
+
+
 def _build_stage(
     client: AtCoderDataSource,
     contest: ContestInfo,
@@ -545,7 +690,10 @@ def _build_stage(
     upsolving_bonus: int,
     upsolving_cutoff: datetime | None,
     now: datetime,
-) -> tuple[dict[str, Any], dict[str, int], dict[str, int], bool]:
+    video_submissions: list[dict[str, Any]],
+    season_slug: str,
+    tournament_end_date: str | None,
+) -> tuple[dict[str, Any], dict[str, int], dict[str, int], bool, list[dict[str, Any]]]:
     if contest.start is None or contest.end is None:
         status = "unannounced"
         participant_results = {
@@ -602,6 +750,15 @@ def _build_stage(
                 now,
             )
 
+    published_videos = _apply_video_submissions(
+        participant_results,
+        participants,
+        contest,
+        video_submissions,
+        season_slug,
+        now,
+        tournament_end_date,
+    )
     divisions, general_points, woman_points = _build_divisions(
         participants,
         participant_results,
@@ -637,6 +794,7 @@ def _build_stage(
         general_points,
         woman_points,
         status not in ("upcoming", "unannounced"),
+        published_videos,
     )
 
 
@@ -720,8 +878,21 @@ def build_standings(
                 participant["woman_stages"] = []
 
     detailed_stages = []
+    published_videos = []
+    season_slug = (
+        f"Season_{data_path.parent.name}_{label}"
+        if label is not None
+        else f"Season_{data_path.parent.name}"
+    )
+    with data_path.open(encoding="utf-8") as data_file:
+        configured_videos = json.load(data_file).get("videos", [])
+    if not isinstance(configured_videos, list) or not all(
+        isinstance(video, dict) for video in configured_videos
+    ):
+        raise ValueError("data.json videos must be a list of video submissions")
+
     for contest in contests:
-        stage, general_points, woman_points, started = _build_stage(
+        stage, general_points, woman_points, started, stage_videos = _build_stage(
             client,
             contest,
             participants,
@@ -730,9 +901,12 @@ def build_standings(
             upsolving_bonus,
             upsolving_cutoff,
             now,
+            configured_videos,
+            season_slug,
+            tournament_end_date,
         )
         detailed_stages.append(stage)
-
+        published_videos.extend(stage_videos)
         if started:
             for participant in participants:
                 handle_key = participant["handle"].casefold()
@@ -742,6 +916,11 @@ def build_standings(
                     summary_row["woman_stages"].append(
                         woman_points.get(handle_key, 0)
                     )
+
+    published_videos.sort(
+        key=lambda video: (video["submittedAt"], video["id"]),
+        reverse=True,
+    )
 
     for participant in summary:
         participant["totalPoints"] = sum(participant["stages"])
@@ -765,6 +944,7 @@ def build_standings(
             ),
             "divisionEligibility": division_eligibility,
             "stages": detailed_stages,
+            "videos": published_videos,
         },
         label,
     )
@@ -822,11 +1002,14 @@ def write_standings_outputs(
     )
     summary_dir = project_root / "front" / "public" / "seasons"
     detailed_dir = project_root / "front" / "public" / "detailed-seasons"
+    videos_dir = project_root / "front" / "public" / "videos"
     summary_dir.mkdir(parents=True, exist_ok=True)
     detailed_dir.mkdir(parents=True, exist_ok=True)
+    videos_dir.mkdir(parents=True, exist_ok=True)
 
     summary_path = summary_dir / output_name
     detailed_path = detailed_dir / output_name
+    videos_path = videos_dir / output_name
     for output_path, content in (
         (summary_path, summary),
         (detailed_path, detailed),
@@ -841,6 +1024,10 @@ def write_standings_outputs(
     season_files = sorted(path.name for path in summary_dir.glob("Season_*.json"))
     index_path = summary_dir / "index.json"
     _write_json_if_changed(index_path, season_files)
+
+    _write_json_if_changed(videos_path, detailed.get("videos", []))
+    video_files = sorted(path.name for path in videos_dir.glob("Season_*.json"))
+    _write_json_if_changed(videos_dir / "index.json", video_files)
 
     return summary_path, detailed_path
 

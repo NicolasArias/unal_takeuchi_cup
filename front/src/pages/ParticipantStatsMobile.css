@@ -286,4 +286,31 @@
   .participant-solve-mobile-metrics {
     gap: 0.55rem;
   }
+
+  .participant-solve-mobile-card .participant-video-bonus-cell {
+    min-width: 0;
+    padding: 0.65rem;
+    border-left: 2px solid var(--neon-green);
+    background: rgba(57, 255, 20, 0.045);
+  }
+
+  .participant-solve-mobile-card .participant-video-impact {
+    min-width: 0;
+  }
+
+  .participant-solve-mobile-card .participant-video-impact strong {
+    font-size: 0.76rem;
+  }
+
+  .participant-solve-mobile-card .participant-video-submit-link {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .participant-solve-mobile-card-video {
+    border-color: rgba(57, 255, 20, 0.55);
+    border-left-color: rgba(57, 255, 20, 0.9);
+    background: linear-gradient(145deg, rgba(22, 48, 21, 0.96), rgba(5, 12, 7, 0.98) 72%);
+    box-shadow: 0 0 12px rgba(57, 255, 20, 0.14), inset 0 0 16px rgba(57, 255, 20, 0.06);
+  }
 }

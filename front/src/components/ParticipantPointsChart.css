@@ -68,7 +68,8 @@
 }
 
 .participant-chart-event-legend .participant-chart-marker-contest,
-.participant-chart-event-legend .participant-chart-marker-upsolve {
+.participant-chart-event-legend .participant-chart-marker-upsolve,
+.participant-chart-event-legend .participant-chart-marker-video {
   display: inline-block;
   width: 0.55rem;
   height: 0.55rem;
@@ -84,6 +85,12 @@
 .participant-chart-event-legend .participant-chart-marker-upsolve {
   color: var(--neon-pink);
   transform: rotate(45deg);
+}
+
+.participant-chart-event-legend .participant-chart-marker-video {
+  border: 0;
+  background: var(--neon-green);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .participant-chart-svg {
@@ -145,6 +152,11 @@
 .participant-chart-dot-rank-upsolve {
   fill: var(--neon-pink);
   stroke: var(--neon-pink);
+}
+
+.participant-chart-dot-rank-video {
+  fill: var(--neon-green);
+  stroke: var(--neon-green);
 }
 
 .participant-chart-dot-rank-contest {
@@ -210,6 +222,10 @@
 
 .participant-chart-event-type-upsolve {
   color: var(--neon-pink);
+}
+
+.participant-chart-event-type-video {
+  color: var(--neon-green);
 }
 
 .participant-chart-event-type-settle,

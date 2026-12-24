@@ -8,6 +8,7 @@ Website and standings tools for the UNAL Takeuchi Cup, a competitive programming
 - `front/src/pages/`: website pages, including the home page and standings.
 - `front/public/seasons/`: generated cup-points standings as JSON files and their index.
 - `front/public/detailed-seasons/`: generated per-contest performance standings, including solved and upsolved problems.
+- `front/public/videos/`: generated indexes containing only approved explanations available during the season.
 - `front/src/hooks/useSeasonStandings.js`: frontend loader that fetches season data without caching and refreshes it periodically.
 - `scripts/<stage>/data.json`: contest list, point distribution, and participants for a season.
 - `scripts/generate_standings.py`: division-aware standings generator for any season stage.
@@ -84,6 +85,8 @@ Each season is defined by a `data.json` file under `scripts/<stage>/`. This is t
 
 The generator uses this source file to create the cup-points standings in `front/public/seasons/` and updates its `index.json`. Summary files remain arrays of participant rows for compatibility. The detailed file with the same name in `front/public/detailed-seasons/` includes `tournamentEndDate`. Participants who do not have contest activity receive `0` cup points for that stage.
 
+Season data may also contain a `videos` list. Run `python scripts/process_participants.py` to refresh participants and import rows from `scripts/2026_III/videos.csv`. The form export can contain contact information, so CSV files remain ignored by Git. Video approval is stored in the season `data.json`: existing approval is retained by YouTube video ID, while new submissions default to `approved: false`; organizers should set it to `true` after review. The generator publishes approved videos only when the participant has an accepted solution for that problem, and adds a 10% official-contest or 25% upsolving performance bonus (at most once per participant and problem). Videos stop appearing after the configured `endDate`; their earned performance bonus remains in the standings.
+
 ## Adding A New Season
 
 To add a new season, create only one new folder under `scripts/`. The folder name must use this format:
@@ -128,7 +131,7 @@ front/public/seasons/Season_2026_II.json
 front/public/detailed-seasons/Season_2026_II.json
 ```
 
-The detailed file contains a generation timestamp, the season's `tournamentEndDate`, the `cupPointsByRank` award schedule, the season's `upsolvingBonus` percentage, the `upsolvingCutoff` when all contest dates are known, contest metadata, a per-stage problem catalogue (identifier, index, name, and official score), and independent division rankings. Each solved problem has an `upsolved` boolean indicating whether it was solved after the contest. Participant performance points are the sum of official problem scores and eligible upsolving bonuses; the `cupPoints` field is assigned by the participant's final position in each division. Each season's `data.json` configures the upsolving bonus percentage; the generator applies it to AtCoder scores and rounds to the nearest integer. Performance ties use official AtCoder rank when available; if both participants lack a rank, the earlier first-accepted submission time for the last problem they solved wins.
+The detailed file contains a generation timestamp, the season's `tournamentEndDate`, the `cupPointsByRank` award schedule, the season's `upsolvingBonus` percentage, the `upsolvingCutoff` when all contest dates are known, contest metadata, a per-stage problem catalogue (identifier, index, name, and official score), approved video details, and independent division rankings. Each solved problem has an `upsolved` boolean indicating whether it was solved after the contest. Participant performance points are the sum of official problem scores and eligible upsolving and video bonuses; the `cupPoints` field is assigned by the participant's final position in each division. Each season's `data.json` configures the upsolving bonus percentage; the generator applies it to AtCoder scores and rounds to the nearest integer. Performance ties use official AtCoder rank when available; if both participants lack a rank, the earlier first-accepted submission time for the last problem they solved wins.
 
 The participant profile page at `/:season/participants/:participant` derives tournament statistics, score history, and estimated rank changes from detailed season data. For seasons with only summary standings, it shows the available overall rank and cup points by round instead.
 

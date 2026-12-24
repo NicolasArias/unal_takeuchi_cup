@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-23T19:52:15.820876+00:00",
+  "generatedAt": "2026-12-24T03:07:07.784735+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -953,12 +953,70 @@
               ]
             },
             {
+              "username": "tklmkn",
+              "fullName": "Jhonatan Torres Forero",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 2540,
+              "totalPoints": 1153,
+              "cupPoints": 20,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:01:40+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81572573"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:05:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576763"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:26:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81583554"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 440,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T13:33:38+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594405",
+                  "videoBonus": 40,
+                  "videoBonusPercent": 10,
+                  "videoBonusSubmissionDate": "2026-12-23T21:18:04-05:00"
+                },
+                {
+                  "problemId": "abc489_e",
+                  "name": "Two Santas",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-20T16:01:20+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597936"
+                }
+              ]
+            },
+            {
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 1845,
               "totalPoints": 1113,
-              "cupPoints": 20,
+              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1013,7 +1071,7 @@
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 2532,
               "totalPoints": 1113,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1059,61 +1117,6 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-20T21:47:25+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81599169"
-                }
-              ]
-            },
-            {
-              "username": "tklmkn",
-              "fullName": "Jhonatan Torres Forero",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2540,
-              "totalPoints": 1113,
-              "cupPoints": 14,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:01:40+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81572573"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:05:51+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81576763"
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:26:15+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81583554"
-                },
-                {
-                  "problemId": "abc489_d",
-                  "name": "Christmas Wish Exchange",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T13:33:38+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594405"
-                },
-                {
-                  "problemId": "abc489_e",
-                  "name": "Two Santas",
-                  "officialScore": 450,
-                  "obtainedScore": 113,
-                  "upsolved": true,
-                  "submissionDate": "2026-12-20T16:01:20+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81597936"
                 }
               ]
             },
@@ -5153,6 +5156,30 @@
           ]
         }
       ]
+    }
+  ],
+  "videos": [
+    {
+      "id": "abc489-tklmkn-abc489_d-W3sRq8RZI28",
+      "seasonSlug": "Season_2026_III_winter",
+      "handle": "tklmkn",
+      "participantName": "Jhonatan Torres Forero",
+      "division": 2,
+      "contestId": "abc489",
+      "contestName": "ユニークビジョンプログラミングコンテスト2026 クリスマス（AtCoder Beginner Contest 489）",
+      "contestUrl": "https://atcoder.jp/contests/abc489",
+      "problemId": "abc489_d",
+      "problemIndex": "D",
+      "problemName": "Christmas Wish Exchange",
+      "problemUrl": "https://atcoder.jp/contests/abc489/tasks/abc489_d",
+      "youtubeId": "W3sRq8RZI28",
+      "youtubeUrl": "https://youtu.be/W3sRq8RZI28?si=WslTUWeLn7cSsJLb",
+      "submittedAt": "2026-12-23T21:18:04-05:00",
+      "publicationEndDate": "2027-02-14T23:59:00-05:00",
+      "mode": "contest",
+      "bonusPercent": 10,
+      "bonusPoints": 40,
+      "description": null
     }
   ]
 }

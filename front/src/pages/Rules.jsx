@@ -2,6 +2,7 @@ import './Rules.css';
 import { useEffect } from 'react';
 import ScoringSimulation from '../components/ScoringSimulation';
 import DivisionEligibilityStatus from '../components/DivisionEligibilityStatus';
+import VideoBonusRules from './VideoBonusRules';
 import useCurrentUpsolvingBonus from '../hooks/useCurrentUpsolvingBonus';
 import { calculateUpsolvingBonus } from '../utils/upsolving';
 
@@ -199,8 +200,10 @@ export default function Rules() {
           <p>El objetivo principal del upsolving es aprender y comprender los problemas, no simplemente conseguir un Accepted para obtener puntos. Todos los participantes reciben la misma bonificación por resolver un problema mediante upsolving, independientemente de las herramientas o recursos utilizados.</p>
         </section>
 
+        <VideoBonusRules upsolvingBonus={upsolvingBonus} />
+
         <section id="sistema-puntuacion" className="rules-section rules-section-featured card animate-fade-up" aria-labelledby="scoring-heading">
-          <h2 id="scoring-heading"><span>05</span> Sistema de puntuación: los tres conceptos fundamentales</h2>
+          <h2 id="scoring-heading"><span>06</span> Sistema de puntuación: los tres conceptos fundamentales</h2>
 
           <h3 id="puntos-atcoder">A. Puntos de AtCoder</h3>
           <p>Son los puntos originales asignados por AtCoder a cada problema.</p>
@@ -230,11 +233,11 @@ export default function Rules() {
           <ul className="rules-list">
             <li>Se otorgan según la posición en el ranking de desempeño de cada ronda y categoría.</li>
             <li>Se acumulan entre las 8 rondas.</li>
-            <li>No corresponden a los Puntos de AtCoder ni a las bonificaciones por upsolving.</li>
+            <li>No corresponden a los Puntos de AtCoder ni a las bonificaciones por upsolving o videos.</li>
           </ul>
 
           <div className="rules-callout rules-callout-important">
-            <strong>Distinción clave:</strong> los Puntos de AtCoder y las bonificaciones por upsolving no se acumulan directamente para determinar al ganador. Ambos sirven para calcular el puntaje de desempeño, que determina una posición; esa posición define cuántos Puntos de la Copa recibe el participante.
+            <strong>Distinción clave:</strong> los Puntos de AtCoder y las bonificaciones por upsolving y videos no se acumulan directamente para determinar al ganador. Se usan para calcular el puntaje de desempeño, que determina una posición; esa posición define cuántos Puntos de la Copa recibe el participante.
           </div>
 
           <h3 id="flujo-puntuacion">Flujo completo de puntuación</h3>
@@ -253,9 +256,9 @@ export default function Rules() {
         </section>
 
         <section id="puntaje-desempeno" className="rules-section card animate-fade-up" aria-labelledby="performance-heading">
-          <h2 id="performance-heading"><span>06</span> Puntaje de desempeño</h2>
+          <h2 id="performance-heading"><span>07</span> Puntaje de desempeño</h2>
           <p className="rules-formula">
-            <span>Puntaje de desempeño de la ronda</span> = Puntos de AtCoder obtenidos durante el contest + Bonificaciones por upsolving
+            <span>Puntaje de desempeño de la ronda</span> = Puntos ATC + bonificaciones por upsolving + bonificaciones por videos
           </p>
           <p>Este puntaje se utiliza para ordenar a los participantes en el ranking de desempeño de cada categoría.</p>
 
@@ -283,7 +286,7 @@ export default function Rules() {
         </section>
 
         <section id="ranking-ronda" className="rules-section card animate-fade-up" aria-labelledby="round-ranking-heading">
-          <h2 id="round-ranking-heading"><span>07</span> Ranking de cada ronda y criterios de desempate</h2>
+          <h2 id="round-ranking-heading"><span>08</span> Ranking de cada ronda y criterios de desempate</h2>
           <p>Los participantes se ordenan en el ranking de desempeño usando el puntaje de desempeño de la ronda.</p>
 
           <h3>Desempates dentro de una ronda</h3>
@@ -297,7 +300,7 @@ export default function Rules() {
         </section>
 
         <section id="puntos-copa-posicion" className="rules-section rules-section-featured card animate-fade-up" aria-labelledby="cup-points-heading">
-          <h2 id="cup-points-heading"><span>08</span> Puntos de la Copa por posición</h2>
+          <h2 id="cup-points-heading"><span>09</span> Puntos de la Copa por posición</h2>
           <p>Los participantes reciben Puntos de la Copa según su posición en el ranking de desempeño final de cada ronda.</p>
 
           <div className="rules-table-wrap" role="region" aria-label="Distribución de Puntos de la Copa por posición" tabIndex="0">
@@ -329,10 +332,10 @@ export default function Rules() {
         </section>
 
         <section id="actualizacion-ranking" className="rules-section card animate-fade-up" aria-labelledby="update-heading">
-          <h2 id="update-heading"><span>09</span> Actualización automática del ranking</h2>
+          <h2 id="update-heading"><span>10</span> Actualización automática del ranking</h2>
           <ul className="rules-list">
             <li>Una herramienta automática consulta y actualiza los resultados cada hora.</li>
-            <li>En cada actualización se revisan los problemas resueltos durante el contest oficial y los problemas aceptados mediante upsolving.</li>
+            <li>En cada actualización se revisan los problemas resueltos durante el contest oficial, los aceptados mediante upsolving y los videos aprobados.</li>
             <li>Se recalcula el puntaje de desempeño de cada participante.</li>
             <li>Se actualiza el ranking de desempeño de cada categoría.</li>
             <li>Se recalculan los Puntos de la Copa según las nuevas posiciones.</li>
@@ -341,14 +344,14 @@ export default function Rules() {
             <strong>Las actualizaciones reemplazan la asignación anterior:</strong> los participantes no reciben Puntos de la Copa adicionales por cada actualización.
           </div>
           <p>Por ejemplo, si un participante pasa del segundo puesto al primero después de realizar upsolving, su asignación se actualiza de 20 a 25 Puntos de la Copa. No conserva los 20 puntos para sumarlos a los 25.</p>
-          <p>Mientras el período de upsolving esté abierto, los rankings y Puntos de la Copa son provisionales. Al finalizar se realizará la última actualización y los resultados quedarán definitivos.</p>
+          <p>Mientras estén abiertos los períodos de upsolving y revisión de videos, los rankings y Puntos de la Copa son provisionales. Al finalizar se realizará la última actualización y los resultados quedarán definitivos.</p>
         </section>
 
         <section id="clasificacion-general" className="rules-section card animate-fade-up" aria-labelledby="general-ranking-heading">
-          <h2 id="general-ranking-heading"><span>10</span> Clasificación general de la Copa</h2>
+          <h2 id="general-ranking-heading"><span>11</span> Clasificación general de la Copa</h2>
           <p>El ganador de cada categoría se determina por la suma de los <strong>Puntos de la Copa</strong> obtenidos en las 8 rondas.</p>
           <ul className="rules-list">
-            <li>Los Puntos de AtCoder y las bonificaciones por upsolving no se suman directamente al ranking general.</li>
+            <li>Los Puntos de AtCoder y las bonificaciones por upsolving o videos no se suman directamente al ranking general.</li>
             <li>Las participantes de Mujeres División 1 y Mujeres División 2 compiten simultáneamente en el ranking general de su división y en el ranking femenino correspondiente; los Puntos de la Copa se calculan de forma independiente según la posición en cada ranking.</li>
           </ul>
 
@@ -361,7 +364,7 @@ export default function Rules() {
         </section>
 
         <section id="premios" className="rules-section card animate-fade-up" aria-labelledby="awards-heading">
-          <h2 id="awards-heading"><span>11</span> Premios</h2>
+          <h2 id="awards-heading"><span>12</span> Premios</h2>
           <p>Se entregará un trofeo al primer lugar de cada categoría.</p>
           <ul className="rules-list">
             <li>Cada división requiere al menos 3 personas inscritas para procesar sus resultados y otorgar su premio.</li>
@@ -373,7 +376,7 @@ export default function Rules() {
         </section>
 
         <section id="juego-limpio" className="rules-section card animate-fade-up" aria-labelledby="fair-play-heading">
-          <h2 id="fair-play-heading"><span>12</span> Juego limpio</h2>
+          <h2 id="fair-play-heading"><span>13</span> Juego limpio</h2>
           <ul className="rules-list">
             <li>Cada participante debe utilizar correctamente su cuenta de AtCoder.</li>
             <li>No está permitido suplantar identidades ni utilizar múltiples cuentas para obtener ventajas.</li>

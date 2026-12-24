@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { getSolvedProblemCount } from './roundDetail.js';
+import {
+  getParticipantPointTotals,
+  getSolvedProblemCount,
+} from './roundDetail.js';
 
 test('counts accepted problems against the displayed problem list', () => {
   const problems = ['A', 'B', 'C', 'D', 'E', 'F', 'G']
@@ -19,4 +22,19 @@ test('returns zero for participants with no accepted problems', () => {
     getSolvedProblemCount({ solvedProblems: [] }, [{ id: 'abc123_a' }]),
     0,
   );
+});
+
+test('includes official and upsolved video bonuses in UPS points', () => {
+  const totals = getParticipantPointTotals({
+    solvedProblems: [
+      { obtainedScore: 440, upsolved: false, videoBonus: 40 },
+      { obtainedScore: 150, upsolved: true, videoBonus: 50 },
+    ],
+  });
+
+  assert.deepEqual(totals, {
+    officialPoints: 400,
+    upsolvingPoints: 190,
+    videoPoints: 90,
+  });
 });

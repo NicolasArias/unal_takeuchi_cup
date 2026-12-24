@@ -180,12 +180,12 @@ function RoundDetailContent({
         </p>
         <h1 className="page-title">{getContestTitle(stage)}</h1>
         <p className="page-subtitle">
-          Puntajes de la ronda, resultados oficiales y problemas resueltos mediante upsolving.
+          Puntajes de la ronda, resultados oficiales, upsolving y bonificaciones por videos explicativos.
         </p>
         {Number.isInteger(upsolvingBonus) && (
           <p className="page-subtitle">
             Bonificación de upsolving: {upsolvingBonus}% del puntaje ATC por problema,
-            redondeada al entero más cercano.
+            redondeada al entero más cercano. Los puntos UPS también incluyen bonificaciones por videos.
           </p>
         )}
         {showAnimationPreview ? (
@@ -265,10 +265,16 @@ function RoundDetailContent({
 export default function RoundDetail() {
   const { season: seasonSlug, roundNumber } = useParams();
   const [searchParams] = useSearchParams();
+  const [now, setNow] = useState(Date.now);
   const { pinnedParticipant, storageError: pinStorageError } = usePinnedParticipant(seasonSlug);
   const { detailedData, isLoading, exists, error } = useDetailedSeason(seasonSlug);
   const standingsPath = '/standings';
   const parsedRoundNumber = Number(roundNumber);
+  useEffect(() => {
+    const intervalId = window.setInterval(() => setNow(Date.now()), 60_000);
+    return () => window.clearInterval(intervalId);
+  }, []);
+
   const redirectState = (notice) => ({
     notice,
     season: seasonSlug?.replaceAll('_', ' '),
@@ -324,7 +330,6 @@ export default function RoundDetail() {
     );
   }
 
-  const now = Date.now();
   const stageStartTime = Date.parse(stage.startDate);
   const startsInFuture = Number.isFinite(stageStartTime) && stageStartTime > now;
   const isNextRound = startsInFuture
