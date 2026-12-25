@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-24T16:20:16.718108+00:00",
+  "generatedAt": "2026-12-25T00:08:14.339720+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -1379,12 +1379,58 @@
               ]
             },
             {
+              "username": "Santycr123",
+              "fullName": "Santiago Cárdenas Rodríguez",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 3891,
+              "totalPoints": 700,
+              "cupPoints": 6,
+              "solvedProblems": [
+                {
+                  "problemId": "abc489_a",
+                  "name": "Advent Calendar",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:00:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81570800"
+                },
+                {
+                  "problemId": "abc489_b",
+                  "name": "Matchups",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T12:03:57+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81575355"
+                },
+                {
+                  "problemId": "abc489_c",
+                  "name": "Meeting Room Reservation",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-20T13:34:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594572"
+                },
+                {
+                  "problemId": "abc489_d",
+                  "name": "Christmas Wish Exchange",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-25T00:04:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81650607"
+                }
+              ]
+            },
+            {
               "username": "Dutano",
               "fullName": "Lucas Guarin",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3311,
               "totalPoints": 600,
-              "cupPoints": 6,
+              "cupPoints": 4,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -1449,43 +1495,6 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-20T13:29:12+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81593883"
-                }
-              ]
-            },
-            {
-              "username": "Santycr123",
-              "fullName": "Santiago Cárdenas Rodríguez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3891,
-              "totalPoints": 600,
-              "cupPoints": 4,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:00:52+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81570800"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:03:57+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81575355"
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T13:34:52+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594572"
                 }
               ]
             },
