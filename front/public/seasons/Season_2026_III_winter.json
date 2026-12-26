@@ -284,6 +284,18 @@
     "woman": false
   },
   {
+    "username": "Ynnoil",
+    "division": 2,
+    "totalPoints": 26,
+    "stages": [
+      12,
+      14
+    ],
+    "fullName": "Lionny Lin",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "juniorpat4",
     "division": 2,
     "totalPoints": 21,
@@ -296,24 +308,12 @@
     "woman": false
   },
   {
-    "username": "Ynnoil",
-    "division": 2,
-    "totalPoints": 21,
-    "stages": [
-      12,
-      9
-    ],
-    "fullName": "Lionny Lin",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 20,
+    "totalPoints": 18,
     "stages": [
       6,
-      14
+      12
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -326,10 +326,10 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 19,
+    "totalPoints": 16,
     "stages": [
       7,
-      12
+      9
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
