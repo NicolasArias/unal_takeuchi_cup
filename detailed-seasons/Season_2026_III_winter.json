@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T14:36:21.216757+00:00",
+  "generatedAt": "2026-12-26T16:40:14.836497+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -113,76 +113,12 @@
           "id": "division-1",
           "participants": [
             {
-              "username": "NoxBorealis",
-              "fullName": "Alan David Acero Cortés",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 86,
-              "totalPoints": 1975,
-              "cupPoints": 25,
-              "solvedProblems": [
-                {
-                  "problemId": "abc489_a",
-                  "name": "Advent Calendar",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:01:03+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81571294"
-                },
-                {
-                  "problemId": "abc489_b",
-                  "name": "Matchups",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:03:13+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81574653"
-                },
-                {
-                  "problemId": "abc489_c",
-                  "name": "Meeting Room Reservation",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:17:07+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81581101"
-                },
-                {
-                  "problemId": "abc489_d",
-                  "name": "Christmas Wish Exchange",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:23:26+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81582858"
-                },
-                {
-                  "problemId": "abc489_e",
-                  "name": "Two Santas",
-                  "officialScore": 450,
-                  "obtainedScore": 450,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T12:47:47+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81588089"
-                },
-                {
-                  "problemId": "abc489_f",
-                  "name": "Koch Curve",
-                  "officialScore": 525,
-                  "obtainedScore": 525,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-20T13:33:03+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc489/submissions/81594333"
-                }
-              ]
-            },
-            {
               "username": "osvarp",
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
               "atcoderRank": 319,
               "totalPoints": 1606,
-              "cupPoints": 20,
+              "cupPoints": 25,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -246,7 +182,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 630,
               "totalPoints": 1450,
-              "cupPoints": 17,
+              "cupPoints": 20,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -301,7 +237,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 804,
               "totalPoints": 1450,
-              "cupPoints": 14,
+              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -356,7 +292,7 @@
               "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": 854,
               "totalPoints": 1450,
-              "cupPoints": 12,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -411,7 +347,7 @@
               "Institution": "Universidad Francisco de Paula Santander",
               "atcoderRank": 1910,
               "totalPoints": 1244,
-              "cupPoints": 10,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -475,7 +411,7 @@
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 1729,
               "totalPoints": 1113,
-              "cupPoints": 9,
+              "cupPoints": 10,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -530,7 +466,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 2007,
               "totalPoints": 1000,
-              "cupPoints": 8,
+              "cupPoints": 9,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -576,7 +512,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3605,
               "totalPoints": 600,
-              "cupPoints": 7,
+              "cupPoints": 8,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -613,7 +549,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4060,
               "totalPoints": 475,
-              "cupPoints": 6,
+              "cupPoints": 7,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -659,7 +595,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4243,
               "totalPoints": 375,
-              "cupPoints": 4,
+              "cupPoints": 6,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -844,7 +780,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 75,
-              "cupPoints": 2,
+              "cupPoints": 4,
               "solvedProblems": [
                 {
                   "problemId": "abc489_a",
@@ -888,6 +824,15 @@
               "username": "Mersault09",
               "fullName": "Omar David Jaimes Molina",
               "Institution": "Universidad Francisco de Paula Santander",
+              "atcoderRank": null,
+              "totalPoints": 0,
+              "cupPoints": 0,
+              "solvedProblems": []
+            },
+            {
+              "username": "NoxBorealis",
+              "fullName": "Alan David Acero Cortés",
+              "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,

@@ -1,22 +1,10 @@
 [
   {
-    "username": "Jinxd",
-    "division": 1,
-    "totalPoints": 37,
-    "stages": [
-      12,
-      25
-    ],
-    "fullName": "Sergio Moncada Muñoz",
-    "Institution": "Universidad Tecnológica de Pereira",
-    "woman": false
-  },
-  {
     "username": "osvarp",
     "division": 1,
-    "totalPoints": 37,
+    "totalPoints": 42,
     "stages": [
-      20,
+      25,
       17
     ],
     "fullName": "Oscar Vargas Pabon",
@@ -24,11 +12,23 @@
     "woman": false
   },
   {
-    "username": "Anfelesan",
+    "username": "Jinxd",
     "division": 1,
-    "totalPoints": 34,
+    "totalPoints": 39,
     "stages": [
       14,
+      25
+    ],
+    "fullName": "Sergio Moncada Muñoz",
+    "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "Anfelesan",
+    "division": 1,
+    "totalPoints": 37,
+    "stages": [
+      17,
       20
     ],
     "fullName": "Andrés Felipe León Sánchez",
@@ -36,23 +36,11 @@
     "woman": false
   },
   {
-    "username": "NoxBorealis",
-    "division": 1,
-    "totalPoints": 25,
-    "stages": [
-      25,
-      0
-    ],
-    "fullName": "Alan David Acero Cortés",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "JuanDav111__",
     "division": 1,
-    "totalPoints": 22,
+    "totalPoints": 23,
     "stages": [
-      8,
+      9,
       14
     ],
     "fullName": "Juan David Martinez Herrera",
@@ -62,9 +50,9 @@
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 20,
+    "totalPoints": 22,
     "stages": [
-      10,
+      12,
       10
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
@@ -72,11 +60,23 @@
     "woman": false
   },
   {
+    "username": "dani_iel",
+    "division": 1,
+    "totalPoints": 20,
+    "stages": [
+      20,
+      0
+    ],
+    "fullName": "Daniel Correa",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 19,
+    "totalPoints": 20,
     "stages": [
-      7,
+      8,
       12
     ],
     "fullName": "Eduard Joel Ostos Castro",
@@ -86,9 +86,9 @@
   {
     "username": "Jeank__",
     "division": 1,
-    "totalPoints": 18,
+    "totalPoints": 19,
     "stages": [
-      9,
+      10,
       9
     ],
     "fullName": "Jean Carlos Jimenez Ortega",
@@ -96,23 +96,11 @@
     "woman": false
   },
   {
-    "username": "dani_iel",
-    "division": 1,
-    "totalPoints": 17,
-    "stages": [
-      17,
-      0
-    ],
-    "fullName": "Daniel Correa",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "sankiago",
     "division": 1,
-    "totalPoints": 12,
+    "totalPoints": 14,
     "stages": [
-      4,
+      6,
       8
     ],
     "fullName": "Daniel Santiago Lopez Daza",
@@ -122,12 +110,24 @@
   {
     "username": "adar",
     "division": 1,
-    "totalPoints": 6,
+    "totalPoints": 7,
     "stages": [
-      6,
+      7,
       0
     ],
     "fullName": "Alejandro Rojas",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "CASALA",
+    "division": 1,
+    "totalPoints": 4,
+    "stages": [
+      4,
+      0
+    ],
+    "fullName": "Diego Felipe Cabrera Salamanca",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
@@ -184,18 +184,6 @@
     "woman": false
   },
   {
-    "username": "CASALA",
-    "division": 1,
-    "totalPoints": 2,
-    "stages": [
-      2,
-      0
-    ],
-    "fullName": "Diego Felipe Cabrera Salamanca",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "danidiaztech",
     "division": 1,
     "totalPoints": 0,
@@ -229,6 +217,18 @@
     ],
     "fullName": "Omar David Jaimes Molina",
     "Institution": "Universidad Francisco de Paula Santander",
+    "woman": false
+  },
+  {
+    "username": "NoxBorealis",
+    "division": 1,
+    "totalPoints": 0,
+    "stages": [
+      0,
+      0
+    ],
+    "fullName": "Alan David Acero Cortés",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
