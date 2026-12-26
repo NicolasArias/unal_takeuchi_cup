@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T17:40:34.286306+00:00",
+  "generatedAt": "2026-12-26T20:12:13.899681+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2538,7 +2538,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4156,
-              "totalPoints": 713,
+              "totalPoints": 813,
               "cupPoints": 20,
               "solvedProblems": [
                 {
@@ -2567,6 +2567,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-26T12:51:03+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T20:08:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716610"
                 },
                 {
                   "problemId": "abc490_e",
@@ -3068,7 +3077,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4156,
-              "totalPoints": 713,
+              "totalPoints": 813,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -3097,6 +3106,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-26T12:51:03+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T20:08:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716610"
                 },
                 {
                   "problemId": "abc490_e",
