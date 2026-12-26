@@ -14,10 +14,10 @@
   {
     "username": "NoxBorealis",
     "division": 1,
-    "totalPoints": 42,
+    "totalPoints": 39,
     "stages": [
       25,
-      17
+      14
     ],
     "fullName": "Alan David Acero Cortés",
     "Institution": "Universidad Nacional de Colombia",
@@ -38,10 +38,10 @@
   {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 28,
+    "totalPoints": 31,
     "stages": [
       14,
-      14
+      17
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
@@ -84,18 +84,6 @@
     "woman": false
   },
   {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 17,
-    "stages": [
-      9,
-      8
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
-    "woman": false
-  },
-  {
     "username": "jostos",
     "division": 1,
     "totalPoints": 17,
@@ -108,12 +96,24 @@
     "woman": false
   },
   {
+    "username": "Jeank__",
+    "division": 1,
+    "totalPoints": 16,
+    "stages": [
+      9,
+      7
+    ],
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
     "username": "sankiago",
     "division": 1,
-    "totalPoints": 11,
+    "totalPoints": 12,
     "stages": [
       4,
-      7
+      8
     ],
     "fullName": "Daniel Santiago Lopez Daza",
     "Institution": "Universidad Nacional de Colombia",
