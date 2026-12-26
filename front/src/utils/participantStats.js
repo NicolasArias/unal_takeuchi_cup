@@ -4,6 +4,16 @@ import {
   OFFICIAL_VIDEO_BONUS_PERCENT,
   UPSOLVING_VIDEO_BONUS_PERCENT,
 } from './upsolving.js';
+import {
+  getProjectedStageAwards,
+  getStageImpact,
+} from './participantStageRanking.js';
+
+export {
+  compareStageRank,
+  getCupPointsByRank,
+  getLastSolveTime,
+} from './participantStageRanking.js';
 
 const EXCLUDED_STAGES = new Set(['upcoming', 'unannounced']);
 const UPSOLVE_ELIGIBLE_STAGE_STATUSES = new Set(['official', 'provisional']);
@@ -62,85 +72,6 @@ function getDivisionLeaderboard(stages, divisionId) {
   }
 
   return sortLeaderboard([...totals.values()]);
-}
-
-function getDivisionRankPoints(stages, divisionId) {
-  const totals = new Map();
-  for (const { stage, division } of getDivisionRows(stages, divisionId)) {
-    if (!division || !isCountedStage(stage)) continue;
-
-    for (const participant of division.participants ?? []) {
-      const key = participant.username.toLowerCase();
-      totals.set(key, (totals.get(key) ?? 0) + (participant.totalPoints ?? 0));
-    }
-  }
-  return totals;
-}
-
-export function getLastSolveTime(participant) {
-  return (participant.solvedProblems ?? []).reduce((latest, problem) => {
-    const submissionTime = Date.parse(problem.submissionDate);
-    return Number.isFinite(submissionTime) && submissionTime > latest
-      ? submissionTime
-      : latest;
-  }, Number.NEGATIVE_INFINITY);
-}
-
-export function compareStageRank(left, right) {
-  return right.totalPoints - left.totalPoints
-    || (left.atcoderRank ?? Number.POSITIVE_INFINITY)
-      - (right.atcoderRank ?? Number.POSITIVE_INFINITY)
-    || (
-      Number.isFinite(left.atcoderRank)
-        ? 0
-        : left.lastSolveTime - right.lastSolveTime
-    )
-    || left.username.toLowerCase().localeCompare(right.username.toLowerCase());
-}
-
-export function getCupPointsByRank(detailedData, division, participantCount) {
-  if (Array.isArray(detailedData.cupPointsByRank)) {
-    return detailedData.cupPointsByRank;
-  }
-
-  return division.participants
-    .slice(0, participantCount)
-    .map(participant => participant.cupPoints ?? 0);
-}
-
-function getProjectedStageAwards(
-  detailedData,
-  division,
-  username,
-  bonusPoints,
-  solveTime,
-) {
-  const rankRows = (division.participants ?? [])
-    .map(participant => {
-      const isTarget = participant.username.toLowerCase() === username.toLowerCase();
-      return {
-        username: participant.username,
-        atcoderRank: participant.atcoderRank,
-        totalPoints: participant.totalPoints + (isTarget ? bonusPoints : 0),
-        lastSolveTime: isTarget
-          ? solveTime
-          : getLastSolveTime(participant),
-        active: Number.isFinite(participant.atcoderRank)
-          || participant.totalPoints > 0
-          || (isTarget && bonusPoints > 0),
-      };
-    })
-    .filter(participant => participant.active)
-    .sort(compareStageRank);
-  const pointsByRank = getCupPointsByRank(
-    detailedData,
-    division,
-    rankRows.length
-  );
-
-  return new Map(rankRows.map((participant, index) => (
-    [participant.username.toLowerCase(), pointsByRank[index] ?? 0]
-  )));
 }
 
 function getProjectedOverallRank(
@@ -267,13 +198,6 @@ export function getUpsolveOpportunities(
   const cutoffTime = Date.parse(detailedData.upsolvingCutoff);
   if (Number.isFinite(cutoffTime) && currentTime > cutoffTime) return [];
 
-  const currentRanking = getDivisionLeaderboard(detailedData.stages, divisionId);
-  const currentParticipantIndex = currentRanking.findIndex(
-    row => row.username.toLowerCase() === username.toLowerCase()
-  );
-  const rankPointsByUsername = getDivisionRankPoints(detailedData.stages, divisionId);
-  const currentRankPoints = rankPointsByUsername.get(username.toLowerCase()) ?? 0;
-
   return getDivisionRows(detailedData.stages, divisionId)
     .flatMap(({ stage, stageIndex, division }) => {
       if (
@@ -300,13 +224,14 @@ export function getUpsolveOpportunities(
             problem.officialScore,
             detailedData.upsolvingBonus
           );
-          const projectedAwards = getProjectedStageAwards(
+          const projectedStage = getProjectedStageAwards(
             detailedData,
             division,
             username,
             bonusPoints,
             currentTime
           );
+          const projectedAwards = projectedStage.awards;
           const projectedLeaderboard = getProjectedOverallRank(
             detailedData,
             divisionId,
@@ -314,33 +239,13 @@ export function getUpsolveOpportunities(
             stageIndex,
             projectedAwards
           );
-          const neighborComparisons = [-1, 1]
-            .map(offset => ({
-              participant: currentRanking[currentParticipantIndex + offset],
-              relativePosition: offset < 0 ? 'above' : 'below',
-            }))
-            .filter(item => item.participant)
-            .map(({ participant: neighbor, relativePosition }) => {
-              const neighborRankPoints = rankPointsByUsername.get(
-                neighbor.username.toLowerCase()
-              ) ?? 0;
-              return {
-                username: neighbor.username,
-                relativePosition,
-                currentRankPointsGap: currentRankPoints - neighborRankPoints,
-                projectedRankPointsGap: currentRankPoints + bonusPoints - neighborRankPoints,
-              };
-            });
-
           return {
             stage,
             stageIndex,
             problem,
             bonusPoints,
             projectedRank: projectedLeaderboard.target,
-            currentRankPoints,
-            projectedRankPoints: currentRankPoints + bonusPoints,
-            neighborComparisons,
+            ...getStageImpact(division, username, bonusPoints, projectedStage.ranking),
           };
         });
     });
@@ -365,10 +270,6 @@ export function getVideoBonusOpportunities(
   );
   if (currentParticipantIndex < 0) return [];
 
-  const rankPointsByUsername = getDivisionRankPoints(detailedData.stages, divisionId);
-  const currentRankPoints = rankPointsByUsername.get(username.toLowerCase()) ?? 0;
-  const currentCupPoints = currentRanking[currentParticipantIndex].totalCupPoints;
-
   return getDivisionRows(detailedData.stages, divisionId)
     .flatMap(({ stage, stageIndex, division }) => {
       if (!UPSOLVE_ELIGIBLE_STAGE_STATUSES.has(stage.status) || !division) return [];
@@ -384,7 +285,7 @@ export function getVideoBonusOpportunities(
         ))
         .map(problem => {
           const bonusPoints = calculateVideoBonus(problem.officialScore, problem.upsolved);
-          const projectedAwards = getProjectedStageAwards(
+          const projectedStage = getProjectedStageAwards(
             detailedData,
             division,
             username,
@@ -396,12 +297,8 @@ export function getVideoBonusOpportunities(
             divisionId,
             username,
             stageIndex,
-            projectedAwards
+            projectedStage.awards
           );
-          const projectedParticipant = projectedLeaderboard.ranking.find(
-            row => row.username.toLowerCase() === username.toLowerCase()
-          );
-
           return {
             stage,
             stageIndex,
@@ -410,12 +307,9 @@ export function getVideoBonusOpportunities(
               ? UPSOLVING_VIDEO_BONUS_PERCENT
               : OFFICIAL_VIDEO_BONUS_PERCENT,
             bonusPoints,
-            currentRankPoints,
-            projectedRankPoints: currentRankPoints + bonusPoints,
-            currentCupPoints,
-            projectedCupPoints: projectedParticipant?.totalCupPoints ?? currentCupPoints,
             currentRank: currentParticipantIndex + 1,
             projectedRank: projectedLeaderboard.target,
+            ...getStageImpact(division, username, bonusPoints, projectedStage.ranking),
           };
         });
     });

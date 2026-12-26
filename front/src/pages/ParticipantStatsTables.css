@@ -3,7 +3,7 @@
   display: none;
 }
 
-.participant-upsolve-impact {
+.participant-impact {
   display: grid;
   min-width: 330px;
   gap: 0.65rem;
@@ -19,6 +19,60 @@
 }
 
 .participant-impact-summary {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.participant-impact-toggle {
+  display: flex;
+  width: 100%;
+  min-height: 2rem;
+  scroll-margin-top: 6rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  background: rgba(0, 255, 255, 0.035);
+  color: var(--neon-cyan);
+  font: inherit;
+  font-size: 0.72rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.participant-impact-toggle:hover,
+.participant-impact-toggle:focus-visible {
+  border-color: var(--neon-cyan);
+  background: rgba(0, 255, 255, 0.1);
+  color: var(--neon-green);
+}
+
+.participant-impact-toggle:focus-visible {
+  outline: 2px solid var(--neon-pink);
+  outline-offset: 2px;
+}
+
+.participant-impact-toggle > span:last-child {
+  display: grid;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 0, 255, 0.55);
+  color: var(--neon-pink);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.participant-impact-details:not([hidden]) {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgba(160, 32, 240, 0.4);
+}
+
+.participant-impact-rank-details {
   display: grid;
   gap: 0.5rem;
 }
@@ -72,13 +126,10 @@
 
 .participant-impact-rank > small {
   grid-column: 1 / -1;
-  color: var(--neon-green) !important;
-  font-size: 0.78rem;
-}
-
-.participant-upsolve-desktop .participant-impact-rank > small {
   min-width: 0;
   max-width: 18rem;
+  color: var(--neon-green) !important;
+  font-size: 0.78rem;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -136,7 +187,7 @@
   overflow-wrap: anywhere;
 }
 
-.participant-impact-neighbors li > span {
+.participant-impact-neighbors li > div > span {
   display: grid;
   gap: 0.1rem;
 }
@@ -178,19 +229,13 @@
   line-height: 1.45;
 }
 
-.participant-video-impact strong {
-  color: var(--neon-green);
-  font-size: 0.76rem;
-}
-
 .participant-video-impact-earned {
   color: var(--neon-green);
 }
 
 .participant-video-bonus-cell {
   display: grid;
-  min-width: 180px;
-  max-width: 260px;
+  min-width: 330px;
   gap: 0.4rem;
 }
 

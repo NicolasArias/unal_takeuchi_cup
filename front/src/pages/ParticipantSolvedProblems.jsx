@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import AtCoderContestLink from '../components/AtCoderContestLink';
+import ParticipantImpact from '../components/ParticipantImpact';
 import { VIDEO_SUBMISSION_FORM_URL } from '../config/videoSubmissions';
 import { getContestLabel, truncateProblemName } from '../utils/participantDisplay';
 
@@ -45,7 +47,15 @@ function SolveProblemLink({ solve }) {
   );
 }
 
-function VideoBonusImpact({ solve, opportunity, submissionOpen }) {
+function VideoBonusImpact({
+  solve,
+  opportunity,
+  submissionOpen,
+  seasonSlug,
+  expanded,
+  onExpandedChange,
+  scrollToToggleOnExpand,
+}) {
   if (hasVideoSubmission(solve)) {
     return (
       <p className="participant-video-impact participant-video-impact-earned">
@@ -61,19 +71,16 @@ function VideoBonusImpact({ solve, opportunity, submissionOpen }) {
   }
 
   return (
-    <div className="participant-video-impact">
-      <strong>
-        Si envías el video y es aprobado: +{formatNumber(opportunity.bonusPoints)} puntos
-        {' '}({opportunity.bonusPercent}%).
-      </strong>
-      <span>
-        Puesto de Copa: #{opportunity.currentRank} → #{opportunity.projectedRank}
-      </span>
-      <span>
-        Puntos de Copa: {formatNumber(opportunity.currentCupPoints)}
-        {' '}→ {formatNumber(opportunity.projectedCupPoints)}
-      </span>
-    </div>
+    <ParticipantImpact
+      opportunity={opportunity}
+      currentRank={opportunity.currentRank}
+      seasonSlug={seasonSlug}
+      title="Impacto si envías el video"
+      bonusDescription="si se aprueba el video"
+      expanded={expanded}
+      onExpandedChange={onExpandedChange}
+      scrollToToggleOnExpand={scrollToToggleOnExpand}
+    />
   );
 }
 
@@ -92,7 +99,15 @@ function UploadVideoLink({ solve }) {
   );
 }
 
-function VideoBonusCell({ solve, opportunity, submissionOpen }) {
+function VideoBonusCell({
+  solve,
+  opportunity,
+  submissionOpen,
+  seasonSlug,
+  expanded,
+  onExpandedChange,
+  scrollToToggleOnExpand,
+}) {
   const hasVideoBonus = solve.videoBonus > 0;
   const videoSubmitted = hasVideoSubmission(solve);
   return (
@@ -106,6 +121,10 @@ function VideoBonusCell({ solve, opportunity, submissionOpen }) {
         solve={solve}
         opportunity={opportunity}
         submissionOpen={submissionOpen}
+        seasonSlug={seasonSlug}
+        expanded={expanded}
+        onExpandedChange={onExpandedChange}
+        scrollToToggleOnExpand={scrollToToggleOnExpand}
       />
       {!videoSubmitted && submissionOpen && <UploadVideoLink solve={solve} />}
     </div>
@@ -126,7 +145,9 @@ export default function ParticipantSolvedProblems({
   solvedProblems,
   videoBonusOpportunities,
   videoSubmissionOpen,
+  seasonSlug,
 }) {
+  const [expandedMobileProblemKey, setExpandedMobileProblemKey] = useState(null);
   const opportunitiesByProblem = getOpportunityMap(videoBonusOpportunities);
 
   return (
@@ -161,13 +182,12 @@ export default function ParticipantSolvedProblems({
               </thead>
               <tbody>
                 {solvedProblems.map(solve => {
-                  const opportunity = opportunitiesByProblem.get(
-                    `${solve.stageIndex}-${solve.problemId}`
-                  );
+                  const problemKey = `${solve.stageIndex}-${solve.problemId}`;
+                  const opportunity = opportunitiesByProblem.get(problemKey);
                   const videoSubmitted = hasVideoSubmission(solve);
                   return (
                     <tr
-                      key={`${solve.stageIndex}-${solve.problemId}`}
+                      key={problemKey}
                       className={videoSubmitted ? 'participant-solve-row-video' : ''}
                     >
                       <td>
@@ -192,6 +212,7 @@ export default function ParticipantSolvedProblems({
                           solve={solve}
                           opportunity={opportunity}
                           submissionOpen={videoSubmissionOpen}
+                          seasonSlug={seasonSlug}
                         />
                       </td>
                       <td>
@@ -207,12 +228,11 @@ export default function ParticipantSolvedProblems({
           </div>
           <ul className="participant-mobile-card-list participant-solves-mobile">
             {solvedProblems.map(solve => {
-              const opportunity = opportunitiesByProblem.get(
-                `${solve.stageIndex}-${solve.problemId}`
-              );
+              const problemKey = `${solve.stageIndex}-${solve.problemId}`;
+              const opportunity = opportunitiesByProblem.get(problemKey);
               const videoSubmitted = hasVideoSubmission(solve);
               return (
-                <li key={`${solve.stageIndex}-${solve.problemId}`}>
+                <li key={problemKey}>
                   <article
                     className={videoSubmitted
                       ? 'participant-mobile-card participant-solve-mobile-card participant-solve-mobile-card-video'
@@ -246,6 +266,12 @@ export default function ParticipantSolvedProblems({
                       solve={solve}
                       opportunity={opportunity}
                       submissionOpen={videoSubmissionOpen}
+                      seasonSlug={seasonSlug}
+                      expanded={expandedMobileProblemKey === problemKey}
+                      onExpandedChange={expanded => setExpandedMobileProblemKey(
+                        expanded ? problemKey : null
+                      )}
+                      scrollToToggleOnExpand
                     />
                   </article>
                 </li>

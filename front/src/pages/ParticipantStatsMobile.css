@@ -122,17 +122,26 @@
     font-size: 0.85rem;
   }
 
-  .participant-upsolve-mobile .participant-upsolve-impact {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact {
     min-width: 0;
     gap: 0.7rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-summary {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-summary {
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.55rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-ranking-total {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-toggle {
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-rank-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-ranking-total {
     display: grid;
     align-content: start;
     gap: 0.2rem;
@@ -142,23 +151,23 @@
     font-size: 0.68rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-ranking-total strong {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-ranking-total strong {
     display: block;
     font-size: 0.9rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-ranking-total > span {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-ranking-total > span {
     color: var(--text-muted);
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  .participant-upsolve-mobile .participant-impact-ranking-total > small {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-ranking-total > small {
     color: var(--text-muted);
     font-size: 0.68rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-rank {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-rank {
     grid-template-columns: 1fr;
     align-content: start;
     gap: 0.2rem;
@@ -167,23 +176,23 @@
     background: rgba(0, 255, 0, 0.035);
   }
 
-  .participant-upsolve-mobile .participant-impact-rank > span {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-rank > span {
     color: var(--text-muted);
     font-size: 0.65rem;
     letter-spacing: 0.04em;
     text-transform: uppercase;
   }
 
-  .participant-upsolve-mobile .participant-impact-rank > strong {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-rank > strong {
     font-size: 0.9rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-rank > small {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-rank > small {
     grid-column: auto;
     font-size: 0.68rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors > p:first-child {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors > p:first-child {
     margin-bottom: 0.4rem;
     color: var(--text-main);
     font-family: var(--font-header);
@@ -192,14 +201,14 @@
     text-transform: uppercase;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors-description {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors-description {
     margin-bottom: 0.5rem;
     color: var(--text-muted);
     font-size: 0.68rem;
     line-height: 1.45;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors li {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors li {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.35rem 0.55rem;
     padding: 0.5rem 0.6rem;
@@ -208,17 +217,25 @@
     font-size: 0.67rem;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors li > strong {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors li > strong {
     grid-column: 1 / -1;
     color: var(--neon-cyan);
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors li > span {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors li > div {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem 0.55rem;
+  }
+
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors li > div > span {
+    display: grid;
     gap: 0.18rem;
     overflow-wrap: anywhere;
   }
 
-  .participant-upsolve-mobile .participant-impact-neighbors li small {
+  :is(.participant-upsolve-mobile, .participant-solves-mobile) .participant-impact-neighbors li small {
     font-size: 0.62rem;
     letter-spacing: 0.03em;
     text-transform: uppercase;
@@ -289,17 +306,13 @@
 
   .participant-solve-mobile-card .participant-video-bonus-cell {
     min-width: 0;
-    padding: 0.65rem;
-    border-left: 2px solid var(--neon-green);
-    background: rgba(57, 255, 20, 0.045);
+    padding: 0;
+    border: 0;
+    background: none;
   }
 
   .participant-solve-mobile-card .participant-video-impact {
     min-width: 0;
-  }
-
-  .participant-solve-mobile-card .participant-video-impact strong {
-    font-size: 0.76rem;
   }
 
   .participant-solve-mobile-card .participant-video-submit-link {

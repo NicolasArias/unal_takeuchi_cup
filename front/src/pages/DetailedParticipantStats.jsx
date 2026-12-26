@@ -275,8 +275,8 @@ export default function DetailedParticipantStats({
         {hasUpsolvingBonus && (
           <p className="participant-upsolve-explainer">
             Cada problema puede sumar el {upsolvingBonus}% de sus puntos ATC. En cada oportunidad verás
-            cuántos puntos de ranking ganarías, cómo cambiarían tus puntos de Copa y tu puesto,
-            y cómo variaría la distancia con participantes cercanos.
+            cuántos puntos de ranking ganarías en esa ronda, cómo cambiarían tu puesto en la ronda
+            y en la Copa, y cómo variaría la distancia con participantes cercanos de esa ronda.
           </p>
         )}
         {!hasUpsolvingBonus ? (
@@ -304,6 +304,7 @@ export default function DetailedParticipantStats({
         solvedProblems={solvedProblems}
         videoBonusOpportunities={videoBonusOpportunities}
         videoSubmissionOpen={videoSubmissionOpen}
+        seasonSlug={seasonSlug}
       />
 
       {participantVideos.length > 0 && (
