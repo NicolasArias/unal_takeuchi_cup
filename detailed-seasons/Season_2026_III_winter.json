@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T20:36:14.799930+00:00",
+  "generatedAt": "2026-12-26T23:44:14.641098+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2342,7 +2342,7 @@
               "fullName": "Daniel Santiago Lopez Daza",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3922,
-              "totalPoints": 600,
+              "totalPoints": 700,
               "cupPoints": 8,
               "solvedProblems": [
                 {
@@ -2371,6 +2371,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-26T12:34:45+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81693746"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T23:40:32+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81717141"
                 }
               ]
             },
