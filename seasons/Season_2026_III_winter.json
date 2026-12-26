@@ -1,11 +1,23 @@
 [
   {
-    "username": "NoxBorealis",
+    "username": "osvarp",
     "division": 1,
     "totalPoints": 45,
     "stages": [
+      20,
+      25
+    ],
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
+    "woman": false
+  },
+  {
+    "username": "NoxBorealis",
+    "division": 1,
+    "totalPoints": 42,
+    "stages": [
       25,
-      20
+      17
     ],
     "fullName": "Alan David Acero Cortés",
     "Institution": "Universidad Nacional de Colombia",
@@ -14,25 +26,13 @@
   {
     "username": "Jinxd",
     "division": 1,
-    "totalPoints": 37,
+    "totalPoints": 32,
     "stages": [
       12,
-      25
+      20
     ],
     "fullName": "Sergio Moncada Muñoz",
     "Institution": "Universidad Tecnológica de Pereira",
-    "woman": false
-  },
-  {
-    "username": "osvarp",
-    "division": 1,
-    "totalPoints": 37,
-    "stages": [
-      20,
-      17
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
     "woman": false
   },
   {
