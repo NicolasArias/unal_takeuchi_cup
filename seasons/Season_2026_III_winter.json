@@ -298,10 +298,10 @@
   {
     "username": "DABBinho",
     "division": 2,
-    "totalPoints": 21,
+    "totalPoints": 25,
     "stages": [
       17,
-      4
+      8
     ],
     "fullName": "Daniel Arturo Barrera Berrio",
     "Institution": "Universidad Nacional de Colombia",
@@ -364,22 +364,6 @@
     "woman": false
   },
   {
-    "username": "paula_249",
-    "division": 2,
-    "totalPoints": 11,
-    "stages": [
-      4,
-      7
-    ],
-    "fullName": "Maria Paula Valderrama",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      17,
-      14
-    ]
-  },
-  {
     "username": "crisleoc",
     "division": 2,
     "totalPoints": 10,
@@ -392,6 +376,22 @@
     "woman": false
   },
   {
+    "username": "paula_249",
+    "division": 2,
+    "totalPoints": 10,
+    "stages": [
+      4,
+      6
+    ],
+    "fullName": "Maria Paula Valderrama",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      17,
+      14
+    ]
+  },
+  {
     "username": "ivant",
     "division": 2,
     "totalPoints": 9,
@@ -401,18 +401,6 @@
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Doritow",
-    "division": 2,
-    "totalPoints": 8,
-    "stages": [
-      0,
-      8
-    ],
-    "fullName": "David Santiago Arias",
-    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
@@ -428,12 +416,24 @@
     "woman": false
   },
   {
+    "username": "Doritow",
+    "division": 2,
+    "totalPoints": 7,
+    "stages": [
+      0,
+      7
+    ],
+    "fullName": "David Santiago Arias",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "medina100k",
     "division": 2,
-    "totalPoints": 8,
+    "totalPoints": 6,
     "stages": [
       2,
-      6
+      4
     ],
     "fullName": "Juan David Medina",
     "Institution": "Universidad Católica de Pereira",
