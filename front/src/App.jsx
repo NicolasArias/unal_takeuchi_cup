@@ -64,10 +64,10 @@ function App() {
           <ul id="primary-navigation" className={`nav-links ${isMenuOpen ? 'is-open' : ''}`}>
             <li><NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Inicio</NavLink></li>
             <li><NavLink to="/standings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Clasificación</NavLink></li>
-            <li><NavLink to="/videos" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Soluciones en video</NavLink></li>
-            <li><NavLink to="/rules" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Reglas</NavLink></li>
+            <li><NavLink to="/videos" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Soluciones</NavLink></li>
+            <li className="nav-rules-link"><NavLink to="/rules" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Reglas</NavLink></li>
             <li><NavLink to="/about" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Acerca de</NavLink></li>
-            <li><NavLink to="/registration" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Registro</NavLink></li>
+            <li className="nav-registration-link"><NavLink to="/registration" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`} onClick={closeMenu}>Registro</NavLink></li>
           </ul>
         </div>
       </nav>
