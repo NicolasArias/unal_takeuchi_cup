@@ -244,6 +244,22 @@
     "woman": false
   },
   {
+    "username": "Minlu",
+    "division": 2,
+    "totalPoints": 45,
+    "stages": [
+      25,
+      20
+    ],
+    "fullName": "Luisa María Rosero Espinosa",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      25,
+      25
+    ]
+  },
+  {
     "username": "DABBinho",
     "division": 2,
     "totalPoints": 42,
@@ -256,28 +272,12 @@
     "woman": false
   },
   {
-    "username": "Minlu",
-    "division": 2,
-    "totalPoints": 33,
-    "stages": [
-      25,
-      8
-    ],
-    "fullName": "Luisa María Rosero Espinosa",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      25,
-      17
-    ]
-  },
-  {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 32,
+    "totalPoints": 30,
     "stages": [
       20,
-      12
+      10
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -286,10 +286,10 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 27,
+    "totalPoints": 24,
     "stages": [
       7,
-      20
+      17
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -298,10 +298,10 @@
   {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 26,
+    "totalPoints": 24,
     "stages": [
       12,
-      14
+      12
     ],
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
@@ -320,44 +320,44 @@
     "woman": false
   },
   {
-    "username": "rcoon084",
-    "division": 2,
-    "totalPoints": 18,
-    "stages": [
-      1,
-      17
-    ],
-    "fullName": "Laura Daniela Agudelo Cruz",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      14,
-      25
-    ]
-  },
-  {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 16,
+    "totalPoints": 15,
     "stages": [
       6,
-      10
+      9
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
     "woman": true,
     "woman_stages": [
       20,
+      17
+    ]
+  },
+  {
+    "username": "rcoon084",
+    "division": 2,
+    "totalPoints": 15,
+    "stages": [
+      1,
+      14
+    ],
+    "fullName": "Laura Daniela Agudelo Cruz",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      14,
       20
     ]
   },
   {
     "username": "Asternold",
     "division": 2,
-    "totalPoints": 13,
+    "totalPoints": 12,
     "stages": [
       4,
-      9
+      8
     ],
     "fullName": "Andrés Stevent Tellez Guzmán",
     "Institution": "Universidad Nacional de Colombia",
