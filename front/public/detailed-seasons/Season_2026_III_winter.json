@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T16:40:14.836497+00:00",
+  "generatedAt": "2026-12-26T17:40:34.286306+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2534,12 +2534,58 @@
               ]
             },
             {
+              "username": "Minlu",
+              "fullName": "Luisa María Rosero Espinosa",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 4156,
+              "totalPoints": 713,
+              "cupPoints": 20,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:00:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81672779"
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:19:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687509"
+                },
+                {
+                  "problemId": "abc490_c",
+                  "name": "Belt's Can Badge",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:51:03+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
+                },
+                {
+                  "problemId": "abc490_e",
+                  "name": "Buying in Bulk, Little by Little",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T17:37:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716023"
+                }
+              ]
+            },
+            {
               "username": "juniorpat4",
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 3602,
               "totalPoints": 700,
-              "cupPoints": 20,
+              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2576,7 +2622,7 @@
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 4372,
               "totalPoints": 700,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2622,7 +2668,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3868,
               "totalPoints": 600,
-              "cupPoints": 14,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2650,43 +2696,6 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-26T12:31:16+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81692492"
-                }
-              ]
-            },
-            {
-              "username": "Minlu",
-              "fullName": "Luisa María Rosero Espinosa",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4156,
-              "totalPoints": 600,
-              "cupPoints": 12,
-              "solvedProblems": [
-                {
-                  "problemId": "abc490_a",
-                  "name": "Checkout for Merchandise",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:00:59+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81672779"
-                },
-                {
-                  "problemId": "abc490_b",
-                  "name": "Ring of Can Badges",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:19:43+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687509"
-                },
-                {
-                  "problemId": "abc490_c",
-                  "name": "Belt's Can Badge",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:51:03+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
                 }
               ]
             },
@@ -3059,7 +3068,7 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4156,
-              "totalPoints": 600,
+              "totalPoints": 713,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -3088,6 +3097,15 @@
                   "upsolved": false,
                   "submissionDate": "2026-12-26T12:51:03+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
+                },
+                {
+                  "problemId": "abc490_e",
+                  "name": "Buying in Bulk, Little by Little",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T17:37:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716023"
                 }
               ]
             },
