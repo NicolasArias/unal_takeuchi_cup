@@ -416,18 +416,6 @@
     ]
   },
   {
-    "username": "Doritow",
-    "division": 2,
-    "totalPoints": 6,
-    "stages": [
-      0,
-      6
-    ],
-    "fullName": "David Santiago Arias",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "medina100k",
     "division": 2,
     "totalPoints": 6,
@@ -440,6 +428,18 @@
     "woman": false
   },
   {
+    "username": "miau54321",
+    "division": 2,
+    "totalPoints": 6,
+    "stages": [
+      0,
+      6
+    ],
+    "fullName": "Alejandro Alfonso Ruiz López",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "AndresRami",
     "division": 2,
     "totalPoints": 4,
@@ -449,6 +449,18 @@
     ],
     "fullName": "Andrés Felipe Ramírez Fajardo",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Doritow",
+    "division": 2,
+    "totalPoints": 4,
+    "stages": [
+      0,
+      4
+    ],
+    "fullName": "David Santiago Arias",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
@@ -472,18 +484,6 @@
       0
     ],
     "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "miau54321",
-    "division": 2,
-    "totalPoints": 4,
-    "stages": [
-      0,
-      4
-    ],
-    "fullName": "Alejandro Alfonso Ruiz López",
     "Institution": "Universidad de Cartagena",
     "woman": false
   },
