@@ -1,35 +1,47 @@
 [
   {
-    "username": "osvarp",
+    "username": "NoxBorealis",
     "division": 1,
     "totalPoints": 45,
     "stages": [
-      20,
-      25
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
-    "woman": false
-  },
-  {
-    "username": "NoxBorealis",
-    "division": 1,
-    "totalPoints": 35,
-    "stages": [
       25,
-      10
+      20
     ],
     "fullName": "Alan David Acero Cortés",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
+    "username": "Jinxd",
+    "division": 1,
+    "totalPoints": 37,
+    "stages": [
+      12,
+      25
+    ],
+    "fullName": "Sergio Moncada Muñoz",
+    "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "osvarp",
+    "division": 1,
+    "totalPoints": 37,
+    "stages": [
+      20,
+      17
+    ],
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
+    "woman": false
+  },
+  {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 31,
+    "totalPoints": 26,
     "stages": [
       14,
-      17
+      12
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
@@ -38,10 +50,10 @@
   {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 27,
+    "totalPoints": 21,
     "stages": [
       7,
-      20
+      14
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
@@ -50,25 +62,13 @@
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 24,
+    "totalPoints": 20,
     "stages": [
       10,
-      14
+      10
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
-    "woman": false
-  },
-  {
-    "username": "Jinxd",
-    "division": 1,
-    "totalPoints": 24,
-    "stages": [
-      12,
-      12
-    ],
-    "fullName": "Sergio Moncada Muñoz",
-    "Institution": "Universidad Tecnológica de Pereira",
     "woman": false
   },
   {
@@ -244,40 +244,52 @@
     "woman": false
   },
   {
-    "username": "tklmkn",
-    "division": 2,
-    "totalPoints": 45,
-    "stages": [
-      20,
-      25
-    ],
-    "fullName": "Jhonatan Torres Forero",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 42,
+    "totalPoints": 37,
     "stages": [
       25,
-      17
+      12
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
     "woman": true,
     "woman_stages": [
       25,
-      25
+      20
     ]
+  },
+  {
+    "username": "tklmkn",
+    "division": 2,
+    "totalPoints": 34,
+    "stages": [
+      20,
+      14
+    ],
+    "fullName": "Jhonatan Torres Forero",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Santycr123",
+    "division": 2,
+    "totalPoints": 32,
+    "stages": [
+      7,
+      25
+    ],
+    "fullName": "Santiago Cárdenas Rodríguez",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
   },
   {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 32,
+    "totalPoints": 29,
     "stages": [
       12,
-      20
+      17
     ],
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
@@ -296,16 +308,20 @@
     "woman": false
   },
   {
-    "username": "Santycr123",
+    "username": "rcoon084",
     "division": 2,
     "totalPoints": 21,
     "stages": [
-      7,
-      14
+      1,
+      20
     ],
-    "fullName": "Santiago Cárdenas Rodríguez",
+    "fullName": "Laura Daniela Agudelo Cruz",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
+    "woman": true,
+    "woman_stages": [
+      14,
+      25
+    ]
   },
   {
     "username": "juniorpat4",
@@ -345,22 +361,6 @@
     "woman_stages": [
       20,
       14
-    ]
-  },
-  {
-    "username": "rcoon084",
-    "division": 2,
-    "totalPoints": 13,
-    "stages": [
-      1,
-      12
-    ],
-    "fullName": "Laura Daniela Agudelo Cruz",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      14,
-      20
     ]
   },
   {
