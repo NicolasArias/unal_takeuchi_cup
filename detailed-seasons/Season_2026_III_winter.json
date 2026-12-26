@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T13:44:14.447694+00:00",
+  "generatedAt": "2026-12-26T13:48:13.836605+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2172,11 +2172,11 @@
               ]
             },
             {
-              "username": "osvarp",
-              "fullName": "Oscar Vargas Pabon",
-              "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 1611,
-              "totalPoints": 1000,
+              "username": "Anfelesan",
+              "fullName": "Andrés Felipe León Sánchez",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 1841,
+              "totalPoints": 1113,
               "cupPoints": 17,
               "solvedProblems": [
                 {
@@ -2214,14 +2214,23 @@
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
+                },
+                {
+                  "problemId": "abc490_e",
+                  "name": "Buying in Bulk, Little by Little",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T13:45:50+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81712506"
                 }
               ]
             },
             {
-              "username": "Anfelesan",
-              "fullName": "Andrés Felipe León Sánchez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1841,
+              "username": "osvarp",
+              "fullName": "Oscar Vargas Pabon",
+              "Institution": "Pontificia Universidad Javeriana - Cali",
+              "atcoderRank": 1611,
               "totalPoints": 1000,
               "cupPoints": 14,
               "solvedProblems": [
