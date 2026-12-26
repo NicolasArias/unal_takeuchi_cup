@@ -84,6 +84,18 @@
     "woman": false
   },
   {
+    "username": "Jeank__",
+    "division": 1,
+    "totalPoints": 17,
+    "stages": [
+      9,
+      8
+    ],
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
     "username": "jostos",
     "division": 1,
     "totalPoints": 17,
@@ -96,24 +108,12 @@
     "woman": false
   },
   {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 16,
-    "stages": [
-      9,
-      7
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
-    "woman": false
-  },
-  {
     "username": "sankiago",
     "division": 1,
-    "totalPoints": 12,
+    "totalPoints": 11,
     "stages": [
       4,
-      8
+      7
     ],
     "fullName": "Daniel Santiago Lopez Daza",
     "Institution": "Universidad Nacional de Colombia",
