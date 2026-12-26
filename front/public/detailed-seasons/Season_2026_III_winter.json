@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T20:12:13.899681+00:00",
+  "generatedAt": "2026-12-26T20:36:14.799930+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2969,6 +2969,25 @@
               ]
             },
             {
+              "username": "Merchan",
+              "fullName": "Angel Daniel Merchan Villamizar",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": null,
+              "totalPoints": 25,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T20:35:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716657"
+                }
+              ]
+            },
+            {
               "username": "AndresRami",
               "fullName": "Andrés Felipe Ramírez Fajardo",
               "Institution": "Universidad Nacional de Colombia",
@@ -3035,15 +3054,6 @@
               "username": "LofiBeat",
               "fullName": "Rafael Alejandro Rodríguez Acevedo",
               "Institution": "Fundación Universitaria Konrad Lorenz",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
-              "username": "Merchan",
-              "fullName": "Angel Daniel Merchan Villamizar",
-              "Institution": "Universidad de Cartagena",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,

@@ -400,6 +400,18 @@
     "woman": false
   },
   {
+    "username": "Merchan",
+    "division": 2,
+    "totalPoints": 8,
+    "stages": [
+      4,
+      4
+    ],
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "paula_249",
     "division": 2,
     "totalPoints": 8,
@@ -461,18 +473,6 @@
     ],
     "fullName": "Lucas Guarin",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Merchan",
-    "division": 2,
-    "totalPoints": 4,
-    "stages": [
-      4,
-      0
-    ],
-    "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
