@@ -258,10 +258,10 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 39,
+    "totalPoints": 37,
     "stages": [
       25,
-      14
+      12
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -270,18 +270,6 @@
       25,
       25
     ]
-  },
-  {
-    "username": "DABBinho",
-    "division": 2,
-    "totalPoints": 34,
-    "stages": [
-      17,
-      17
-    ],
-    "fullName": "Daniel Arturo Barrera Berrio",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
   },
   {
     "username": "juniorpat4",
@@ -296,12 +284,24 @@
     "woman": false
   },
   {
+    "username": "DABBinho",
+    "division": 2,
+    "totalPoints": 31,
+    "stages": [
+      17,
+      14
+    ],
+    "fullName": "Daniel Arturo Barrera Berrio",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 24,
+    "totalPoints": 29,
     "stages": [
       12,
-      12
+      17
     ],
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
