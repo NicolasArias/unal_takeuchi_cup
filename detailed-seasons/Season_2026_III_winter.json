@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T13:40:34.083282+00:00",
+  "generatedAt": "2026-12-26T13:44:14.447694+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2672,12 +2672,58 @@
               ]
             },
             {
+              "username": "Ynnoil",
+              "fullName": "Lionny Lin",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": 4412,
+              "totalPoints": 700,
+              "cupPoints": 17,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc490_c",
+                  "name": "Belt's Can Badge",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T13:43:01+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81712294"
+                }
+              ]
+            },
+            {
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 3907,
               "totalPoints": 600,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2713,43 +2759,6 @@
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4195,
-              "totalPoints": 600,
-              "cupPoints": 14,
-              "solvedProblems": [
-                {
-                  "problemId": "abc490_a",
-                  "name": "Checkout for Merchandise",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc490_b",
-                  "name": "Ring of Can Badges",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc490_c",
-                  "name": "Belt's Can Badge",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                }
-              ]
-            },
-            {
-              "username": "Ynnoil",
-              "fullName": "Lionny Lin",
-              "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4412,
               "totalPoints": 600,
               "cupPoints": 12,
               "solvedProblems": [
