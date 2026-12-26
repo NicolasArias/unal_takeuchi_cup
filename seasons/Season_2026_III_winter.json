@@ -120,18 +120,6 @@
     "woman": false
   },
   {
-    "username": "Sekofen",
-    "division": 1,
-    "totalPoints": 11,
-    "stages": [
-      4,
-      7
-    ],
-    "fullName": "Felipe Sánchez",
-    "Institution": "Universidad Tecnológica de Pereira",
-    "woman": false
-  },
-  {
     "username": "adar",
     "division": 1,
     "totalPoints": 6,
@@ -181,6 +169,18 @@
     ],
     "fullName": "Rafael Castrillón Endo",
     "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
+    "username": "Sekofen",
+    "division": 1,
+    "totalPoints": 4,
+    "stages": [
+      4,
+      0
+    ],
+    "fullName": "Felipe Sánchez",
+    "Institution": "Universidad Tecnológica de Pereira",
     "woman": false
   },
   {

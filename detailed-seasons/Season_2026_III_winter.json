@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T14:32:34.852674+00:00",
+  "generatedAt": "2026-12-26T14:36:21.216757+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2003,7 +2003,7 @@
       "startDate": "2026-12-26T12:00:00+00:00",
       "endDate": "2026-12-26T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc490",
-      "status": "provisional",
+      "status": "official",
       "problems": [
         {
           "id": "abc490_a",
@@ -2066,8 +2066,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:26+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81674187"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2075,8 +2075,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:05:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81679426"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2084,8 +2084,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:12:40+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81683993"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2093,8 +2093,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:24:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81689597"
                 },
                 {
                   "problemId": "abc490_e",
@@ -2102,8 +2102,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:17:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81706136"
                 }
               ]
             },
@@ -2121,8 +2121,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:19+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673846"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2130,8 +2130,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:05:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81679096"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2139,8 +2139,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:18:41+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687000"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2148,8 +2148,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:33:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81693257"
                 },
                 {
                   "problemId": "abc490_e",
@@ -2176,8 +2176,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673829"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2185,8 +2185,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:04:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81678154"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2194,8 +2194,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:16:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685873"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2203,8 +2203,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:24:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81689575"
                 }
               ]
             },
@@ -2222,8 +2222,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:49+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81674999"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2231,8 +2231,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:06:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81680098"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2240,8 +2240,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:19:24+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687357"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2249,8 +2249,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:39:03+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81695264"
                 }
               ]
             },
@@ -2268,8 +2268,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:23+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81674067"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2277,8 +2277,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:04:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81678574"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2286,8 +2286,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:20:09+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687708"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2295,8 +2295,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:39:24+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81695378"
                 }
               ]
             },
@@ -2314,8 +2314,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:10+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673378"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2323,8 +2323,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:05:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81679130"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2332,8 +2332,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:30:17+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81692088"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2341,8 +2341,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:52:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699668"
                 }
               ]
             },
@@ -2360,8 +2360,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:03:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81676602"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2369,8 +2369,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:11:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81683351"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2378,8 +2378,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:30:17+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81692091"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2387,8 +2387,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:11:37+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81704632"
                 }
               ]
             },
@@ -2406,8 +2406,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:02:11+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81675540"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2415,8 +2415,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:48+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681605"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2424,19 +2424,10 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:34:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81693746"
                 }
               ]
-            },
-            {
-              "username": "Sekofen",
-              "fullName": "Felipe Sánchez",
-              "Institution": "Universidad Tecnológica de Pereira",
-              "atcoderRank": 8098,
-              "totalPoints": 0,
-              "cupPoints": 7,
-              "solvedProblems": []
             },
             {
               "username": "adar",
@@ -2536,6 +2527,15 @@
               "totalPoints": 0,
               "cupPoints": 0,
               "solvedProblems": []
+            },
+            {
+              "username": "Sekofen",
+              "fullName": "Felipe Sánchez",
+              "Institution": "Universidad Tecnológica de Pereira",
+              "atcoderRank": null,
+              "totalPoints": 0,
+              "cupPoints": 0,
+              "solvedProblems": []
             }
           ]
         },
@@ -2556,8 +2556,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:02:39+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81676121"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2565,8 +2565,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:11:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81683178"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2574,8 +2574,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:59:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81701595"
                 },
                 {
                   "problemId": "abc490_e",
@@ -2583,8 +2583,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:37:30+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81710951"
                 }
               ]
             },
@@ -2602,8 +2602,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:24:14+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81689543"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2611,8 +2611,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:29:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81691933"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2620,8 +2620,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:13:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81705165"
                 }
               ]
             },
@@ -2639,8 +2639,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:00:56+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81672604"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2648,8 +2648,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:15:41+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685559"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2657,8 +2657,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:05:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81703004"
                 },
                 {
                   "problemId": "abc490_d",
@@ -2685,8 +2685,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:09:19+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681924"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2694,8 +2694,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:21:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81688156"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2703,8 +2703,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:31:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81692492"
                 }
               ]
             },
@@ -2722,8 +2722,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:00:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81672779"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2731,8 +2731,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:19:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687509"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2740,8 +2740,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:51:03+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
                 }
               ]
             },
@@ -2759,8 +2759,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:27+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681379"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2768,8 +2768,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:17:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81686337"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2777,8 +2777,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:58:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81701100"
                 }
               ]
             },
@@ -2796,8 +2796,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:02:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81675373"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2805,8 +2805,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:15:06+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685292"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2814,8 +2814,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:05:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81702987"
                 }
               ]
             },
@@ -2833,8 +2833,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:06:49+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81680172"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2842,8 +2842,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:18:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687095"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2851,8 +2851,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:35:19+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81710342"
                 }
               ]
             },
@@ -2870,8 +2870,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:07:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81680410"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2879,8 +2879,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:51:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699172"
                 },
                 {
                   "problemId": "abc490_c",
@@ -2907,8 +2907,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:01:13+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673574"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2916,8 +2916,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:12:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81684149"
                 }
               ]
             },
@@ -2935,8 +2935,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:16:03+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685732"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2944,8 +2944,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:42:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81696579"
                 }
               ]
             },
@@ -2963,8 +2963,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:36+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681461"
                 },
                 {
                   "problemId": "abc490_b",
@@ -2972,8 +2972,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:47:24+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81698050"
                 }
               ]
             },
@@ -2991,8 +2991,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681364"
                 },
                 {
                   "problemId": "abc490_b",
@@ -3000,8 +3000,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:29:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81708862"
                 }
               ]
             },
@@ -3123,8 +3123,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:00:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81672779"
                 },
                 {
                   "problemId": "abc490_b",
@@ -3132,8 +3132,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:19:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81687509"
                 },
                 {
                   "problemId": "abc490_c",
@@ -3141,8 +3141,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:51:03+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81699133"
                 }
               ]
             },
@@ -3160,8 +3160,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:27+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681379"
                 },
                 {
                   "problemId": "abc490_b",
@@ -3169,8 +3169,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:17:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81686337"
                 },
                 {
                   "problemId": "abc490_c",
@@ -3178,8 +3178,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:58:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81701100"
                 }
               ]
             },
@@ -3197,8 +3197,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:02:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81675373"
                 },
                 {
                   "problemId": "abc490_b",
@@ -3206,8 +3206,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:15:06+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685292"
                 },
                 {
                   "problemId": "abc490_c",
@@ -3215,8 +3215,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:05:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81702987"
                 }
               ]
             },
@@ -3234,8 +3234,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T12:08:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81681364"
                 },
                 {
                   "problemId": "abc490_b",
@@ -3243,8 +3243,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2026-12-26T13:29:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81708862"
                 }
               ]
             }
