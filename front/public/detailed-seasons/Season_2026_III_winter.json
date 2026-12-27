@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-27T00:00:20.108566+00:00",
+  "generatedAt": "2026-12-27T03:16:12.321433+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2384,6 +2384,25 @@
               ]
             },
             {
+              "username": "Sekofen",
+              "fullName": "Felipe Sánchez",
+              "Institution": "Universidad Tecnológica de Pereira",
+              "atcoderRank": null,
+              "totalPoints": 25,
+              "cupPoints": 7,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-27T03:14:30+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81718979"
+                }
+              ]
+            },
+            {
               "username": "adar",
               "fullName": "Alejandro Rojas",
               "Institution": "Universidad Nacional de Colombia",
@@ -2477,15 +2496,6 @@
               "username": "sebasp_01",
               "fullName": "Sebastián Peñaranda Nieto",
               "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
-              "username": "Sekofen",
-              "fullName": "Felipe Sánchez",
-              "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
