@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-27T04:08:13.335449+00:00",
+  "generatedAt": "2026-12-27T04:36:15.229233+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2397,7 +2397,7 @@
               "fullName": "Felipe Sánchez",
               "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": null,
-              "totalPoints": 150,
+              "totalPoints": 250,
               "cupPoints": 7,
               "solvedProblems": [
                 {
@@ -2426,6 +2426,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-27T03:34:15+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81719221"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-27T04:34:29+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81719846"
                 }
               ]
             },
