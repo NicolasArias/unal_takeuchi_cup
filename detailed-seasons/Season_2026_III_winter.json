@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-26T23:44:14.641098+00:00",
+  "generatedAt": "2026-12-27T00:00:20.108566+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2982,7 +2982,7 @@
               "fullName": "Angel Daniel Merchan Villamizar",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": null,
-              "totalPoints": 25,
+              "totalPoints": 75,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -2993,6 +2993,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-26T20:35:31+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81716657"
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-26T23:59:53+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81717203"
                 }
               ]
             },
