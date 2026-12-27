@@ -1,17 +1,5 @@
 [
   {
-    "username": "osvarp",
-    "division": 1,
-    "totalPoints": 42,
-    "stages": [
-      25,
-      17
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
-    "woman": false
-  },
-  {
     "username": "Jinxd",
     "division": 1,
     "totalPoints": 39,
@@ -21,6 +9,18 @@
     ],
     "fullName": "Sergio Moncada Muñoz",
     "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "osvarp",
+    "division": 1,
+    "totalPoints": 39,
+    "stages": [
+      25,
+      14
+    ],
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
     "woman": false
   },
   {
@@ -36,27 +36,39 @@
     "woman": false
   },
   {
-    "username": "JuanDav111__",
+    "username": "Jeank__",
     "division": 1,
-    "totalPoints": 23,
+    "totalPoints": 27,
     "stages": [
-      9,
-      14
+      10,
+      17
     ],
-    "fullName": "Juan David Martinez Herrera",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 22,
+    "totalPoints": 21,
     "stages": [
       12,
-      10
+      9
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
+    "woman": false
+  },
+  {
+    "username": "JuanDav111__",
+    "division": 1,
+    "totalPoints": 21,
+    "stages": [
+      9,
+      12
+    ],
+    "fullName": "Juan David Martinez Herrera",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
@@ -74,25 +86,13 @@
   {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 20,
+    "totalPoints": 18,
     "stages": [
       8,
-      12
+      10
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 19,
-    "stages": [
-      10,
-      9
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
