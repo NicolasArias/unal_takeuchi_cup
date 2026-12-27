@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-27T03:16:12.321433+00:00",
+  "generatedAt": "2026-12-27T03:24:13.631175+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2388,7 +2388,7 @@
               "fullName": "Felipe Sánchez",
               "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": null,
-              "totalPoints": 25,
+              "totalPoints": 75,
               "cupPoints": 7,
               "solvedProblems": [
                 {
@@ -2399,6 +2399,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-27T03:14:30+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81718979"
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-27T03:20:58+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81719061"
                 }
               ]
             },
