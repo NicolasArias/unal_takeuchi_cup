@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-27T03:24:13.631175+00:00",
+  "generatedAt": "2026-12-27T03:36:13.576208+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2388,7 +2388,7 @@
               "fullName": "Felipe Sánchez",
               "Institution": "Universidad Tecnológica de Pereira",
               "atcoderRank": null,
-              "totalPoints": 75,
+              "totalPoints": 150,
               "cupPoints": 7,
               "solvedProblems": [
                 {
@@ -2408,6 +2408,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-27T03:20:58+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81719061"
+                },
+                {
+                  "problemId": "abc490_c",
+                  "name": "Belt's Can Badge",
+                  "officialScore": 300,
+                  "obtainedScore": 75,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-27T03:34:15+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81719221"
                 }
               ]
             },
