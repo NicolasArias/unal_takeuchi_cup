@@ -12,18 +12,6 @@
     "woman": false
   },
   {
-    "username": "osvarp",
-    "division": 1,
-    "totalPoints": 39,
-    "stages": [
-      25,
-      14
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
-    "woman": false
-  },
-  {
     "username": "Anfelesan",
     "division": 1,
     "totalPoints": 37,
@@ -36,39 +24,39 @@
     "woman": false
   },
   {
-    "username": "Jeank__",
+    "username": "osvarp",
     "division": 1,
-    "totalPoints": 27,
+    "totalPoints": 37,
     "stages": [
-      10,
-      17
+      25,
+      12
     ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
     "woman": false
   },
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 21,
+    "totalPoints": 29,
     "stages": [
       12,
-      9
+      17
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
-    "username": "JuanDav111__",
+    "username": "Jeank__",
     "division": 1,
-    "totalPoints": 21,
+    "totalPoints": 24,
     "stages": [
-      9,
-      12
+      10,
+      14
     ],
-    "fullName": "Juan David Martinez Herrera",
-    "Institution": "Universidad Nacional de Colombia",
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
@@ -84,12 +72,24 @@
     "woman": false
   },
   {
+    "username": "JuanDav111__",
+    "division": 1,
+    "totalPoints": 19,
+    "stages": [
+      9,
+      10
+    ],
+    "fullName": "Juan David Martinez Herrera",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 18,
+    "totalPoints": 17,
     "stages": [
       8,
-      10
+      9
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
