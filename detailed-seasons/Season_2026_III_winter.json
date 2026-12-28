@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-28T13:40:15.324251+00:00",
+  "generatedAt": "2026-12-28T15:32:16.632975+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2066,7 +2066,7 @@
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
               "atcoderRank": 1576,
-              "totalPoints": 1113,
+              "totalPoints": 1251,
               "cupPoints": 20,
               "solvedProblems": [
                 {
@@ -2113,6 +2113,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-28T13:39:05+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81739428"
+                },
+                {
+                  "problemId": "abc490_f",
+                  "name": "Circular Lights",
+                  "officialScore": 550,
+                  "obtainedScore": 138,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-28T15:32:00+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81740553"
                 }
               ]
             },
