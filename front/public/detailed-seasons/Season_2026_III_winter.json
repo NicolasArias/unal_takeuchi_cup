@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-28T12:52:33.024089+00:00",
+  "generatedAt": "2026-12-28T13:40:15.324251+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2062,12 +2062,67 @@
               ]
             },
             {
+              "username": "osvarp",
+              "fullName": "Oscar Vargas Pabon",
+              "Institution": "Pontificia Universidad Javeriana - Cali",
+              "atcoderRank": 1576,
+              "totalPoints": 1113,
+              "cupPoints": 20,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:01:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673829"
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:04:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81678154"
+                },
+                {
+                  "problemId": "abc490_c",
+                  "name": "Belt's Can Badge",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:16:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685873"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": "2026-12-26T12:24:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81689575"
+                },
+                {
+                  "problemId": "abc490_e",
+                  "name": "Buying in Bulk, Little by Little",
+                  "officialScore": 450,
+                  "obtainedScore": 113,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-28T13:39:05+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81739428"
+                }
+              ]
+            },
+            {
               "username": "Anfelesan",
               "fullName": "Andrés Felipe León Sánchez",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 1805,
               "totalPoints": 1113,
-              "cupPoints": 20,
+              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2122,7 +2177,7 @@
               "Institution": "Universidad Francisco de Paula Santander",
               "atcoderRank": 2296,
               "totalPoints": 1113,
-              "cupPoints": 17,
+              "cupPoints": 14,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2177,7 +2232,7 @@
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": 2920,
               "totalPoints": 1113,
-              "cupPoints": 14,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc490_a",
@@ -2223,52 +2278,6 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-27T17:52:03+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81728690"
-                }
-              ]
-            },
-            {
-              "username": "osvarp",
-              "fullName": "Oscar Vargas Pabon",
-              "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 1576,
-              "totalPoints": 1000,
-              "cupPoints": 12,
-              "solvedProblems": [
-                {
-                  "problemId": "abc490_a",
-                  "name": "Checkout for Merchandise",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:01:18+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81673829"
-                },
-                {
-                  "problemId": "abc490_b",
-                  "name": "Ring of Can Badges",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:04:31+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81678154"
-                },
-                {
-                  "problemId": "abc490_c",
-                  "name": "Belt's Can Badge",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:16:21+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81685873"
-                },
-                {
-                  "problemId": "abc490_d",
-                  "name": "Colored Passage Seals",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": "2026-12-26T12:24:18+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81689575"
                 }
               ]
             },
