@@ -1,5 +1,17 @@
 [
   {
+    "username": "osvarp",
+    "division": 1,
+    "totalPoints": 45,
+    "stages": [
+      25,
+      20
+    ],
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
+    "woman": false
+  },
+  {
     "username": "Jinxd",
     "division": 1,
     "totalPoints": 39,
@@ -14,34 +26,22 @@
   {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 37,
+    "totalPoints": 34,
     "stages": [
       17,
-      20
+      17
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "osvarp",
-    "division": 1,
-    "totalPoints": 37,
-    "stages": [
-      25,
-      12
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
-    "woman": false
-  },
-  {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 29,
+    "totalPoints": 26,
     "stages": [
       12,
-      17
+      14
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
@@ -50,10 +50,10 @@
   {
     "username": "Jeank__",
     "division": 1,
-    "totalPoints": 24,
+    "totalPoints": 22,
     "stages": [
       10,
-      14
+      12
     ],
     "fullName": "Jean Carlos Jimenez Ortega",
     "Institution": "Universidad de la Amazonia",
