@@ -132,6 +132,18 @@
     "woman": false
   },
   {
+    "username": "Jaiderbr",
+    "division": 1,
+    "totalPoints": 6,
+    "stages": [
+      0,
+      6
+    ],
+    "fullName": "Jaider Bautista Rodríguez",
+    "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
     "username": "CASALA",
     "division": 1,
     "totalPoints": 4,
@@ -193,18 +205,6 @@
     ],
     "fullName": "Daniel Diaz",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Jaiderbr",
-    "division": 1,
-    "totalPoints": 0,
-    "stages": [
-      0,
-      0
-    ],
-    "fullName": "Jaider Bautista Rodríguez",
-    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
