@@ -120,6 +120,18 @@
     "woman": false
   },
   {
+    "username": "EliudGarcia2004",
+    "division": 1,
+    "totalPoints": 8,
+    "stages": [
+      4,
+      4
+    ],
+    "fullName": "Jhonnier Eliud Garcia Capera",
+    "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
     "username": "adar",
     "division": 1,
     "totalPoints": 7,
@@ -153,18 +165,6 @@
     ],
     "fullName": "Diego Felipe Cabrera Salamanca",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "EliudGarcia2004",
-    "division": 1,
-    "totalPoints": 4,
-    "stages": [
-      4,
-      0
-    ],
-    "fullName": "Jhonnier Eliud Garcia Capera",
-    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
