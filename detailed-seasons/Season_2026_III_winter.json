@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-30T22:04:15.308066+00:00",
+  "generatedAt": "2026-12-30T22:24:14.128309+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2479,7 +2479,7 @@
               "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
-              "totalPoints": 150,
+              "totalPoints": 250,
               "cupPoints": 6,
               "solvedProblems": [
                 {
@@ -2508,6 +2508,15 @@
                   "upsolved": true,
                   "submissionDate": "2026-12-30T22:01:48+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768625"
+                },
+                {
+                  "problemId": "abc490_d",
+                  "name": "Colored Passage Seals",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-30T22:21:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768671"
                 }
               ]
             },
