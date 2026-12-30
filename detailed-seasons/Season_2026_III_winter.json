@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-30T20:52:15.299897+00:00",
+  "generatedAt": "2026-12-30T21:04:15.910745+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2475,11 +2475,11 @@
               ]
             },
             {
-              "username": "Jaiderbr",
-              "fullName": "Jaider Bautista Rodríguez",
+              "username": "EliudGarcia2004",
+              "fullName": "Jhonnier Eliud Garcia Capera",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
-              "totalPoints": 25,
+              "totalPoints": 75,
               "cupPoints": 6,
               "solvedProblems": [
                 {
@@ -2488,14 +2488,23 @@
                   "officialScore": 100,
                   "obtainedScore": 25,
                   "upsolved": true,
-                  "submissionDate": "2026-12-28T12:48:44+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81738694"
+                  "submissionDate": "2026-12-30T20:51:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768335"
+                },
+                {
+                  "problemId": "abc490_b",
+                  "name": "Ring of Can Badges",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-30T21:01:36+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768382"
                 }
               ]
             },
             {
-              "username": "EliudGarcia2004",
-              "fullName": "Jhonnier Eliud Garcia Capera",
+              "username": "Jaiderbr",
+              "fullName": "Jaider Bautista Rodríguez",
               "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
               "totalPoints": 25,
@@ -2507,8 +2516,8 @@
                   "officialScore": 100,
                   "obtainedScore": 25,
                   "upsolved": true,
-                  "submissionDate": "2026-12-30T20:51:54+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768335"
+                  "submissionDate": "2026-12-28T12:48:44+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81738694"
                 }
               ]
             },
