@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2026-12-30T03:08:35.431874+00:00",
+  "generatedAt": "2026-12-30T20:52:15.299897+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -2494,6 +2494,25 @@
               ]
             },
             {
+              "username": "EliudGarcia2004",
+              "fullName": "Jhonnier Eliud Garcia Capera",
+              "Institution": "Universidad de la Amazonia",
+              "atcoderRank": null,
+              "totalPoints": 25,
+              "cupPoints": 4,
+              "solvedProblems": [
+                {
+                  "problemId": "abc490_a",
+                  "name": "Checkout for Merchandise",
+                  "officialScore": 100,
+                  "obtainedScore": 25,
+                  "upsolved": true,
+                  "submissionDate": "2026-12-30T20:51:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc490/submissions/81768335"
+                }
+              ]
+            },
+            {
               "username": "adar",
               "fullName": "Alejandro Rojas",
               "Institution": "Universidad Nacional de Colombia",
@@ -2524,15 +2543,6 @@
               "username": "danidiaztech",
               "fullName": "Daniel Diaz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": null,
-              "totalPoints": 0,
-              "cupPoints": 0,
-              "solvedProblems": []
-            },
-            {
-              "username": "EliudGarcia2004",
-              "fullName": "Jhonnier Eliud Garcia Capera",
-              "Institution": "Universidad de la Amazonia",
               "atcoderRank": null,
               "totalPoints": 0,
               "cupPoints": 0,
