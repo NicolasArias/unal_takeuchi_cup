@@ -12,7 +12,7 @@
     ],
     "upsolvingBonus": 25,
     "endDate": "2027-02-14T23:59:00-05:00",
-    "runningContestProcessWindowInMinutes": 180, 
+    "runningContestProcessWindowInMinutes": 180,
     "points": [
         25,
         20,
@@ -352,6 +352,13 @@
             "woman": false,
             "fullName": "Felipe Sánchez",
             "Institution": "Universidad Tecnológica de Pereira"
+        },
+        {
+            "handle": "aprohACk",
+            "division": 1,
+            "woman": false,
+            "fullName": "Miguel Angel Sáenz Valcárcel",
+            "Institution": "Universidad Nacional de Colombia"
         }
     ],
     "videos": [
