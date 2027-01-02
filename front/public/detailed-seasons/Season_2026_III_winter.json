@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T14:48:09.839064+00:00",
+  "generatedAt": "2027-01-02T16:32:08.368083+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -4566,7 +4566,7 @@
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 6931,
-              "totalPoints": 100,
+              "totalPoints": 150,
               "cupPoints": 4,
               "solvedProblems": [
                 {
@@ -4577,6 +4577,15 @@
                   "upsolved": false,
                   "submissionDate": "2027-01-02T12:07:05+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807859"
+                },
+                {
+                  "problemId": "abc491_b",
+                  "name": "Unique Auction",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2027-01-02T16:31:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81840563"
                 }
               ]
             },
@@ -4809,7 +4818,7 @@
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 6931,
-              "totalPoints": 100,
+              "totalPoints": 150,
               "cupPoints": 14,
               "solvedProblems": [
                 {
@@ -4820,6 +4829,15 @@
                   "upsolved": false,
                   "submissionDate": "2027-01-02T12:07:05+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807859"
+                },
+                {
+                  "problemId": "abc491_b",
+                  "name": "Unique Auction",
+                  "officialScore": 200,
+                  "obtainedScore": 50,
+                  "upsolved": true,
+                  "submissionDate": "2027-01-02T16:31:55+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81840563"
                 }
               ]
             }
