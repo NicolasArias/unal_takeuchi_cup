@@ -13,29 +13,29 @@
     "woman": false
   },
   {
-    "username": "Anfelesan",
-    "division": 1,
-    "totalPoints": 51,
-    "stages": [
-      17,
-      14,
-      20
-    ],
-    "fullName": "Andrés Felipe León Sánchez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "Jinxd",
     "division": 1,
-    "totalPoints": 51,
+    "totalPoints": 54,
     "stages": [
       14,
       20,
-      17
+      20
     ],
     "fullName": "Sergio Moncada Muñoz",
     "Institution": "Universidad Tecnológica de Pereira",
+    "woman": false
+  },
+  {
+    "username": "Anfelesan",
+    "division": 1,
+    "totalPoints": 48,
+    "stages": [
+      17,
+      14,
+      17
+    ],
+    "fullName": "Andrés Felipe León Sánchez",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
