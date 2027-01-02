@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T13:04:25.911119+00:00",
+  "generatedAt": "2027-01-02T13:08:09.407700+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -3549,7 +3549,7 @@
               "username": "osvarp",
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 418,
+              "atcoderRank": 431,
               "totalPoints": 1450,
               "cupPoints": 25,
               "solvedProblems": [
@@ -3604,7 +3604,7 @@
               "username": "Jinxd",
               "fullName": "Sergio Moncada Muñoz",
               "Institution": "Universidad Tecnológica de Pereira",
-              "atcoderRank": 1090,
+              "atcoderRank": 1163,
               "totalPoints": 1000,
               "cupPoints": 20,
               "solvedProblems": [
@@ -3650,7 +3650,7 @@
               "username": "Anfelesan",
               "fullName": "Andrés Felipe León Sánchez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1469,
+              "atcoderRank": 1499,
               "totalPoints": 1000,
               "cupPoints": 17,
               "solvedProblems": [
@@ -3696,7 +3696,7 @@
               "username": "jostos",
               "fullName": "Eduard Joel Ostos Castro",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1555,
+              "atcoderRank": 1580,
               "totalPoints": 1000,
               "cupPoints": 14,
               "solvedProblems": [
@@ -3742,7 +3742,7 @@
               "username": "Jeank__",
               "fullName": "Jean Carlos Jimenez Ortega",
               "Institution": "Universidad de la Amazonia",
-              "atcoderRank": 2642,
+              "atcoderRank": 2719,
               "totalPoints": 600,
               "cupPoints": 12,
               "solvedProblems": [
@@ -3779,7 +3779,7 @@
               "username": "DanC",
               "fullName": "Luis Daniel Carreño Pitalua",
               "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": 3229,
+              "atcoderRank": 3270,
               "totalPoints": 600,
               "cupPoints": 10,
               "solvedProblems": [
@@ -3816,7 +3816,7 @@
               "username": "JuanDav111__",
               "fullName": "Juan David Martinez Herrera",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3325,
+              "atcoderRank": 3364,
               "totalPoints": 600,
               "cupPoints": 9,
               "solvedProblems": [
@@ -3853,7 +3853,7 @@
               "username": "sankiago",
               "fullName": "Daniel Santiago Lopez Daza",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3325,
+              "atcoderRank": 3364,
               "totalPoints": 600,
               "cupPoints": 8,
               "solvedProblems": [
@@ -4003,7 +4003,7 @@
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1384,
+              "atcoderRank": 1424,
               "totalPoints": 1000,
               "cupPoints": 25,
               "solvedProblems": [
@@ -4049,7 +4049,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1984,
+              "atcoderRank": 2095,
               "totalPoints": 700,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4086,7 +4086,7 @@
               "username": "juniorpat4",
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 2876,
+              "atcoderRank": 2932,
               "totalPoints": 600,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4123,7 +4123,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2937,
+              "atcoderRank": 2989,
               "totalPoints": 600,
               "cupPoints": 14,
               "solvedProblems": [
@@ -4160,7 +4160,7 @@
               "username": "tklmkn",
               "fullName": "Jhonatan Torres Forero",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2995,
+              "atcoderRank": 3044,
               "totalPoints": 600,
               "cupPoints": 12,
               "solvedProblems": [
@@ -4197,7 +4197,7 @@
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 3520,
+              "atcoderRank": 3552,
               "totalPoints": 600,
               "cupPoints": 10,
               "solvedProblems": [
@@ -4234,7 +4234,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3757,
+              "atcoderRank": 3823,
               "totalPoints": 600,
               "cupPoints": 9,
               "solvedProblems": [
@@ -4271,7 +4271,7 @@
               "username": "miau54321",
               "fullName": "Alejandro Alfonso Ruiz López",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4485,
+              "atcoderRank": 4560,
               "totalPoints": 300,
               "cupPoints": 8,
               "solvedProblems": [
@@ -4299,7 +4299,7 @@
               "username": "Santycr123",
               "fullName": "Santiago Cárdenas Rodríguez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5265,
+              "atcoderRank": 5313,
               "totalPoints": 300,
               "cupPoints": 7,
               "solvedProblems": [
@@ -4327,7 +4327,7 @@
               "username": "Merchan",
               "fullName": "Angel Daniel Merchan Villamizar",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 5332,
+              "atcoderRank": 5378,
               "totalPoints": 300,
               "cupPoints": 6,
               "solvedProblems": [
@@ -4355,7 +4355,7 @@
               "username": "Asternold",
               "fullName": "Andrés Stevent Tellez Guzmán",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5358,
+              "atcoderRank": 5403,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4383,7 +4383,7 @@
               "username": "medina100k",
               "fullName": "Juan David Medina",
               "Institution": "Universidad Católica de Pereira",
-              "atcoderRank": 5437,
+              "atcoderRank": 5480,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4411,7 +4411,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6501,
+              "atcoderRank": 6563,
               "totalPoints": 100,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4430,7 +4430,7 @@
               "username": "Doritow",
               "fullName": "David Santiago Arias",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 6874,
+              "atcoderRank": 6910,
               "totalPoints": 100,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4449,7 +4449,7 @@
               "username": "javvargasme",
               "fullName": "Javier Miguel Vargas Mendez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 7031,
+              "atcoderRank": 7086,
               "totalPoints": 0,
               "cupPoints": 4,
               "solvedProblems": []
@@ -4544,7 +4544,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1984,
+              "atcoderRank": 2095,
               "totalPoints": 700,
               "cupPoints": 25,
               "solvedProblems": [
@@ -4581,7 +4581,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2937,
+              "atcoderRank": 2989,
               "totalPoints": 600,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4618,7 +4618,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3757,
+              "atcoderRank": 3823,
               "totalPoints": 600,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4655,7 +4655,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6501,
+              "atcoderRank": 6563,
               "totalPoints": 100,
               "cupPoints": 14,
               "solvedProblems": [
