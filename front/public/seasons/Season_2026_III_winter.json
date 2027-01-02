@@ -355,11 +355,11 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 21,
+    "totalPoints": 20,
     "stages": [
       7,
       7,
-      7
+      6
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -399,11 +399,11 @@
   {
     "username": "Merchan",
     "division": 2,
-    "totalPoints": 14,
+    "totalPoints": 15,
     "stages": [
       4,
       4,
-      6
+      7
     ],
     "fullName": "Angel Daniel Merchan Villamizar",
     "Institution": "Universidad de Cartagena",
