@@ -267,11 +267,11 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 65,
+    "totalPoints": 62,
     "stages": [
       25,
       20,
-      20
+      17
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -279,7 +279,7 @@
     "woman_stages": [
       25,
       25,
-      25
+      20
     ]
   },
   {
@@ -311,15 +311,33 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 48,
+    "totalPoints": 45,
     "stages": [
       14,
       17,
-      17
+      14
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
     "woman": false
+  },
+  {
+    "username": "julropi25",
+    "division": 2,
+    "totalPoints": 36,
+    "stages": [
+      6,
+      10,
+      20
+    ],
+    "fullName": "Juliana Rodríguez Pizano",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      20,
+      20,
+      25
+    ]
   },
   {
     "username": "Ynnoil",
@@ -333,24 +351,6 @@
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
     "woman": false
-  },
-  {
-    "username": "julropi25",
-    "division": 2,
-    "totalPoints": 30,
-    "stages": [
-      6,
-      10,
-      14
-    ],
-    "fullName": "Juliana Rodríguez Pizano",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      20,
-      20,
-      20
-    ]
   },
   {
     "username": "Santycr123",
