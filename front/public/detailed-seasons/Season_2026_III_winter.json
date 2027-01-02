@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T14:44:27.825624+00:00",
+  "generatedAt": "2027-01-02T14:48:09.839064+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -4293,12 +4293,58 @@
               ]
             },
             {
+              "username": "miau54321",
+              "fullName": "Alejandro Alfonso Ruiz López",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": 4387,
+              "totalPoints": 700,
+              "cupPoints": 10,
+              "solvedProblems": [
+                {
+                  "problemId": "abc491_a",
+                  "name": "Victor",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": "2027-01-02T12:03:39+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804648"
+                },
+                {
+                  "problemId": "abc491_b",
+                  "name": "Unique Auction",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": "2027-01-02T12:14:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812198"
+                },
+                {
+                  "problemId": "abc491_c",
+                  "name": "Base Anagrams",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": "2027-01-02T13:26:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833362"
+                },
+                {
+                  "problemId": "abc491_d",
+                  "name": "Zabuton 2027",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2027-01-02T14:47:30+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81839076"
+                }
+              ]
+            },
+            {
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 3861,
               "totalPoints": 600,
-              "cupPoints": 10,
+              "cupPoints": 9,
               "solvedProblems": [
                 {
                   "problemId": "abc491_a",
@@ -4335,7 +4381,7 @@
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": 4066,
               "totalPoints": 600,
-              "cupPoints": 9,
+              "cupPoints": 8,
               "solvedProblems": [
                 {
                   "problemId": "abc491_a",
@@ -4363,43 +4409,6 @@
                   "upsolved": false,
                   "submissionDate": "2027-01-02T12:58:48+00:00",
                   "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81827428"
-                }
-              ]
-            },
-            {
-              "username": "miau54321",
-              "fullName": "Alejandro Alfonso Ruiz López",
-              "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4387,
-              "totalPoints": 600,
-              "cupPoints": 8,
-              "solvedProblems": [
-                {
-                  "problemId": "abc491_a",
-                  "name": "Victor",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": "2027-01-02T12:03:39+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804648"
-                },
-                {
-                  "problemId": "abc491_b",
-                  "name": "Unique Auction",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": "2027-01-02T12:14:12+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812198"
-                },
-                {
-                  "problemId": "abc491_c",
-                  "name": "Base Anagrams",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": "2027-01-02T13:26:16+00:00",
-                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833362"
                 }
               ]
             },
