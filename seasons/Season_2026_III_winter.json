@@ -28,11 +28,11 @@
   {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 48,
+    "totalPoints": 45,
     "stages": [
       17,
       14,
-      17
+      14
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
@@ -52,29 +52,29 @@
     "woman": false
   },
   {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 34,
-    "stages": [
-      10,
-      10,
-      14
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
-    "woman": false
-  },
-  {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 28,
+    "totalPoints": 33,
     "stages": [
       8,
       8,
-      12
+      17
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Jeank__",
+    "division": 1,
+    "totalPoints": 32,
+    "stages": [
+      10,
+      10,
+      12
+    ],
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
