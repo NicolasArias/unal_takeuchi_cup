@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T13:44:13.166274+00:00",
+  "generatedAt": "2027-01-02T13:48:11.695521+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -3549,7 +3549,7 @@
               "username": "osvarp",
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 592,
+              "atcoderRank": 591,
               "totalPoints": 1450,
               "cupPoints": 25,
               "solvedProblems": [
@@ -3604,7 +3604,7 @@
               "username": "Anfelesan",
               "fullName": "Andrés Felipe León Sánchez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1027,
+              "atcoderRank": 1026,
               "totalPoints": 1450,
               "cupPoints": 20,
               "solvedProblems": [
@@ -3659,7 +3659,7 @@
               "username": "Jinxd",
               "fullName": "Sergio Moncada Muñoz",
               "Institution": "Universidad Tecnológica de Pereira",
-              "atcoderRank": 1117,
+              "atcoderRank": 1116,
               "totalPoints": 1450,
               "cupPoints": 17,
               "solvedProblems": [
