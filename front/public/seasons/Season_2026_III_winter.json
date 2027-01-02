@@ -15,11 +15,11 @@
   {
     "username": "osvarp",
     "division": 1,
-    "totalPoints": 54,
+    "totalPoints": 52,
     "stages": [
       25,
       17,
-      12
+      10
     ],
     "fullName": "Oscar Vargas Pabon",
     "Institution": "Pontificia Universidad Javeriana - Cali",
@@ -28,27 +28,14 @@
   {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 41,
+    "totalPoints": 51,
     "stages": [
       17,
       14,
-      10
+      20
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Jeank__",
-    "division": 1,
-    "totalPoints": 40,
-    "stages": [
-      10,
-      10,
-      20
-    ],
-    "fullName": "Jean Carlos Jimenez Ortega",
-    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
@@ -75,6 +62,19 @@
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Jeank__",
+    "division": 1,
+    "totalPoints": 32,
+    "stages": [
+      10,
+      10,
+      12
+    ],
+    "fullName": "Jean Carlos Jimenez Ortega",
+    "Institution": "Universidad de la Amazonia",
     "woman": false
   },
   {
@@ -267,11 +267,11 @@
   {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 57,
+    "totalPoints": 70,
     "stages": [
       20,
       25,
-      12
+      25
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -280,11 +280,11 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 56,
+    "totalPoints": 51,
     "stages": [
       14,
       17,
-      25
+      20
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
@@ -324,11 +324,11 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 34,
+    "totalPoints": 31,
     "stages": [
       7,
       7,
-      20
+      17
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -337,11 +337,11 @@
   {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 33,
+    "totalPoints": 30,
     "stages": [
       6,
       10,
-      17
+      14
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -384,19 +384,6 @@
     ]
   },
   {
-    "username": "miau54321",
-    "division": 2,
-    "totalPoints": 18,
-    "stages": [
-      0,
-      4,
-      14
-    ],
-    "fullName": "Alejandro Alfonso Ruiz López",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "Merchan",
     "division": 2,
     "totalPoints": 17,
@@ -420,6 +407,19 @@
     ],
     "fullName": "Andrés Stevent Tellez Guzmán",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "miau54321",
+    "division": 2,
+    "totalPoints": 16,
+    "stages": [
+      0,
+      4,
+      12
+    ],
+    "fullName": "Alejandro Alfonso Ruiz López",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
