@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T12:52:11.254616+00:00",
+  "generatedAt": "2027-01-02T12:56:09.161200+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -3549,7 +3549,7 @@
               "username": "osvarp",
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 396,
+              "atcoderRank": 399,
               "totalPoints": 1450,
               "cupPoints": 25,
               "solvedProblems": [
@@ -3604,55 +3604,9 @@
               "username": "Jinxd",
               "fullName": "Sergio Moncada Muñoz",
               "Institution": "Universidad Tecnológica de Pereira",
-              "atcoderRank": 820,
+              "atcoderRank": 898,
               "totalPoints": 1000,
               "cupPoints": 20,
-              "solvedProblems": [
-                {
-                  "problemId": "abc491_a",
-                  "name": "Victor",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc491_b",
-                  "name": "Unique Auction",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc491_c",
-                  "name": "Base Anagrams",
-                  "officialScore": 300,
-                  "obtainedScore": 300,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc491_d",
-                  "name": "Zabuton 2027",
-                  "officialScore": 400,
-                  "obtainedScore": 400,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                }
-              ]
-            },
-            {
-              "username": "jostos",
-              "fullName": "Eduard Joel Ostos Castro",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1354,
-              "totalPoints": 1000,
-              "cupPoints": 17,
               "solvedProblems": [
                 {
                   "problemId": "abc491_a",
@@ -3696,8 +3650,54 @@
               "username": "Anfelesan",
               "fullName": "Andrés Felipe León Sánchez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1705,
-              "totalPoints": 600,
+              "atcoderRank": 1402,
+              "totalPoints": 1000,
+              "cupPoints": 17,
+              "solvedProblems": [
+                {
+                  "problemId": "abc491_a",
+                  "name": "Victor",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_b",
+                  "name": "Unique Auction",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_c",
+                  "name": "Base Anagrams",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_d",
+                  "name": "Zabuton 2027",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                }
+              ]
+            },
+            {
+              "username": "jostos",
+              "fullName": "Eduard Joel Ostos Castro",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": 1460,
+              "totalPoints": 1000,
               "cupPoints": 14,
               "solvedProblems": [
                 {
@@ -3726,6 +3726,15 @@
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_d",
+                  "name": "Zabuton 2027",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
                 }
               ]
             },
@@ -3733,7 +3742,7 @@
               "username": "Jeank__",
               "fullName": "Jean Carlos Jimenez Ortega",
               "Institution": "Universidad de la Amazonia",
-              "atcoderRank": 2426,
+              "atcoderRank": 2484,
               "totalPoints": 600,
               "cupPoints": 12,
               "solvedProblems": [
@@ -3770,7 +3779,7 @@
               "username": "DanC",
               "fullName": "Luis Daniel Carreño Pitalua",
               "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": 3126,
+              "atcoderRank": 3157,
               "totalPoints": 600,
               "cupPoints": 10,
               "solvedProblems": [
@@ -3807,7 +3816,7 @@
               "username": "JuanDav111__",
               "fullName": "Juan David Martinez Herrera",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3215,
+              "atcoderRank": 3259,
               "totalPoints": 600,
               "cupPoints": 9,
               "solvedProblems": [
@@ -3844,8 +3853,8 @@
               "username": "sankiago",
               "fullName": "Daniel Santiago Lopez Daza",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4296,
-              "totalPoints": 300,
+              "atcoderRank": 3259,
+              "totalPoints": 600,
               "cupPoints": 8,
               "solvedProblems": [
                 {
@@ -3862,6 +3871,15 @@
                   "name": "Unique Auction",
                   "officialScore": 200,
                   "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_c",
+                  "name": "Base Anagrams",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
@@ -3985,8 +4003,8 @@
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2271,
-              "totalPoints": 600,
+              "atcoderRank": 1304,
+              "totalPoints": 1000,
               "cupPoints": 25,
               "solvedProblems": [
                 {
@@ -4015,6 +4033,15 @@
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_d",
+                  "name": "Zabuton 2027",
+                  "officialScore": 400,
+                  "obtainedScore": 400,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
                 }
               ]
             },
@@ -4022,7 +4049,7 @@
               "username": "juniorpat4",
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 2730,
+              "atcoderRank": 2771,
               "totalPoints": 600,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4059,7 +4086,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2804,
+              "atcoderRank": 2843,
               "totalPoints": 600,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4096,9 +4123,46 @@
               "username": "tklmkn",
               "fullName": "Jhonatan Torres Forero",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2869,
+              "atcoderRank": 2906,
               "totalPoints": 600,
               "cupPoints": 14,
+              "solvedProblems": [
+                {
+                  "problemId": "abc491_a",
+                  "name": "Victor",
+                  "officialScore": 100,
+                  "obtainedScore": 100,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_b",
+                  "name": "Unique Auction",
+                  "officialScore": 200,
+                  "obtainedScore": 200,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_c",
+                  "name": "Base Anagrams",
+                  "officialScore": 300,
+                  "obtainedScore": 300,
+                  "upsolved": false,
+                  "submissionDate": null,
+                  "submissionLink": null
+                }
+              ]
+            },
+            {
+              "username": "Ynnoil",
+              "fullName": "Lionny Lin",
+              "Institution": "Universidad de Cartagena",
+              "atcoderRank": 3420,
+              "totalPoints": 600,
+              "cupPoints": 12,
               "solvedProblems": [
                 {
                   "problemId": "abc491_a",
@@ -4133,9 +4197,9 @@
               "username": "miau54321",
               "fullName": "Alejandro Alfonso Ruiz López",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4205,
+              "atcoderRank": 4295,
               "totalPoints": 300,
-              "cupPoints": 12,
+              "cupPoints": 10,
               "solvedProblems": [
                 {
                   "problemId": "abc491_a",
@@ -4161,35 +4225,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4655,
-              "totalPoints": 300,
-              "cupPoints": 10,
-              "solvedProblems": [
-                {
-                  "problemId": "abc491_a",
-                  "name": "Victor",
-                  "officialScore": 100,
-                  "obtainedScore": 100,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                },
-                {
-                  "problemId": "abc491_b",
-                  "name": "Unique Auction",
-                  "officialScore": 200,
-                  "obtainedScore": 200,
-                  "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
-                }
-              ]
-            },
-            {
-              "username": "Ynnoil",
-              "fullName": "Lionny Lin",
-              "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4947,
+              "atcoderRank": 4719,
               "totalPoints": 300,
               "cupPoints": 9,
               "solvedProblems": [
@@ -4217,7 +4253,7 @@
               "username": "Santycr123",
               "fullName": "Santiago Cárdenas Rodríguez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5135,
+              "atcoderRank": 5171,
               "totalPoints": 300,
               "cupPoints": 8,
               "solvedProblems": [
@@ -4245,7 +4281,7 @@
               "username": "Merchan",
               "fullName": "Angel Daniel Merchan Villamizar",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 5208,
+              "atcoderRank": 5242,
               "totalPoints": 300,
               "cupPoints": 7,
               "solvedProblems": [
@@ -4273,7 +4309,7 @@
               "username": "Asternold",
               "fullName": "Andrés Stevent Tellez Guzmán",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5239,
+              "atcoderRank": 5270,
               "totalPoints": 300,
               "cupPoints": 6,
               "solvedProblems": [
@@ -4301,7 +4337,7 @@
               "username": "medina100k",
               "fullName": "Juan David Medina",
               "Institution": "Universidad Católica de Pereira",
-              "atcoderRank": 5326,
+              "atcoderRank": 5354,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4329,7 +4365,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5777,
+              "atcoderRank": 5791,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4357,7 +4393,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6242,
+              "atcoderRank": 6326,
               "totalPoints": 100,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4376,7 +4412,7 @@
               "username": "Doritow",
               "fullName": "David Santiago Arias",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 6782,
+              "atcoderRank": 6811,
               "totalPoints": 100,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4395,7 +4431,7 @@
               "username": "javvargasme",
               "fullName": "Javier Miguel Vargas Mendez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6855,
+              "atcoderRank": 6930,
               "totalPoints": 0,
               "cupPoints": 4,
               "solvedProblems": []
@@ -4490,7 +4526,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2804,
+              "atcoderRank": 2843,
               "totalPoints": 600,
               "cupPoints": 25,
               "solvedProblems": [
@@ -4527,7 +4563,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4655,
+              "atcoderRank": 4719,
               "totalPoints": 300,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4555,7 +4591,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5777,
+              "atcoderRank": 5791,
               "totalPoints": 300,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4583,7 +4619,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6242,
+              "atcoderRank": 6326,
               "totalPoints": 100,
               "cupPoints": 14,
               "solvedProblems": [
