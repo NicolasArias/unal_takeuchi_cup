@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T13:48:11.695521+00:00",
+  "generatedAt": "2027-01-02T13:52:07.789637+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -3549,7 +3549,7 @@
               "username": "osvarp",
               "fullName": "Oscar Vargas Pabon",
               "Institution": "Pontificia Universidad Javeriana - Cali",
-              "atcoderRank": 591,
+              "atcoderRank": 590,
               "totalPoints": 1450,
               "cupPoints": 25,
               "solvedProblems": [
@@ -3604,7 +3604,7 @@
               "username": "Anfelesan",
               "fullName": "Andrés Felipe León Sánchez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1026,
+              "atcoderRank": 1025,
               "totalPoints": 1450,
               "cupPoints": 20,
               "solvedProblems": [
@@ -3659,7 +3659,7 @@
               "username": "Jinxd",
               "fullName": "Sergio Moncada Muñoz",
               "Institution": "Universidad Tecnológica de Pereira",
-              "atcoderRank": 1116,
+              "atcoderRank": 1115,
               "totalPoints": 1450,
               "cupPoints": 17,
               "solvedProblems": [
@@ -3714,7 +3714,7 @@
               "username": "jostos",
               "fullName": "Eduard Joel Ostos Castro",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1637,
+              "atcoderRank": 1636,
               "totalPoints": 1450,
               "cupPoints": 14,
               "solvedProblems": [
@@ -3769,7 +3769,7 @@
               "username": "DanC",
               "fullName": "Luis Daniel Carreño Pitalua",
               "Institution": "Universidad Francisco de Paula Santander",
-              "atcoderRank": 1654,
+              "atcoderRank": 1653,
               "totalPoints": 1450,
               "cupPoints": 12,
               "solvedProblems": [
@@ -3824,7 +3824,7 @@
               "username": "Jeank__",
               "fullName": "Jean Carlos Jimenez Ortega",
               "Institution": "Universidad de la Amazonia",
-              "atcoderRank": 2160,
+              "atcoderRank": 2159,
               "totalPoints": 1000,
               "cupPoints": 10,
               "solvedProblems": [
@@ -4057,7 +4057,7 @@
               "username": "DABBinho",
               "fullName": "Daniel Arturo Barrera Berrio",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 1288,
+              "atcoderRank": 1287,
               "totalPoints": 1450,
               "cupPoints": 25,
               "solvedProblems": [
@@ -4251,7 +4251,7 @@
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
               "atcoderRank": 3503,
-              "totalPoints": 600,
+              "totalPoints": 700,
               "cupPoints": 12,
               "solvedProblems": [
                 {
@@ -4280,6 +4280,15 @@
                   "upsolved": false,
                   "submissionDate": null,
                   "submissionLink": null
+                },
+                {
+                  "problemId": "abc491_d",
+                  "name": "Zabuton 2027",
+                  "officialScore": 400,
+                  "obtainedScore": 100,
+                  "upsolved": true,
+                  "submissionDate": "2027-01-02T13:50:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81837259"
                 }
               ]
             },
