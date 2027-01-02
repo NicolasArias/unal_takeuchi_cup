@@ -410,19 +410,6 @@
     "woman": false
   },
   {
-    "username": "javvargasme",
-    "division": 2,
-    "totalPoints": 12,
-    "stages": [
-      8,
-      0,
-      4
-    ],
-    "fullName": "Javier Miguel Vargas Mendez",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "miau54321",
     "division": 2,
     "totalPoints": 12,
@@ -502,6 +489,19 @@
       0
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "javvargasme",
+    "division": 2,
+    "totalPoints": 8,
+    "stages": [
+      8,
+      0,
+      0
+    ],
+    "fullName": "Javier Miguel Vargas Mendez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },

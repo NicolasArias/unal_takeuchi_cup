@@ -30,7 +30,7 @@
     1,
     1
   ],
-  "generatedAt": "2027-01-02T14:04:10.281969+00:00",
+  "generatedAt": "2027-01-02T14:44:27.825624+00:00",
   "tournamentEndDate": "2027-02-14T23:59:00-05:00",
   "upsolvingBonus": 25,
   "upsolvingCutoff": null,
@@ -3496,7 +3496,7 @@
       "startDate": "2027-01-02T12:00:00+00:00",
       "endDate": "2027-01-02T13:40:00+00:00",
       "url": "https://atcoder.jp/contests/abc491",
-      "status": "provisional",
+      "status": "official",
       "problems": [
         {
           "id": "abc491_a",
@@ -3559,8 +3559,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:51+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804852"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3568,8 +3568,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:14:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812239"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3577,8 +3577,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:25:44+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81817331"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3586,8 +3586,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:32:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81819952"
                 },
                 {
                   "problemId": "abc491_e",
@@ -3595,8 +3595,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:39:53+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81822283"
                 }
               ]
             },
@@ -3614,8 +3614,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:04:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81805130"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3623,8 +3623,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:08:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81809137"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3632,8 +3632,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:19:31+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81814729"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3641,8 +3641,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:55:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81826561"
                 },
                 {
                   "problemId": "abc491_e",
@@ -3650,8 +3650,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:11:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81830301"
                 }
               ]
             },
@@ -3669,8 +3669,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:01:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81801788"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3678,8 +3678,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:06:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807229"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3687,8 +3687,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:20:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81815308"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3696,8 +3696,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:35:59+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81821013"
                 },
                 {
                   "problemId": "abc491_e",
@@ -3705,8 +3705,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:17:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81831495"
                 }
               ]
             },
@@ -3724,8 +3724,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:02:32+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81803301"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3733,8 +3733,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:09:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81809315"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3742,8 +3742,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:27:32+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81818006"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3751,8 +3751,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:48:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81824834"
                 },
                 {
                   "problemId": "abc491_e",
@@ -3760,8 +3760,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:35:56+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81835325"
                 }
               ]
             },
@@ -3779,8 +3779,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:28+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804456"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3788,8 +3788,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:09:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81809429"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3797,8 +3797,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:35:20+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81820786"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3806,8 +3806,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:12:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81830508"
                 },
                 {
                   "problemId": "abc491_e",
@@ -3815,8 +3815,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:28:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833749"
                 }
               ]
             },
@@ -3824,7 +3824,7 @@
               "username": "Jeank__",
               "fullName": "Jean Carlos Jimenez Ortega",
               "Institution": "Universidad de la Amazonia",
-              "atcoderRank": 2133,
+              "atcoderRank": 2134,
               "totalPoints": 1000,
               "cupPoints": 10,
               "solvedProblems": [
@@ -3834,8 +3834,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:02:26+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81803162"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3843,8 +3843,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:10:41+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81810280"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3852,8 +3852,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:35:21+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81820793"
                 },
                 {
                   "problemId": "abc491_d",
@@ -3861,8 +3861,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:08:30+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81829667"
                 }
               ]
             },
@@ -3870,7 +3870,7 @@
               "username": "JuanDav111__",
               "fullName": "Juan David Martinez Herrera",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3717,
+              "atcoderRank": 3718,
               "totalPoints": 600,
               "cupPoints": 9,
               "solvedProblems": [
@@ -3880,8 +3880,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:04:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81805309"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3889,8 +3889,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:20:13+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81815005"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3898,8 +3898,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:42:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81823122"
                 }
               ]
             },
@@ -3907,7 +3907,7 @@
               "username": "sankiago",
               "fullName": "Daniel Santiago Lopez Daza",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 3717,
+              "atcoderRank": 3718,
               "totalPoints": 600,
               "cupPoints": 8,
               "solvedProblems": [
@@ -3917,8 +3917,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:10:07+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81809931"
                 },
                 {
                   "problemId": "abc491_b",
@@ -3926,8 +3926,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:15:19+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812753"
                 },
                 {
                   "problemId": "abc491_c",
@@ -3935,8 +3935,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:52:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81825885"
                 }
               ]
             },
@@ -4067,8 +4067,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:06:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807410"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4076,8 +4076,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:14:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812165"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4085,8 +4085,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:32:35+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81819913"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4094,8 +4094,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:52:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81825729"
                 },
                 {
                   "problemId": "abc491_e",
@@ -4103,8 +4103,8 @@
                   "officialScore": 450,
                   "obtainedScore": 450,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:26:19+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833371"
                 }
               ]
             },
@@ -4112,7 +4112,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2247,
+              "atcoderRank": 2248,
               "totalPoints": 1000,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4122,8 +4122,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:29+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804466"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4131,8 +4131,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:18:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81814401"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4140,8 +4140,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:42:50+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81823140"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4149,8 +4149,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:16:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81831366"
                 }
               ]
             },
@@ -4158,7 +4158,7 @@
               "username": "tklmkn",
               "fullName": "Jhonatan Torres Forero",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2349,
+              "atcoderRank": 2350,
               "totalPoints": 1000,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4168,8 +4168,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:41+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804677"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4177,8 +4177,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:10:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81810122"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4186,8 +4186,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:44:17+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81823538"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4195,8 +4195,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:22:46+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81832674"
                 }
               ]
             },
@@ -4204,7 +4204,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2613,
+              "atcoderRank": 2614,
               "totalPoints": 1000,
               "cupPoints": 14,
               "solvedProblems": [
@@ -4214,8 +4214,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:02:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81803607"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4223,8 +4223,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:15:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812643"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4232,8 +4232,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:27:23+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833593"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4241,8 +4241,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:56:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81826739"
                 }
               ]
             },
@@ -4250,7 +4250,7 @@
               "username": "juniorpat4",
               "fullName": "Junior Alexander Paternina Zapata",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 3469,
+              "atcoderRank": 3470,
               "totalPoints": 700,
               "cupPoints": 12,
               "solvedProblems": [
@@ -4260,8 +4260,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:01:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81801508"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4269,8 +4269,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:12:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81811164"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4278,8 +4278,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:41:09+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81822643"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4296,7 +4296,7 @@
               "username": "Ynnoil",
               "fullName": "Lionny Lin",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 3860,
+              "atcoderRank": 3861,
               "totalPoints": 600,
               "cupPoints": 10,
               "solvedProblems": [
@@ -4306,8 +4306,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:15:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81813067"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4315,8 +4315,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:24:36+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81816837"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4324,8 +4324,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:54:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81826221"
                 }
               ]
             },
@@ -4333,7 +4333,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4065,
+              "atcoderRank": 4066,
               "totalPoints": 600,
               "cupPoints": 9,
               "solvedProblems": [
@@ -4343,8 +4343,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804903"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4352,8 +4352,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:39:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81822105"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4361,8 +4361,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:58:48+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81827428"
                 }
               ]
             },
@@ -4370,7 +4370,7 @@
               "username": "miau54321",
               "fullName": "Alejandro Alfonso Ruiz López",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 4386,
+              "atcoderRank": 4387,
               "totalPoints": 600,
               "cupPoints": 8,
               "solvedProblems": [
@@ -4380,8 +4380,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:39+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804648"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4389,8 +4389,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:14:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812198"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4398,8 +4398,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:26:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833362"
                 }
               ]
             },
@@ -4407,7 +4407,7 @@
               "username": "Merchan",
               "fullName": "Angel Daniel Merchan Villamizar",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 5666,
+              "atcoderRank": 5667,
               "totalPoints": 400,
               "cupPoints": 7,
               "solvedProblems": [
@@ -4417,8 +4417,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:04:43+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81805773"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4426,8 +4426,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:29:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81818886"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4444,7 +4444,7 @@
               "username": "Santycr123",
               "fullName": "Santiago Cárdenas Rodríguez",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5613,
+              "atcoderRank": 5614,
               "totalPoints": 300,
               "cupPoints": 6,
               "solvedProblems": [
@@ -4454,8 +4454,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:02:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81802691"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4463,8 +4463,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:28:12+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81818233"
                 }
               ]
             },
@@ -4472,7 +4472,7 @@
               "username": "Asternold",
               "fullName": "Andrés Stevent Tellez Guzmán",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 5685,
+              "atcoderRank": 5686,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4482,8 +4482,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:10:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81810039"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4491,8 +4491,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:30:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81819108"
                 }
               ]
             },
@@ -4500,7 +4500,7 @@
               "username": "medina100k",
               "fullName": "Juan David Medina",
               "Institution": "Universidad Católica de Pereira",
-              "atcoderRank": 5745,
+              "atcoderRank": 5746,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4510,8 +4510,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:15:47+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81813013"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4519,8 +4519,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:32:16+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81819783"
                 }
               ]
             },
@@ -4528,7 +4528,7 @@
               "username": "Doritow",
               "fullName": "David Santiago Arias",
               "Institution": "Universidad de Cartagena",
-              "atcoderRank": 6761,
+              "atcoderRank": 6762,
               "totalPoints": 300,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4538,8 +4538,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:47:25+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81824441"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4547,8 +4547,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:30:42+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81834232"
                 }
               ]
             },
@@ -4556,7 +4556,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6930,
+              "atcoderRank": 6931,
               "totalPoints": 100,
               "cupPoints": 4,
               "solvedProblems": [
@@ -4566,19 +4566,10 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:07:05+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807859"
                 }
               ]
-            },
-            {
-              "username": "javvargasme",
-              "fullName": "Javier Miguel Vargas Mendez",
-              "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 7362,
-              "totalPoints": 0,
-              "cupPoints": 4,
-              "solvedProblems": []
             },
             {
               "username": "AndresRami",
@@ -4619,6 +4610,15 @@
             {
               "username": "ivant",
               "fullName": "Nelson Ivan Castellanos Betancourt",
+              "Institution": "Universidad Nacional de Colombia",
+              "atcoderRank": null,
+              "totalPoints": 0,
+              "cupPoints": 0,
+              "solvedProblems": []
+            },
+            {
+              "username": "javvargasme",
+              "fullName": "Javier Miguel Vargas Mendez",
               "Institution": "Universidad Nacional de Colombia",
               "atcoderRank": null,
               "totalPoints": 0,
@@ -4670,7 +4670,7 @@
               "username": "julropi25",
               "fullName": "Juliana Rodríguez Pizano",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2247,
+              "atcoderRank": 2248,
               "totalPoints": 1000,
               "cupPoints": 25,
               "solvedProblems": [
@@ -4680,8 +4680,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:29+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804466"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4689,8 +4689,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:18:52+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81814401"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4698,8 +4698,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:42:50+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81823140"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4707,8 +4707,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:16:34+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81831366"
                 }
               ]
             },
@@ -4716,7 +4716,7 @@
               "username": "Minlu",
               "fullName": "Luisa María Rosero Espinosa",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 2613,
+              "atcoderRank": 2614,
               "totalPoints": 1000,
               "cupPoints": 20,
               "solvedProblems": [
@@ -4726,8 +4726,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:02:45+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81803607"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4735,8 +4735,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:15:04+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81812643"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4744,8 +4744,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T13:27:23+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81833593"
                 },
                 {
                   "problemId": "abc491_d",
@@ -4753,8 +4753,8 @@
                   "officialScore": 400,
                   "obtainedScore": 400,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:56:08+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81826739"
                 }
               ]
             },
@@ -4762,7 +4762,7 @@
               "username": "rcoon084",
               "fullName": "Laura Daniela Agudelo Cruz",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 4065,
+              "atcoderRank": 4066,
               "totalPoints": 600,
               "cupPoints": 17,
               "solvedProblems": [
@@ -4772,8 +4772,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:03:54+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81804903"
                 },
                 {
                   "problemId": "abc491_b",
@@ -4781,8 +4781,8 @@
                   "officialScore": 200,
                   "obtainedScore": 200,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:39:18+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81822105"
                 },
                 {
                   "problemId": "abc491_c",
@@ -4790,8 +4790,8 @@
                   "officialScore": 300,
                   "obtainedScore": 300,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:58:48+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81827428"
                 }
               ]
             },
@@ -4799,7 +4799,7 @@
               "username": "paula_249",
               "fullName": "Maria Paula Valderrama",
               "Institution": "Universidad Nacional de Colombia",
-              "atcoderRank": 6930,
+              "atcoderRank": 6931,
               "totalPoints": 100,
               "cupPoints": 14,
               "solvedProblems": [
@@ -4809,8 +4809,8 @@
                   "officialScore": 100,
                   "obtainedScore": 100,
                   "upsolved": false,
-                  "submissionDate": null,
-                  "submissionLink": null
+                  "submissionDate": "2027-01-02T12:07:05+00:00",
+                  "submissionLink": "https://atcoder.jp/contests/abc491/submissions/81807859"
                 }
               ]
             }
