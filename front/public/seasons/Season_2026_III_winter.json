@@ -41,11 +41,11 @@
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 34,
+    "totalPoints": 38,
     "stages": [
       12,
       12,
-      10
+      14
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
@@ -54,11 +54,11 @@
   {
     "username": "Jeank__",
     "division": 1,
-    "totalPoints": 32,
+    "totalPoints": 30,
     "stages": [
       10,
       10,
-      12
+      10
     ],
     "fullName": "Jean Carlos Jimenez Ortega",
     "Institution": "Universidad de la Amazonia",
@@ -67,11 +67,11 @@
   {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 30,
+    "totalPoints": 28,
     "stages": [
       8,
       8,
-      14
+      12
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
