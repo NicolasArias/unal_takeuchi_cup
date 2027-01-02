@@ -1,5 +1,18 @@
 [
   {
+    "username": "osvarp",
+    "division": 1,
+    "totalPoints": 59,
+    "stages": [
+      25,
+      17,
+      17
+    ],
+    "fullName": "Oscar Vargas Pabon",
+    "Institution": "Pontificia Universidad Javeriana - Cali",
+    "woman": false
+  },
+  {
     "username": "Anfelesan",
     "division": 1,
     "totalPoints": 56,
@@ -26,55 +39,42 @@
     "woman": false
   },
   {
-    "username": "osvarp",
-    "division": 1,
-    "totalPoints": 51,
-    "stages": [
-      25,
-      17,
-      9
-    ],
-    "fullName": "Oscar Vargas Pabon",
-    "Institution": "Pontificia Universidad Javeriana - Cali",
-    "woman": false
-  },
-  {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 38,
+    "totalPoints": 36,
     "stages": [
       12,
       12,
-      14
+      12
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
     "woman": false
   },
   {
-    "username": "jostos",
-    "division": 1,
-    "totalPoints": 33,
-    "stages": [
-      8,
-      8,
-      17
-    ],
-    "fullName": "Eduard Joel Ostos Castro",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
     "username": "Jeank__",
     "division": 1,
-    "totalPoints": 32,
+    "totalPoints": 30,
     "stages": [
       10,
       10,
-      12
+      10
     ],
     "fullName": "Jean Carlos Jimenez Ortega",
     "Institution": "Universidad de la Amazonia",
+    "woman": false
+  },
+  {
+    "username": "jostos",
+    "division": 1,
+    "totalPoints": 30,
+    "stages": [
+      8,
+      8,
+      14
+    ],
+    "fullName": "Eduard Joel Ostos Castro",
+    "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
@@ -106,11 +106,11 @@
   {
     "username": "sankiago",
     "division": 1,
-    "totalPoints": 23,
+    "totalPoints": 22,
     "stages": [
       6,
       7,
-      10
+      9
     ],
     "fullName": "Daniel Santiago Lopez Daza",
     "Institution": "Universidad Nacional de Colombia",
@@ -324,11 +324,11 @@
   {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 30,
+    "totalPoints": 35,
     "stages": [
       12,
       14,
-      4
+      9
     ],
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
@@ -355,11 +355,11 @@
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 23,
+    "totalPoints": 22,
     "stages": [
       7,
       7,
-      9
+      8
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
@@ -381,11 +381,11 @@
   {
     "username": "rcoon084",
     "division": 2,
-    "totalPoints": 18,
+    "totalPoints": 17,
     "stages": [
       1,
       9,
-      8
+      7
     ],
     "fullName": "Laura Daniela Agudelo Cruz",
     "Institution": "Universidad Nacional de Colombia",
@@ -412,33 +412,15 @@
   {
     "username": "Merchan",
     "division": 2,
-    "totalPoints": 15,
-    "stages": [
-      4,
-      4,
-      7
-    ],
-    "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "paula_249",
-    "division": 2,
     "totalPoints": 14,
     "stages": [
       4,
       4,
       6
     ],
-    "fullName": "Maria Paula Valderrama",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      17,
-      14,
-      14
-    ]
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
   },
   {
     "username": "javvargasme",
@@ -452,6 +434,24 @@
     "fullName": "Javier Miguel Vargas Mendez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
+  },
+  {
+    "username": "paula_249",
+    "division": 2,
+    "totalPoints": 12,
+    "stages": [
+      4,
+      4,
+      4
+    ],
+    "fullName": "Maria Paula Valderrama",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      17,
+      14,
+      14
+    ]
   },
   {
     "username": "crisleoc",
