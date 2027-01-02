@@ -265,13 +265,31 @@
     "woman": false
   },
   {
+    "username": "Minlu",
+    "division": 2,
+    "totalPoints": 65,
+    "stages": [
+      25,
+      20,
+      20
+    ],
+    "fullName": "Luisa María Rosero Espinosa",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": true,
+    "woman_stages": [
+      25,
+      25,
+      25
+    ]
+  },
+  {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 59,
+    "totalPoints": 57,
     "stages": [
       20,
       25,
-      14
+      12
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -291,31 +309,13 @@
     "woman": false
   },
   {
-    "username": "Minlu",
-    "division": 2,
-    "totalPoints": 54,
-    "stages": [
-      25,
-      20,
-      9
-    ],
-    "fullName": "Luisa María Rosero Espinosa",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": true,
-    "woman_stages": [
-      25,
-      25,
-      20
-    ]
-  },
-  {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 51,
+    "totalPoints": 48,
     "stages": [
       14,
       17,
-      20
+      17
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
@@ -324,11 +324,11 @@
   {
     "username": "Ynnoil",
     "division": 2,
-    "totalPoints": 38,
+    "totalPoints": 36,
     "stages": [
       12,
       14,
-      12
+      10
     ],
     "fullName": "Lionny Lin",
     "Institution": "Universidad de Cartagena",
@@ -337,11 +337,11 @@
   {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 33,
+    "totalPoints": 30,
     "stages": [
       6,
       10,
-      17
+      14
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -349,69 +349,30 @@
     "woman_stages": [
       20,
       20,
-      25
+      20
     ]
   },
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 22,
+    "totalPoints": 21,
     "stages": [
       7,
       7,
-      8
+      7
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
     "woman": false
   },
   {
-    "username": "Asternold",
-    "division": 2,
-    "totalPoints": 18,
-    "stages": [
-      4,
-      8,
-      6
-    ],
-    "fullName": "Andrés Stevent Tellez Guzmán",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Merchan",
-    "division": 2,
-    "totalPoints": 15,
-    "stages": [
-      4,
-      4,
-      7
-    ],
-    "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
-    "username": "miau54321",
-    "division": 2,
-    "totalPoints": 14,
-    "stages": [
-      0,
-      4,
-      10
-    ],
-    "fullName": "Alejandro Alfonso Ruiz López",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "rcoon084",
     "division": 2,
-    "totalPoints": 14,
+    "totalPoints": 19,
     "stages": [
       1,
       9,
-      4
+      9
     ],
     "fullName": "Laura Daniela Agudelo Cruz",
     "Institution": "Universidad Nacional de Colombia",
@@ -421,6 +382,32 @@
       17,
       17
     ]
+  },
+  {
+    "username": "Asternold",
+    "division": 2,
+    "totalPoints": 16,
+    "stages": [
+      4,
+      8,
+      4
+    ],
+    "fullName": "Andrés Stevent Tellez Guzmán",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Merchan",
+    "division": 2,
+    "totalPoints": 14,
+    "stages": [
+      4,
+      4,
+      6
+    ],
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
   },
   {
     "username": "javvargasme",
@@ -433,6 +420,19 @@
     ],
     "fullName": "Javier Miguel Vargas Mendez",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "miau54321",
+    "division": 2,
+    "totalPoints": 12,
+    "stages": [
+      0,
+      4,
+      8
+    ],
+    "fullName": "Alejandro Alfonso Ruiz López",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
