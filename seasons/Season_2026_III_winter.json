@@ -366,6 +366,19 @@
     "woman": false
   },
   {
+    "username": "Asternold",
+    "division": 2,
+    "totalPoints": 18,
+    "stages": [
+      4,
+      8,
+      6
+    ],
+    "fullName": "Andrés Stevent Tellez Guzmán",
+    "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
     "username": "miau54321",
     "division": 2,
     "totalPoints": 18,
@@ -379,13 +392,26 @@
     "woman": false
   },
   {
+    "username": "Merchan",
+    "division": 2,
+    "totalPoints": 15,
+    "stages": [
+      4,
+      4,
+      7
+    ],
+    "fullName": "Angel Daniel Merchan Villamizar",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "rcoon084",
     "division": 2,
-    "totalPoints": 17,
+    "totalPoints": 14,
     "stages": [
       1,
       9,
-      7
+      4
     ],
     "fullName": "Laura Daniela Agudelo Cruz",
     "Institution": "Universidad Nacional de Colombia",
@@ -395,32 +421,6 @@
       17,
       17
     ]
-  },
-  {
-    "username": "Asternold",
-    "division": 2,
-    "totalPoints": 16,
-    "stages": [
-      4,
-      8,
-      4
-    ],
-    "fullName": "Andrés Stevent Tellez Guzmán",
-    "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Merchan",
-    "division": 2,
-    "totalPoints": 14,
-    "stages": [
-      4,
-      4,
-      6
-    ],
-    "fullName": "Angel Daniel Merchan Villamizar",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
   },
   {
     "username": "javvargasme",
