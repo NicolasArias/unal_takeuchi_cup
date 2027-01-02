@@ -2,11 +2,11 @@
   {
     "username": "osvarp",
     "division": 1,
-    "totalPoints": 59,
+    "totalPoints": 67,
     "stages": [
       25,
       17,
-      17
+      25
     ],
     "fullName": "Oscar Vargas Pabon",
     "Institution": "Pontificia Universidad Javeriana - Cali",
@@ -15,11 +15,11 @@
   {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 56,
+    "totalPoints": 51,
     "stages": [
       17,
       14,
-      25
+      20
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
@@ -28,11 +28,11 @@
   {
     "username": "Jinxd",
     "division": 1,
-    "totalPoints": 54,
+    "totalPoints": 51,
     "stages": [
       14,
       20,
-      20
+      17
     ],
     "fullName": "Sergio Moncada Muñoz",
     "Institution": "Universidad Tecnológica de Pereira",
@@ -41,11 +41,11 @@
   {
     "username": "DanC",
     "division": 1,
-    "totalPoints": 36,
+    "totalPoints": 34,
     "stages": [
       12,
       12,
-      12
+      10
     ],
     "fullName": "Luis Daniel Carreño Pitalua",
     "Institution": "Universidad Francisco de Paula Santander",
@@ -54,11 +54,11 @@
   {
     "username": "Jeank__",
     "division": 1,
-    "totalPoints": 30,
+    "totalPoints": 34,
     "stages": [
       10,
       10,
-      10
+      14
     ],
     "fullName": "Jean Carlos Jimenez Ortega",
     "Institution": "Universidad de la Amazonia",
@@ -67,11 +67,11 @@
   {
     "username": "jostos",
     "division": 1,
-    "totalPoints": 30,
+    "totalPoints": 28,
     "stages": [
       8,
       8,
-      14
+      12
     ],
     "fullName": "Eduard Joel Ostos Castro",
     "Institution": "Universidad Nacional de Colombia",
@@ -267,11 +267,11 @@
   {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 70,
+    "totalPoints": 65,
     "stages": [
       20,
       25,
-      25
+      20
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -296,29 +296,29 @@
     ]
   },
   {
-    "username": "juniorpat4",
-    "division": 2,
-    "totalPoints": 51,
-    "stages": [
-      14,
-      17,
-      20
-    ],
-    "fullName": "Junior Alexander Paternina Zapata",
-    "Institution": "Universidad de Cartagena",
-    "woman": false
-  },
-  {
     "username": "DABBinho",
     "division": 2,
-    "totalPoints": 46,
+    "totalPoints": 54,
     "stages": [
       17,
       12,
-      17
+      25
     ],
     "fullName": "Daniel Arturo Barrera Berrio",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "juniorpat4",
+    "division": 2,
+    "totalPoints": 48,
+    "stages": [
+      14,
+      17,
+      17
+    ],
+    "fullName": "Junior Alexander Paternina Zapata",
+    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
