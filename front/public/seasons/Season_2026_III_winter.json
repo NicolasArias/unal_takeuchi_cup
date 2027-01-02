@@ -80,11 +80,11 @@
   {
     "username": "JuanDav111__",
     "division": 1,
-    "totalPoints": 26,
+    "totalPoints": 27,
     "stages": [
       9,
       9,
-      8
+      9
     ],
     "fullName": "Juan David Martinez Herrera",
     "Institution": "Universidad Nacional de Colombia",
@@ -106,11 +106,11 @@
   {
     "username": "sankiago",
     "division": 1,
-    "totalPoints": 22,
+    "totalPoints": 21,
     "stages": [
       6,
       7,
-      9
+      8
     ],
     "fullName": "Daniel Santiago Lopez Daza",
     "Institution": "Universidad Nacional de Colombia",
@@ -267,11 +267,11 @@
   {
     "username": "tklmkn",
     "division": 2,
-    "totalPoints": 65,
+    "totalPoints": 59,
     "stages": [
       20,
       25,
-      20
+      14
     ],
     "fullName": "Jhonatan Torres Forero",
     "Institution": "Universidad Nacional de Colombia",
@@ -311,11 +311,11 @@
   {
     "username": "juniorpat4",
     "division": 2,
-    "totalPoints": 48,
+    "totalPoints": 51,
     "stages": [
       14,
       17,
-      17
+      20
     ],
     "fullName": "Junior Alexander Paternina Zapata",
     "Institution": "Universidad de Cartagena",
@@ -337,11 +337,11 @@
   {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 28,
+    "totalPoints": 33,
     "stages": [
       6,
       10,
-      12
+      17
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -381,11 +381,11 @@
   {
     "username": "miau54321",
     "division": 2,
-    "totalPoints": 18,
+    "totalPoints": 16,
     "stages": [
       0,
       4,
-      14
+      12
     ],
     "fullName": "Alejandro Alfonso Ruiz López",
     "Institution": "Universidad de Cartagena",
@@ -467,6 +467,19 @@
     "woman": false
   },
   {
+    "username": "Doritow",
+    "division": 2,
+    "totalPoints": 10,
+    "stages": [
+      0,
+      6,
+      4
+    ],
+    "fullName": "David Santiago Arias",
+    "Institution": "Universidad de Cartagena",
+    "woman": false
+  },
+  {
     "username": "medina100k",
     "division": 2,
     "totalPoints": 10,
@@ -490,19 +503,6 @@
     ],
     "fullName": "Nelson Ivan Castellanos Betancourt",
     "Institution": "Universidad Nacional de Colombia",
-    "woman": false
-  },
-  {
-    "username": "Doritow",
-    "division": 2,
-    "totalPoints": 6,
-    "stages": [
-      0,
-      6,
-      0
-    ],
-    "fullName": "David Santiago Arias",
-    "Institution": "Universidad de Cartagena",
     "woman": false
   },
   {
