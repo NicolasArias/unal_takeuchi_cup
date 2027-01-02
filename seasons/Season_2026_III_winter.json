@@ -1,28 +1,28 @@
 [
   {
-    "username": "Jinxd",
-    "division": 1,
-    "totalPoints": 59,
-    "stages": [
-      14,
-      20,
-      25
-    ],
-    "fullName": "Sergio Moncada Muñoz",
-    "Institution": "Universidad Tecnológica de Pereira",
-    "woman": false
-  },
-  {
     "username": "Anfelesan",
     "division": 1,
-    "totalPoints": 51,
+    "totalPoints": 56,
     "stages": [
       17,
       14,
-      20
+      25
     ],
     "fullName": "Andrés Felipe León Sánchez",
     "Institution": "Universidad Nacional de Colombia",
+    "woman": false
+  },
+  {
+    "username": "Jinxd",
+    "division": 1,
+    "totalPoints": 54,
+    "stages": [
+      14,
+      20,
+      20
+    ],
+    "fullName": "Sergio Moncada Muñoz",
+    "Institution": "Universidad Tecnológica de Pereira",
     "woman": false
   },
   {
@@ -280,11 +280,11 @@
   {
     "username": "Minlu",
     "division": 2,
-    "totalPoints": 57,
+    "totalPoints": 55,
     "stages": [
       25,
       20,
-      12
+      10
     ],
     "fullName": "Luisa María Rosero Espinosa",
     "Institution": "Universidad Nacional de Colombia",
@@ -292,7 +292,7 @@
     "woman_stages": [
       25,
       25,
-      25
+      20
     ]
   },
   {
@@ -337,11 +337,11 @@
   {
     "username": "julropi25",
     "division": 2,
-    "totalPoints": 25,
+    "totalPoints": 28,
     "stages": [
       6,
       10,
-      9
+      12
     ],
     "fullName": "Juliana Rodríguez Pizano",
     "Institution": "Universidad Nacional de Colombia",
@@ -349,17 +349,17 @@
     "woman_stages": [
       20,
       20,
-      20
+      25
     ]
   },
   {
     "username": "Santycr123",
     "division": 2,
-    "totalPoints": 24,
+    "totalPoints": 23,
     "stages": [
       7,
       7,
-      10
+      9
     ],
     "fullName": "Santiago Cárdenas Rodríguez",
     "Institution": "Universidad Nacional de Colombia",
